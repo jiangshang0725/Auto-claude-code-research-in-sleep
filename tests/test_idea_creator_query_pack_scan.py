@@ -16,8 +16,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCANNER = REPO_ROOT / "tools" / "threat_scan.py"
 SKILLS = (
-    REPO_ROOT / "skills" / "idea-creator" / "SKILL.md",
-    REPO_ROOT / "skills" / "skills-codex" / "idea-creator" / "SKILL.md",
+    REPO_ROOT / "skills" / "aris-idea-creator" / "SKILL.md",
+    REPO_ROOT / "skills" / "skills-codex" / "aris-idea-creator" / "SKILL.md",
 )
 DOCS = (
     REPO_ROOT / "skills" / "shared-references" / "injection-hygiene.md",

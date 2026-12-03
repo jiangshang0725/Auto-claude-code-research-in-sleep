@@ -1,5 +1,7 @@
 # ARIS 快速配置指南
 
+此 fork 的技能统一使用小写 `aris-` 前缀。Claude Code 项目技能可用 `/aris-idea-discovery`，Claude 插件中为 `/aris:aris-idea-discovery`。Codex 复制安装可用 `$aris-idea-discovery`；通过项目链接指向插件仓库时，Codex 也可能在技能选择器中显示完整名称 `$aris:aris-idea-discovery`。安装器可识别旧选择名；已有项目链接安装可用新版安装器的 reconcile 选项迁移。手工复制的旧技能需要单独管理。
+
 > 从零开始，手把手完成 ARIS 的全部配置。完成后你就可以使用 ARIS 的完整研究工作流。
 >
 > 本指南面向 **macOS 本地 + 远程 Linux GPU 服务器** 环境，使用 **Claude Code 作为执行者、Codex MCP（GPT）作为审稿人** 的推荐配置。
@@ -66,7 +68,7 @@ touch CLAUDE.md
 
 ```bash
 # 1. 克隆 ARIS 一次到稳定位置，~/aris_repo 是本地目录名，可自定义
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git ~/aris_repo
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git ~/aris_repo
 
 # 2. 在每个使用 ARIS 的项目中安装（通过符号链接）：
 cd ~/your-paper-project
@@ -75,7 +77,7 @@ bash ~/aris_repo/tools/install_aris.sh
 # 只装需要的 skill（选择性安装）：
 bash ~/aris_repo/tools/install_aris.sh --list-groups                  # 查看 10 个功能分组
 bash ~/aris_repo/tools/install_aris.sh --groups paper-core,lit-search # 按组安装
-bash ~/aris_repo/tools/install_aris.sh --skills paper-writing         # 按 skill 安装（依赖自动带上）
+bash ~/aris_repo/tools/install_aris.sh --skills aris-paper-writing         # 按 skill 安装（依赖自动带上）
 # 全新安装时不带任何选择参数（且在终端里跑）会进入全屏勾选菜单（空格勾选，组行整组切换）
 
 # 其他常用：
@@ -202,7 +204,7 @@ Research Wiki 是 ARIS 的核心知识库，自动积累你整个研究过程中
 在研究项目目录下打开 Claude Code，输入：
 
 ```
-/research-wiki init
+/aris-research-wiki init
 ```
 
 它会创建 `research-wiki/` 目录，详见 [`research_wiki.py`](tools/research_wiki.py)：
@@ -212,10 +214,10 @@ research-wiki/
   index.md               ← 分类索引（自动生成）
   log.md                 ← 时间线日志
   gap_map.md             ← 领域空白地图
-  query_pack.md          ← 压缩摘要（供 /idea-creator 使用）
-  papers/                ← /alphaxiv、/arxiv 等自动写入
-  ideas/                 ← /idea-creator 自动写入
-  experiments/           ← /result-to-claim 自动写入
+  query_pack.md          ← 压缩摘要（供 /aris-idea-creator 使用）
+  papers/                ← /aris-alphaxiv、/aris-arxiv 等自动写入
+  ideas/                 ← /aris-idea-creator 自动写入
+  experiments/           ← /aris-result-to-claim 自动写入
   claims/                ← 科学声明
   graph/                 ← 关系图谱（edges.jsonl）
 ```
@@ -244,7 +246,7 @@ codex mcp list           # Codex CLI MCP 服务（如适用）
 **2. 测试技能识别** — 在 Claude Code 中输入：
 
 ```
-/alphaxiv https://arxiv.org/abs/1706.03762
+/aris-alphaxiv https://arxiv.org/abs/1706.03762
 ```
 
 正常调用说明技能安装成功。该技能还会自动将论文写入 Research Wiki，你可以在 `research-wiki/papers/` 下查看。
@@ -268,12 +270,12 @@ codex mcp list           # Codex CLI MCP 服务（如适用）
 
 ```
 claude
-> /idea-discovery "你的研究方向"              # 工作流 1 — 方向要具体！不要 "NLP"，要 "离散扩散语言模型的 factorized gap"
-> /experiment-bridge                         # 工作流 1.5 — 有计划了？实现 + 部署 + 收结果
-> /auto-review-loop "你的论文主题或范围"         # 工作流 2：审稿 → 修复 → 再审，一夜完成
-> /paper-writing "NARRATIVE_REPORT.md"       # 工作流 3：研究叙事 → 精修 PDF
-> /rebuttal "paper/ + reviews" — venue: ICML  # 工作流 4：解析 review → 起草 rebuttal → follow-up
-> /resubmit-pipeline "paper/" — venue: NeurIPS  # 工作流 5：移植到新 venue（纯文本，不跑新实验）
-> /paper-talk "paper/" — venue: ICLR            # 工作流 6：论文 → Beamer + PPTX + 讲稿 + 评审审计
-> /research-pipeline "你的研究方向"            # 全流程：W1 → 1.5 → 2 → handoff；默认到 NARRATIVE_REPORT.md 停。加 `— auto_write: true, venue: ICLR` 才连 W3 写论文
+> /aris-idea-discovery "你的研究方向"              # 工作流 1 — 方向要具体！不要 "NLP"，要 "离散扩散语言模型的 factorized gap"
+> /aris-experiment-bridge                         # 工作流 1.5 — 有计划了？实现 + 部署 + 收结果
+> /aris-auto-review-loop "你的论文主题或范围"         # 工作流 2：审稿 → 修复 → 再审，一夜完成
+> /aris-paper-writing "NARRATIVE_REPORT.md"       # 工作流 3：研究叙事 → 精修 PDF
+> /aris-rebuttal "paper/ + reviews" — venue: ICML  # 工作流 4：解析 review → 起草 rebuttal → follow-up
+> /aris-resubmit-pipeline "paper/" — venue: NeurIPS  # 工作流 5：移植到新 venue（纯文本，不跑新实验）
+> /aris-paper-talk "paper/" — venue: ICLR            # 工作流 6：论文 → Beamer + PPTX + 讲稿 + 评审审计
+> /aris-research-pipeline "你的研究方向"            # 全流程：W1 → 1.5 → 2 → handoff；默认到 NARRATIVE_REPORT.md 停。加 `— auto_write: true, venue: ICLR` 才连 W3 写论文
 ```

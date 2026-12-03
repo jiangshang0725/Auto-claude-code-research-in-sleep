@@ -77,7 +77,7 @@ pip3 install -r mcp-servers/minimax-chat/requirements.txt
 安装完 MCP 服务器后，在 Claude Code 对话中执行：
 
 ```
-Read skills/auto-review-loop-minimax/SKILL.md as a reference.
+Read skills/aris-auto-review-loop-minimax/SKILL.md as a reference.
 It replaces mcp__codex__codex with mcp__minimax-chat__minimax_chat.
 Now rewrite ALL other skills that use mcp__codex__codex / mcp__codex__codex-reply
 to use mcp__minimax-chat__minimax_chat instead, following the same pattern.
@@ -97,7 +97,7 @@ Claude Code 会自动：
 当 MCP 正确配置后，使用：
 
 ```
-/auto-review-loop-minimax
+/aris-auto-review-loop-minimax
 ```
 
 Skill 会自动检测并使用 `mcp__minimax-chat__minimax_chat` 工具。

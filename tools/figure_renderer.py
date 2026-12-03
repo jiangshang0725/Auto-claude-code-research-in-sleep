@@ -2,7 +2,7 @@
 """Legacy entry point — forwards to the canonical figure_renderer.
 
 The canonical implementation now lives at
-    skills/figure-spec/scripts/figure_renderer.py
+    skills/aris-figure-spec/scripts/figure_renderer.py
 (Phase 3.1 — Arch C — self-contained single-owner helper).
 
 This shim exists so existing users keep working without re-running
@@ -12,7 +12,7 @@ valid Python module:
   layer 1  <project>/.aris/tools/figure_renderer.py
            → symlink to $ARIS_REPO/tools/figure_renderer.py
            → this file (shim)
-           → $ARIS_REPO/skills/figure-spec/scripts/figure_renderer.py
+           → $ARIS_REPO/skills/aris-figure-spec/scripts/figure_renderer.py
 
   layer 2  <project>/tools/figure_renderer.py
            → this file (when running from inside the ARIS repo)
@@ -41,7 +41,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
-REAL = REPO_ROOT / "skills" / "figure-spec" / "scripts" / "figure_renderer.py"
+REAL = REPO_ROOT / "skills" / "aris-figure-spec" / "scripts" / "figure_renderer.py"
 
 
 def _fail(msg: str) -> int:
@@ -54,7 +54,7 @@ def main() -> int:
         return _fail(
             f"ERROR: canonical figure_renderer.py not found at {REAL}.\n"
             "       The Phase 3.1 migration moved this helper into the\n"
-            "       /figure-spec SKILL ('skills/figure-spec/scripts/'). Your\n"
+            "       /aris-figure-spec SKILL ('skills/aris-figure-spec/scripts/'). Your\n"
             "       local checkout may be incomplete — try `git pull` from the\n"
             "       ARIS repo, or rerun `bash tools/install_aris.sh` to refresh\n"
             "       the project-local symlink chain."

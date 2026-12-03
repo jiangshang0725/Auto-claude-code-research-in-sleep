@@ -3,7 +3,7 @@
 # Called by SessionEnd hook. If enough data has accumulated,
 # outputs a reminder to stdout (injected into Claude's context).
 #
-# Trigger: ≥5 skill invocations since last /meta-optimize run
+# Trigger: ≥5 skill invocations since last /aris-meta-optimize run
 
 set -euo pipefail
 
@@ -52,11 +52,11 @@ fi
 
 # Threshold: 5 skill invocations since last optimize
 if [ "$SINCE_LAST" -ge 5 ]; then
-    echo "📊 ARIS has logged $SINCE_LAST skill runs since last optimization. Run /meta-optimize to check for improvement opportunities."
+    echo "📊 ARIS has logged $SINCE_LAST skill runs since last optimization. Run /aris-meta-optimize to check for improvement opportunities."
 fi
 
 # Model-delta trigger (harness diet): a model bump makes existing scaffolding a
-# deletion candidate, independent of usage volume. /meta-optimize records the
+# deletion candidate, independent of usage volume. /aris-meta-optimize records the
 # session model at each run in .last_optimize_model; compare against the LATEST
 # session_start event's model. Absent files (older installs, no session_start
 # yet) silently skip.
@@ -75,6 +75,6 @@ if [ -f "$LAST_MODEL_FILE" ]; then
     ' "$EVENTS_FILE")
     LAST_MODEL=$(cat "$LAST_MODEL_FILE")
     if [ -n "$CURRENT_MODEL" ] && [ -n "$LAST_MODEL" ] && [ "$CURRENT_MODEL" != "$LAST_MODEL" ]; then
-        echo "🔁 Model changed since last optimization ($LAST_MODEL → $CURRENT_MODEL). Run /meta-optimize — a model bump makes existing scaffolding a deletion candidate (harness diet)."
+        echo "🔁 Model changed since last optimization ($LAST_MODEL → $CURRENT_MODEL). Run /aris-meta-optimize — a model bump makes existing scaffolding a deletion candidate (harness diet)."
     fi
 fi

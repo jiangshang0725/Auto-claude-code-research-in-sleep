@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests for the /integrity-forensics typed gate + append-only obligations ledger.
+Tests for the /aris-integrity-forensics typed gate + append-only obligations ledger.
 
 The invariants under test are doctrinal:
 - CLEAN_GIVEN_EVIDENCE maps to NO_NEW_BLOCKER — never any accepted/PASS token;

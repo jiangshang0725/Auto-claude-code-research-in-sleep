@@ -50,7 +50,7 @@ This document explains how to use [OpenRouter](https://openrouter.ai/) as an ARI
 | Executor | Anthropic-compatible | Anthropic, OpenRouter, or another Claude Code-compatible endpoint |
 | Reviewer | OpenAI-compatible | `https://openrouter.ai/api/v1` through `llm-chat` |
 
-OpenRouter should be treated as an opt-in reviewer backend via `/auto-review-loop-llm`. Production audit and assurance skills that depend on cross-family review should stay on `mcp__codex__codex` unless reviewer routing is intentionally changed and re-audited.
+OpenRouter should be treated as an opt-in reviewer backend via `/aris-auto-review-loop-llm`. Production audit and assurance skills that depend on cross-family review should stay on `mcp__codex__codex` unless reviewer routing is intentionally changed and re-audited.
 
 ---
 
@@ -75,7 +75,7 @@ OpenRouter should be treated as an opt-in reviewer backend via `/auto-review-loo
 ### Step 1: Clone ARIS
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git /path/to/aris_repo
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git /path/to/aris_repo
 cd /path/to/aris_repo
 ```
 
@@ -166,11 +166,11 @@ Use a specific Anthropic-family model for Claude Code execution and a non-Anthro
 
 ## Use in ARIS
 
-Use the already-shipped `/auto-review-loop-llm` skill when you want OpenRouter-backed review:
+Use the already-shipped `/aris-auto-review-loop-llm` skill when you want OpenRouter-backed review:
 
 ```bash
 claude
-> /auto-review-loop-llm "your paper topic"
+> /aris-auto-review-loop-llm "your paper topic"
 ```
 
 Do not batch-rewrite upstream skills from `mcp__codex__codex` to `mcp__llm-chat__chat`. Skills with `assurance: submission`, such as production paper audits and proof/citation checks, rely on ARIS's reviewer independence contract and should remain on the default Codex MCP path unless you intentionally update reviewer routing.
@@ -198,7 +198,7 @@ Expected: JSON response containing a `"choices"` field.
 
 ```bash
 claude
-> Read the project and verify that the /auto-review-loop-llm skill is working properly
+> Read the project and verify that the /aris-auto-review-loop-llm skill is working properly
 ```
 
 ---

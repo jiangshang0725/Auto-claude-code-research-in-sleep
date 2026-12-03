@@ -34,7 +34,7 @@ npm install -g @github/copilot-cli
 ### 2.2 Clone ARIS and install skills
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git ~/aris_repo
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git ~/aris_repo
 cd ~/your-project
 
 # Symlink install (recommended, stays in sync with upstream)
@@ -79,7 +79,7 @@ bash ~/aris_repo/tools/smart_update_copilot.sh --project ~/your-project --apply
 
 ### 2.4 Native auto-review and optional Codex MCP
 
-`/auto-review-loop` now defaults to Copilot CLI's built-in complementary
+`/aris-auto-review-loop` now defaults to Copilot CLI's built-in complementary
 `rubber-duck` subagent. ARIS verifies the native lifecycle and the actual
 cross-family model pair from Copilot session events, so this default needs no
 Codex MCP. If no complementary model is available, the loop fails closed or
@@ -93,7 +93,7 @@ and is never replaced by a generic agent under a rubber-duck label.
 
 Other reviewer skills still use their documented external backends. Configure
 Codex MCP if you use those skills, explicitly pass `— reviewer: codex`, or want
-an Anthropic/Google-executor fallback for `/auto-review-loop`:
+an Anthropic/Google-executor fallback for `/aris-auto-review-loop`:
 
 1. Install and authenticate Codex:
    ```bash
@@ -181,11 +181,11 @@ Copilot CLI reads `AGENTS.md` for project-specific instructions. The installer a
 Copilot CLI supports the **same slash command syntax** as Claude Code:
 
 ```
-/research-lit "discrete diffusion models"
-/idea-discovery "factorized gap in discrete diffusion LMs"
-/auto-review-loop "your paper topic"
-/paper-writing "NARRATIVE_REPORT.md"
-/research-pipeline "your direction"
+/aris-research-lit "discrete diffusion models"
+/aris-idea-discovery "factorized gap in discrete diffusion LMs"
+/aris-auto-review-loop "your paper topic"
+/aris-paper-writing "NARRATIVE_REPORT.md"
+/aris-research-pipeline "your direction"
 ```
 
 Skills are also auto-discovered from their `description` field — just describe what you want naturally:
@@ -203,25 +203,25 @@ Since Copilot CLI uses the same slash command syntax, **all workflows work ident
 
 ### Full Pipeline
 ```
-/research-pipeline "your research direction"
+/aris-research-pipeline "your research direction"
 ```
 
 ### Individual Workflows
 
 | Workflow | Command |
 |----------|---------|
-| W1: Idea Discovery | `/idea-discovery "direction"` |
-| W1.5: Experiment Bridge | `/experiment-bridge` |
-| W2: Auto Review | `/auto-review-loop "scope"` |
-| W3: Paper Writing | `/paper-writing "NARRATIVE_REPORT.md"` |
-| W4: Rebuttal | `/rebuttal "paper/ + reviews" — venue: ICML, character limit: 5000` |
+| W1: Idea Discovery | `/aris-idea-discovery "direction"` |
+| W1.5: Experiment Bridge | `/aris-experiment-bridge` |
+| W2: Auto Review | `/aris-auto-review-loop "scope"` |
+| W3: Paper Writing | `/aris-paper-writing "NARRATIVE_REPORT.md"` |
+| W4: Rebuttal | `/aris-rebuttal "paper/ + reviews" — venue: ICML, character limit: 5000` |
 
 ### Parameters
 
 Same syntax as Claude Code:
 ```
-/research-pipeline "topic" — effort: beast, difficulty: nightmare, auto_write: true, venue: NeurIPS
-/auto-review-loop "topic" — human checkpoint: true, compact: true
+/aris-research-pipeline "topic" — effort: beast, difficulty: nightmare, auto_write: true, venue: NeurIPS
+/aris-auto-review-loop "topic" — human checkpoint: true, compact: true
 ```
 
 ## 5. MCP Tool Calls
@@ -236,7 +236,7 @@ ARIS skills reference MCP tools by name. These work in Copilot CLI once configur
 | `mcp__zotero__*` | Search Zotero library | zotero |
 | `mcp__obsidian-vault__*` | Search Obsidian vault | obsidian-vault |
 
-> **Note:** If using `llm-chat` instead of Codex, use the adapted skill variant: `/auto-review-loop-llm`.
+> **Note:** If using `llm-chat` instead of Codex, use the adapted skill variant: `/aris-auto-review-loop-llm`.
 
 ## 6. State Files & Recovery
 
@@ -244,12 +244,12 @@ ARIS workflows persist state for crash recovery. These work identically in Copil
 
 | File | Purpose | Written by |
 |------|---------|-----------|
-| `review-stage/REVIEW_STATE.json` | Auto-review loop progress | `/auto-review-loop` |
-| `review-stage/AUTO_REVIEW.md` | Cumulative review log | `/auto-review-loop` |
-| `idea-stage/IDEA_REPORT.md` | Ranked ideas with pilot results | `/idea-discovery` |
-| `PAPER_PLAN.md` | Paper outline + claims matrix | `/paper-plan` |
-| `refine-logs/FINAL_PROPOSAL.md` | Refined method proposal | `/research-refine` |
-| `refine-logs/EXPERIMENT_PLAN.md` | Experiment roadmap | `/experiment-plan` |
+| `review-stage/REVIEW_STATE.json` | Auto-review loop progress | `/aris-auto-review-loop` |
+| `review-stage/AUTO_REVIEW.md` | Cumulative review log | `/aris-auto-review-loop` |
+| `idea-stage/IDEA_REPORT.md` | Ranked ideas with pilot results | `/aris-idea-discovery` |
+| `PAPER_PLAN.md` | Paper outline + claims matrix | `/aris-paper-plan` |
+| `refine-logs/FINAL_PROPOSAL.md` | Refined method proposal | `/aris-research-refine` |
+| `refine-logs/EXPERIMENT_PLAN.md` | Experiment roadmap | `/aris-experiment-plan` |
 
 If a session ends mid-workflow, start a new session — the skill reads state files automatically and resumes.
 
@@ -281,7 +281,7 @@ Copilot CLI supports multiple executor models. Use `/model` to switch:
 | GPT-5 | Complex reasoning, long pipelines | Premium requests |
 | o3 | Deep mathematical reasoning | Premium requests |
 
-> **Tip:** For full research pipelines (`/research-pipeline`, `/paper-writing`), use GPT-5 or o3 for best results. For quick tasks (`/research-lit`, `/paper-compile`), GPT-5 mini is sufficient.
+> **Tip:** For full research pipelines (`/aris-research-pipeline`, `/aris-paper-writing`), use GPT-5 or o3 for best results. For quick tasks (`/aris-research-lit`, `/aris-paper-compile`), GPT-5 mini is sufficient.
 
 ## 9. Copilot CLI-Specific Features
 
@@ -306,17 +306,17 @@ Use `/task` for running builds and tests alongside ARIS workflows:
 Copilot's native GitHub MCP integrates with ARIS workflows for issue/PR management:
 
 ```
-/research-pipeline "topic"
+/aris-research-pipeline "topic"
 # ... after completion ...
 # Create a PR with the paper
 ```
 
 ### Web Fetch
 
-The built-in `web_fetch` tool complements ARIS's `/research-lit` for fetching paper content:
+The built-in `web_fetch` tool complements ARIS's `/aris-research-lit` for fetching paper content:
 
 ```
-/research-lit "topic" — sources: web
+/aris-research-lit "topic" — sources: web
 ```
 
 ## 10. Limitations & Workarounds
@@ -326,13 +326,13 @@ The built-in `web_fetch` tool complements ARIS's `/research-lit` for fetching pa
 | Skills reference `CLAUDE.md` | Copilot reads `AGENTS.md` instead. The installer creates this. Skills that read `CLAUDE.md` internally will still work if you keep both files, or create a symlink: `ln -s AGENTS.md CLAUDE.md` |
 | `allowed-tools` in SKILL.md | Copilot respects these but requires user-level permission flags (`--allow-tool`) to actually execute |
 | Native rubber-duck unavailable | Check whether `/subagents` exposes/enables `rubber-duck`; ARIS does not change this setting automatically. If unavailable, configure an opposite-family external fallback or use an account/session that exposes it |
-| Native complementary model unavailable | `/auto-review-loop` never accepts a same/unknown-family review. Configure an opposite-family external fallback (Codex for Anthropic/Google executors; a non-OpenAI manual reviewer for OpenAI executors), or switch the Copilot session model/account |
+| Native complementary model unavailable | `/aris-auto-review-loop` never accepts a same/unknown-family review. Configure an opposite-family external fallback (Codex for Anthropic/Google executors; a non-OpenAI manual reviewer for OpenAI executors), or switch the Copilot session model/account |
 | No auto-compact recovery | Copilot CLI handles long sessions natively. Use state files for manual recovery if needed |
 | Context window varies by model | GPT-5 mini has smaller context. For long pipelines, use GPT-5 or break into stages |
 
 ### Cross-Model Review Consideration
 
-For `/auto-review-loop`, native rubber-duck chooses a complementary model and
+For `/aris-auto-review-loop`, native rubber-duck chooses a complementary model and
 ARIS rejects same/unknown-family evidence. If you explicitly force Codex while
 the Copilot executor is also OpenAI-family—or use another reviewer skill whose
 default is Codex—choose a non-OpenAI external reviewer instead:
@@ -370,11 +370,11 @@ bash ~/aris_repo/tools/install_aris_copilot.sh ~/your-project --reconcile
 copilot --allow-tool='write' --allow-tool='shell'
 
 # Run workflows (same as Claude Code)
-/research-lit "discrete diffusion models"
-/idea-discovery "factorized gap" — effort: max
-/auto-review-loop "paper topic" — difficulty: hard
-/paper-writing "NARRATIVE_REPORT.md" — venue: NeurIPS
-/rebuttal "paper/ + reviews" — venue: ICML, character limit: 5000
+/aris-research-lit "discrete diffusion models"
+/aris-idea-discovery "factorized gap" — effort: max
+/aris-auto-review-loop "paper topic" — difficulty: hard
+/aris-paper-writing "NARRATIVE_REPORT.md" — venue: NeurIPS
+/aris-rebuttal "paper/ + reviews" — venue: ICML, character limit: 5000
 ```
 
 ## 12. Migration Checklist: Claude Code → Copilot CLI
@@ -384,5 +384,5 @@ copilot --allow-tool='write' --allow-tool='shell'
 - [ ] Copy `CLAUDE.md` content to `AGENTS.md` (or keep both + symlink)
 - [ ] Set permission flags: `--allow-tool='write' --allow-tool='shell'`
 - [ ] Verify: type `/` to see ARIS skills listed
-- [ ] Test native default: `/auto-review-loop "small review scope"`
-- [ ] If using external reviewer skills, test `/research-review "your draft"`
+- [ ] Test native default: `/aris-auto-review-loop "small review scope"`
+- [ ] If using external reviewer skills, test `/aris-research-review "your draft"`

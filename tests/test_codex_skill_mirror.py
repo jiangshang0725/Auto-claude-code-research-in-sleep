@@ -70,26 +70,26 @@ def test_codex_mirror_wiki_writers_wired() -> None:
     # claim-status contradiction (the SHARED research_wiki.py validator rejects
     # supported/partial/invalidated as claim statuses, so a mirror that still instructs it
     # is a live broken path for Codex-CLI users).
-    r2c = read(CODEX_SKILLS / "result-to-claim" / "SKILL.md")
+    r2c = read(CODEX_SKILLS / "aris-result-to-claim" / "SKILL.md")
     assert "add_experiment" in r2c and "EXP_NODE_OK" in r2c, \
         "mirror result-to-claim must create the exp node via add_experiment + gate edges on EXP_NODE_OK"
     assert re.search(r"status\s*(?:→|->|:)\s*(supported|partial|invalidated)", r2c) is None, \
         "mirror result-to-claim must NOT set a claim status to an empirical value"
-    assert "upsert_idea" in read(CODEX_SKILLS / "idea-creator" / "SKILL.md"), \
+    assert "upsert_idea" in read(CODEX_SKILLS / "aris-idea-creator" / "SKILL.md"), \
         "mirror idea-creator must record ideas via upsert_idea (not freehand)"
-    assert "add_claim" in read(CODEX_SKILLS / "proof-checker" / "SKILL.md"), \
+    assert "add_claim" in read(CODEX_SKILLS / "aris-proof-checker" / "SKILL.md"), \
         "mirror proof-checker must mint claims via add_claim (Phase 5.5 birth point)"
-    we = read(CODEX_SKILLS / "wiki-enrich" / "SKILL.md")
-    assert "populate via /proof-checker" in we and "populate via /result-to-claim" not in we, \
-        "mirror wiki-enrich must point claim-population at /proof-checker"
-    rw = read(CODEX_SKILLS / "research-wiki" / "SKILL.md")
+    we = read(CODEX_SKILLS / "aris-wiki-enrich" / "SKILL.md")
+    assert "populate via /aris-proof-checker" in we and "populate via /aris-result-to-claim" not in we, \
+        "mirror wiki-enrich must point claim-population at /aris-proof-checker"
+    rw = read(CODEX_SKILLS / "aris-research-wiki" / "SKILL.md")
     assert "set_claim_status" not in rw, \
         "mirror research-wiki must not set claim status (empirical support is edge-only)"
-    assert "add_claim" in rw, "mirror research-wiki must document the /proof-checker claim birth point (Hook 4)"
+    assert "add_claim" in rw, "mirror research-wiki must document the /aris-proof-checker claim birth point (Hook 4)"
     # No mainline-convention bleed in the synced mirror files: no `.aris/tools` resolver,
     # no mainline `.aris/installed-skills.txt` manifest, and no bare `research_wiki.py <sub>`
     # call (Codex global-install won't have it on PATH — must be `python3 "$WIKI_SCRIPT"`).
-    for name in ("result-to-claim", "idea-creator", "proof-checker", "research-wiki", "wiki-enrich"):
+    for name in ("aris-result-to-claim", "aris-idea-creator", "aris-proof-checker", "aris-research-wiki", "aris-wiki-enrich"):
         t = read(CODEX_SKILLS / name / "SKILL.md")
         assert ".aris/tools" not in t, f"{name} mirror leaked the mainline .aris/tools resolver"
         assert ".aris/installed-skills.txt" not in t, f"{name} mirror leaked the mainline manifest (use installed-skills-codex.txt)"
@@ -113,7 +113,7 @@ def test_skill_inventory_check_is_cli_runnable() -> None:
 
 
 def test_codex_render_html_strips_bom_frontmatter() -> None:
-    script = CODEX_SKILLS / "render-html" / "scripts" / "render_html.py"
+    script = CODEX_SKILLS / "aris-render-html" / "scripts" / "render_html.py"
     spec = importlib.util.spec_from_file_location("codex_render_html", script)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
@@ -185,15 +185,15 @@ def test_codex_review_assurance_is_explicit_and_honest() -> None:
     assert not offenders, "Codex base mirror falsely claims cross-family review:\n" + "\n".join(offenders)
 
     provisional_skills = {
-        "auto-review-loop", "research-review", "paper-writing", "render-html",
-        "proof-checker", "paper-claim-audit", "citation-audit", "kill-argument",
-        "experiment-audit", "result-to-claim", "meta-apply",
+        "aris-auto-review-loop", "aris-research-review", "aris-paper-writing", "aris-render-html",
+        "aris-proof-checker", "aris-paper-claim-audit", "aris-citation-audit", "aris-kill-argument",
+        "aris-experiment-audit", "aris-result-to-claim", "aris-meta-apply",
     }
     for skill in provisional_skills:
         text = read(CODEX_SKILLS / skill / "SKILL.md")
         assert "provisional" in text, f"{skill} must document same-family provisional output"
 
-    experiment_audit = read(CODEX_SKILLS / "experiment-audit" / "SKILL.md")
+    experiment_audit = read(CODEX_SKILLS / "aris-experiment-audit" / "SKILL.md")
     for field in (
         "executor_model", "executor_family", "reviewer_model", "reviewer_family",
         "review_independence", "acceptance_status", "trace_path", "verdict_id",
@@ -201,7 +201,7 @@ def test_codex_review_assurance_is_explicit_and_honest() -> None:
         assert field in experiment_audit, f"experiment-audit must emit {field}"
     assert "Executor — Claude" not in experiment_audit
 
-    result_to_claim = read(CODEX_SKILLS / "result-to-claim" / "SKILL.md")
+    result_to_claim = read(CODEX_SKILLS / "aris-result-to-claim" / "SKILL.md")
     assert "traced `BLOCKED` review record" in result_to_claim
     assert "do not block the pipeline" not in result_to_claim
 
@@ -244,7 +244,7 @@ def test_codex_review_assurance_is_explicit_and_honest() -> None:
 
 
 def test_codex_auto_review_has_one_receipt_append_phase() -> None:
-    text = read(CODEX_SKILLS / "auto-review-loop" / "SKILL.md")
+    text = read(CODEX_SKILLS / "aris-auto-review-loop" / "SKILL.md")
     gate = text.split("#### Phase B.5.1: Stop-Evaluation Gate", 1)[1].split(
         "#### Phase B.6:", 1
     )[0]
@@ -258,31 +258,31 @@ def test_codex_auto_review_has_one_receipt_append_phase() -> None:
 
 def test_overlay_boundaries_are_exact() -> None:
     expected_claude = {
-        "auto-paper-improvement-loop",
-        "auto-review-loop",
-        "novelty-check",
-        "paper-figure",
-        "paper-plan",
-        "paper-write",
-        "research-refine",
-        "research-review",
+        "aris-auto-paper-improvement-loop",
+        "aris-auto-review-loop",
+        "aris-novelty-check",
+        "aris-paper-figure",
+        "aris-paper-plan",
+        "aris-paper-write",
+        "aris-research-refine",
+        "aris-research-review",
     }
     expected_gemini = {
-        "auto-paper-improvement-loop",
-        "auto-review-loop",
-        "grant-proposal",
-        "idea-creator",
-        "idea-discovery",
-        "idea-discovery-robot",
-        "novelty-check",
-        "paper-figure",
-        "paper-plan",
-        "paper-poster-html",
-        "paper-slides",
-        "paper-write",
-        "paper-writing",
-        "research-refine",
-        "research-review",
+        "aris-auto-paper-improvement-loop",
+        "aris-auto-review-loop",
+        "aris-grant-proposal",
+        "aris-idea-creator",
+        "aris-idea-discovery",
+        "aris-idea-discovery-robot",
+        "aris-novelty-check",
+        "aris-paper-figure",
+        "aris-paper-plan",
+        "aris-paper-poster-html",
+        "aris-paper-slides",
+        "aris-paper-write",
+        "aris-paper-writing",
+        "aris-research-refine",
+        "aris-research-review",
     }
     assert skill_names(CLAUDE_OVERLAY) == expected_claude
     assert skill_names(GEMINI_OVERLAY) == expected_gemini
@@ -290,10 +290,10 @@ def test_overlay_boundaries_are_exact() -> None:
 
 def test_non_degrading_skill_rules_are_documented() -> None:
     checks = {
-        "comm-lit-review": "Do not silently downgrade",
-        "research-lit": "stop and ask the user to configure",
-        "paper-poster-html": "Do not silently degrade",
-        "pixel-art": "Do not silently downgrade",
+        "aris-comm-lit-review": "Do not silently downgrade",
+        "aris-research-lit": "stop and ask the user to configure",
+        "aris-paper-poster-html": "Do not silently degrade",
+        "aris-pixel-art": "Do not silently downgrade",
     }
     for name, needle in checks.items():
         text = read(CODEX_SKILLS / name / "SKILL.md")
@@ -302,12 +302,12 @@ def test_non_degrading_skill_rules_are_documented() -> None:
 
 def test_gemini_literature_search_uses_agy_in_both_skill_packs() -> None:
     for skills in (MAIN_SKILLS, CODEX_SKILLS):
-        search = read(skills / "gemini-search" / "SKILL.md")
-        research_lit = read(skills / "research-lit" / "SKILL.md")
+        search = read(skills / "aris-gemini-search" / "SKILL.md")
+        research_lit = read(skills / "aris-research-lit" / "SKILL.md")
 
         assert 'agy --sandbox -p "$prompt"' in search
         assert 'agy --sandbox --model "$model" -p "$prompt"' in search
-        assert "../gemini-search/SKILL.md" in research_lit
+        assert "../aris-gemini-search/SKILL.md" in research_lit
         assert "auto-gemini-3" not in search + research_lit
 
 
@@ -322,17 +322,17 @@ def test_codex_skill_helper_commands_use_installed_aris_repo() -> None:
         r"relative to the project root",
     ]
     allowed_bundled_mentions = {
-        "experiment-queue",
+        "aris-experiment-queue",
     }
     allowed_claude_style_fallbacks = {
-        "alphaxiv",
-        "arxiv",
-        "deepxiv",
-        "exa-search",
-        "figure-spec",
-        "research-lit",
-        "research-wiki",
-        "semantic-scholar",
+        "aris-alphaxiv",
+        "aris-arxiv",
+        "aris-deepxiv",
+        "aris-exa-search",
+        "aris-figure-spec",
+        "aris-research-lit",
+        "aris-research-wiki",
+        "aris-semantic-scholar",
     }
 
     failures: list[str] = []
@@ -363,7 +363,7 @@ def test_codex_shared_reference_links_exist() -> None:
 
 def test_codex_high_risk_skills_preserve_claude_semantics() -> None:
     required_terms = {
-        "auto-review-loop": [
+        "aris-auto-review-loop": [
             "REVIEWER_DIFFICULTY",
             "Reviewer Memory",
             "Debate Protocol",
@@ -374,7 +374,7 @@ def test_codex_high_risk_skills_preserve_claude_semantics() -> None:
             "Phase B.6",
             "Debate Transcript",
         ],
-        "research-pipeline": [
+        "aris-research-pipeline": [
             "REVIEWER_DIFFICULTY",
             "Reviewer Memory",
             "Debate Protocol",
@@ -385,7 +385,7 @@ def test_codex_high_risk_skills_preserve_claude_semantics() -> None:
             "experiment-queue",
             "Stage 6: Paper Writing",
         ],
-        "experiment-bridge": [
+        "aris-experiment-bridge": [
             "Vast.ai",
             "Modal",
             "rescue",
@@ -393,33 +393,33 @@ def test_codex_high_risk_skills_preserve_claude_semantics() -> None:
             "CODE_REVIEW",
             "Fresh-Agent Code Review",
         ],
-        "run-experiment": [
+        "aris-run-experiment": [
             "Vast.ai",
             "Modal",
             "hourly cost",
             "rescue",
         ],
-        "monitor-experiment": [
+        "aris-monitor-experiment": [
             "Vast.ai",
             "Modal",
             "W&B dashboard links",
             "cost",
         ],
-        "research-review": [
+        "aris-research-review": [
             "Review Tracing",
             "oracle-pro",
         ],
-        "research-lit": [
+        "aris-research-lit": [
             "semantic-scholar",
             "Semantic Scholar API search",
             "semantic_scholar_fetch.py",
         ],
-        "arxiv": [
+        "aris-arxiv": [
             "Update Research Wiki",
             "integration-contract.md",
             ".aris/installed-skills-codex.txt",
         ],
-        "rebuttal": [
+        "aris-rebuttal": [
             "Review Tracing",
             "oracle-pro",
         ],
@@ -437,18 +437,18 @@ def test_codex_high_risk_skills_preserve_claude_semantics() -> None:
 
 def test_codex_medium_risk_skills_preserve_claude_semantics() -> None:
     required_terms = {
-        "idea-creator": [
+        "aris-idea-creator": [
             "Load Research Wiki",
             "query_pack.md",
             "Write Ideas to Research Wiki",
             "review-tracing.md",
         ],
-        "idea-discovery": [
+        "aris-idea-discovery": [
             "Load Research Brief",
             "RESEARCH_BRIEF.md",
             "Research Brief",
         ],
-        "paper-writing": [
+        "aris-paper-writing": [
             "Architecture & Illustration Generation",
             "Submission pre-flight checklist",
             "Invoking the four audits",
@@ -456,11 +456,11 @@ def test_codex_medium_risk_skills_preserve_claude_semantics() -> None:
             "Optional hardening",
             "assurance-contract.md",
         ],
-        "deepxiv": [
+        "aris-deepxiv": [
             "Semantic Scholar",
             "integration-contract.md",
         ],
-        "comm-lit-review": [
+        "aris-comm-lit-review": [
             "Source Selection",
             "Retrieval Order",
             "Graceful degradation rules",
@@ -468,7 +468,7 @@ def test_codex_medium_risk_skills_preserve_claude_semantics() -> None:
             "ScienceDirect",
             "ACM Digital Library",
         ],
-        "mermaid-diagram": [
+        "aris-mermaid-diagram": [
             "inspect the generated PNG",
             "each arrow has the intended source, target, and direction",
             "re-render and inspect the affected areas",
@@ -487,13 +487,13 @@ def test_codex_medium_risk_skills_preserve_claude_semantics() -> None:
 
 def test_codex_optional_helpers_are_guarded() -> None:
     checks = {
-        "research-lit": [
+        "aris-research-lit": [
             'if [ -n "$DEEPXIV_FETCHER" ]; then',
             'if [ -n "$EXA_FETCHER" ]; then',
             'echo "DeepXiv unavailable',
             'echo "Exa unavailable',
         ],
-        "deepxiv": [
+        "aris-deepxiv": [
             '[ -n "$DEEPXIV_FETCHER" ] && python3 "$DEEPXIV_FETCHER"',
             "fall back to raw `deepxiv` commands",
         ],
@@ -505,7 +505,7 @@ def test_codex_optional_helpers_are_guarded() -> None:
 
 
 def test_codex_training_check_defaults_to_interactive_watch() -> None:
-    text = read(CODEX_SKILLS / "training-check" / "SKILL.md")
+    text = read(CODEX_SKILLS / "aris-training-check" / "SKILL.md")
     assert "interactive watch" in text
     assert "交互式训练监控模式" in text
     assert "every 30 minutes" in text
@@ -520,16 +520,16 @@ def test_codex_training_check_defaults_to_interactive_watch() -> None:
 
 
 def test_codex_skill_instructions_use_codex_paths() -> None:
-    auto_paper = read(CODEX_SKILLS / "auto-paper-improvement-loop" / "SKILL.md")
-    paper_writing = read(CODEX_SKILLS / "paper-writing" / "SKILL.md")
-    figure_spec = read(CODEX_SKILLS / "figure-spec" / "SKILL.md")
-    meta_optimize = read(CODEX_SKILLS / "meta-optimize" / "SKILL.md")
+    auto_paper = read(CODEX_SKILLS / "aris-auto-paper-improvement-loop" / "SKILL.md")
+    paper_writing = read(CODEX_SKILLS / "aris-paper-writing" / "SKILL.md")
+    figure_spec = read(CODEX_SKILLS / "aris-figure-spec" / "SKILL.md")
+    meta_optimize = read(CODEX_SKILLS / "aris-meta-optimize" / "SKILL.md")
 
     assert "~/.codex/feishu.json" in auto_paper
     assert "~/.claude/feishu.json" not in auto_paper
     assert ".aris/installed-skills-codex.txt" in paper_writing
-    assert ".agents/skills/paper-writing" in paper_writing
-    assert "~/.claude/skills/paper-writing/SKILL.md" not in paper_writing
+    assert ".agents/skills/aris-paper-writing" in paper_writing
+    assert "~/.claude/skills/aris-paper-writing/SKILL.md" not in paper_writing
     assert "~/.claude/settings.json" not in paper_writing
     assert 'python3 "$FIGURE_RENDERER"' in figure_spec
     assert '[ -n "$FIGURE_RENDERER" ] ||' in figure_spec
@@ -540,7 +540,7 @@ def test_codex_skill_instructions_use_codex_paths() -> None:
 
 
 def test_codex_experiment_queue_points_to_bundled_helpers() -> None:
-    text = read(CODEX_SKILLS / "experiment-queue" / "SKILL.md")
+    text = read(CODEX_SKILLS / "aris-experiment-queue" / "SKILL.md")
 
     assert "tools/experiment_queue/queue_manager.py" in text
     assert "tools/experiment_queue/build_manifest.py" in text

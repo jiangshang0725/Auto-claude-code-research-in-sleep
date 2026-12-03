@@ -83,7 +83,7 @@ ModelScope 同时提供两套 API 端点，分别对应 ARIS 的两个角色：
 ### Step 1：克隆仓库
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 ```
 
@@ -141,7 +141,7 @@ cp -r skills/* ~/.claude/skills/
 项目中有 **46 个 skill** 在 frontmatter 里授权了 `mcp__codex__codex`（依赖 OpenAI Responses API，ModelScope 不支持），其中 **28 个**正文里有实际的调用块。在启动 Claude Code 后执行以下指令，让它自动完成改写：
 
 ```
-Read skills/auto-review-loop-llm/SKILL.md as a reference.
+Read skills/aris-auto-review-loop-llm/SKILL.md as a reference.
 It replaces mcp__codex__codex with mcp__llm-chat__chat.
 Now rewrite ALL other skills that use mcp__codex__codex / mcp__codex__codex-reply
 to use mcp__llm-chat__chat instead, following the same pattern.
@@ -176,16 +176,16 @@ claude
 ### 直接可用（无需改写）
 
 ```
-/auto-review-loop-llm "你的论文主题"    # 已原生支持 llm-chat MCP
+/aris-auto-review-loop-llm "你的论文主题"    # 已原生支持 llm-chat MCP
 ```
 
 ### 改写后可用（Step 6 完成后）
 
 ```
-/idea-discovery "你的研究方向"          # 工作流 1：文献 → idea → 查新 → 精炼 → 实验规划
-/auto-review-loop "你的论文主题"        # 工作流 2：自动 review 循环
-/paper-writing "NARRATIVE_REPORT.md"   # 工作流 3：叙事 → LaTeX → PDF
-/research-pipeline "你的研究方向"       # 完整流水线：1 → 2 → 3
+/aris-idea-discovery "你的研究方向"          # 工作流 1：文献 → idea → 查新 → 精炼 → 实验规划
+/aris-auto-review-loop "你的论文主题"        # 工作流 2：自动 review 循环
+/aris-paper-writing "NARRATIVE_REPORT.md"   # 工作流 3：叙事 → LaTeX → PDF
+/aris-research-pipeline "你的研究方向"       # 完整流水线：1 → 2 → 3
 ```
 
 ---
@@ -262,7 +262,7 @@ claude
 | 并发限制 | 有，具体见 [API 使用限制](https://www.modelscope.cn/docs/model-service/API-Inference/limits) |
 | 自动化使用 | **允许**（无 Coding Plan 式限制） |
 
-> 对于典型的 `/auto-review-loop`（4 轮，每轮 ~10 次 API 调用），一天可跑 ~50 次完整循环，远超日常使用需求。
+> 对于典型的 `/aris-auto-review-loop`（4 轮，每轮 ~10 次 API 调用），一天可跑 ~50 次完整循环，远超日常使用需求。
 
 ---
 

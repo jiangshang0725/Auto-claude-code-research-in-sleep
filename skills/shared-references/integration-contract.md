@@ -14,16 +14,16 @@ pressure and the caller has no way to detect it.
 
 Two bugs in the same week, same pathology:
 
-1. **Assurance gate bypass (2026-04-21).** `/paper-writing` ran at
-   `— effort: beast` silently skipped `/proof-checker`,
-   `/paper-claim-audit`, and `/citation-audit` because each phase's
+1. **Assurance gate bypass (2026-04-21).** `/aris-paper-writing` ran at
+   `— effort: beast` silently skipped `/aris-proof-checker`,
+   `/aris-paper-claim-audit`, and `/aris-citation-audit` because each phase's
    content detector could return negative and the outer prose said
    "audit is optional."
-2. **Research wiki ingest no-op (2026-04-21).** `/research-wiki init`
+2. **Research wiki ingest no-op (2026-04-21).** `/aris-research-wiki init`
    created `research-wiki/papers/` but no paper ever landed there:
-   `/arxiv`, `/alphaxiv`, `/deepxiv`, `/semantic-scholar`, `/exa-search`,
+   `/aris-arxiv`, `/aris-alphaxiv`, `/aris-deepxiv`, `/aris-semantic-scholar`, `/aris-exa-search`,
    raw `Read`/`WebFetch` — none carried a wiki-ingest hook, and the two
-   that did (`/research-lit`, `/idea-creator`) only had soft prose
+   that did (`/aris-research-lit`, `/aris-idea-creator`) only had soft prose
    ("optional and automatic").
 
 Both bugs ship through the same gap: **one skill "called" another via
@@ -67,7 +67,7 @@ ARIS repo — MUST use the resolution chain. The chain's middle layer
 (`tools/<helper>`) covers the in-repo case at the same code path,
 with no special-casing needed. The exception that used to live here
 ("helpers run from inside ARIS repo may stay plain `tools/...`")
-caused the canonical user-report bug: `/paper-writing` invoked from
+caused the canonical user-report bug: `/aris-paper-writing` invoked from
 a downstream paper project could not find `verify_paper_audits.sh`
 because the prose endorsed the hardcoded form.
 
@@ -193,7 +193,7 @@ helper's exit code so the cascade fires even under `set -e`.
 
 **D2. Multi-source aggregate — invoke every resolved source,
 aggregate results.** Use when the SKILL ranks or dedupes across all
-available sources (e.g. `/research-lit` querying S2 + arxiv +
+available sources (e.g. `/aris-research-lit` querying S2 + arxiv +
 OpenAlex + Exa). Each source's success/failure is recorded; the
 SKILL proceeds with a (possibly partial) aggregate if at least one
 source contributed.
@@ -322,26 +322,26 @@ here first.
 | Helper (canonical name) | Policy | Rationale |
 |---|---|---|
 | `verify_paper_audits.sh` | A (gate) | Exit code is the source of truth for submission readiness |
-| `copilot_native_evidence.py` | A (gate) | Binds `/auto-review-loop` to the current Copilot root session and revalidates the native `rubber-duck` lifecycle, actual model pair, and raw response; without verified evidence, a native verdict cannot stop the loop |
-| `review_gate.py` | A (gate) | Authoritative stop/continue/escalate transition table for `/auto-review-loop`; missing helper means the loop cannot safely decide termination |
+| `copilot_native_evidence.py` | A (gate) | Binds `/aris-auto-review-loop` to the current Copilot root session and revalidates the native `rubber-duck` lifecycle, actual model pair, and raw response; without verified evidence, a native verdict cannot stop the loop |
+| `review_gate.py` | A (gate) | Authoritative stop/continue/escalate transition table for `/aris-auto-review-loop`; missing helper means the loop cannot safely decide termination |
 | `save_trace.sh` | C (forensic) | Trace artifacts are load-bearing for audit traceability and reviewer-independence audit |
 | `research_wiki.py ingest_paper` (caller skills) | B (side-effect) | Primary output (idea ranking, paper summary) is delivered without wiki ingestion |
-| `research_wiki.py` (in `/research-wiki` itself) | A (gate) | The SKILL is the wiki tool; missing helper means no functionality (Variant A in `wiki-helper-resolution.md`) |
+| `research_wiki.py` (in `/aris-research-wiki` itself) | A (gate) | The SKILL is the wiki tool; missing helper means no functionality (Variant A in `wiki-helper-resolution.md`) |
 | `verify_wiki_coverage.sh` | E (diagnostic) | Reports coverage gaps; not load-bearing on any research outcome |
 | `verify_papers.py` | D1 (primary + fallback cascade) | Filters candidate papers via arXiv/CrossRef/S2 cross-checks; when unresolved **or** invocation fails, callers emit a degraded `verified_papers.json` tagging every candidate `status=unverified, method=none` with explicit WARN |
-| `arxiv_fetch.py`, `semantic_scholar_fetch.py`, `deepxiv_fetch.py`, `exa_search.py`, `keenable_search.py`, `firecrawl_search.py`, `openalex_fetch.py` | D2 (multi-source aggregate) when SKILL queries multiple sources (e.g. `/research-lit`); D1 (cascade) when a single source suffices | Each fetcher is one paper-discovery source; SKILLs aggregate or cascade across resolved sources and record which contributed |
+| `arxiv_fetch.py`, `semantic_scholar_fetch.py`, `deepxiv_fetch.py`, `exa_search.py`, `keenable_search.py`, `firecrawl_search.py`, `openalex_fetch.py` | D2 (multi-source aggregate) when SKILL queries multiple sources (e.g. `/aris-research-lit`); D1 (cascade) when a single source suffices | Each fetcher is one paper-discovery source; SKILLs aggregate or cascade across resolved sources and record which contributed |
 | `extract_paper_style.py` | A when activation predicate `literal "— style-ref:" or equivalent in $ARGUMENTS` is true; not invoked otherwise | If the user asked for style transfer and the helper is unresolved, the SKILL cannot satisfy the request |
-| `paper_illustration_image2.py` (`preflight`, `finalize`, `verify`) | A (skill-local gate) | Image2 finalization cannot complete without these checks; verify exits 1 on missing artifacts and that is a skill-local gate (the parent paper-writing workflow may still continue with the alternate illustration path). **Phase 3.2 move**: canonical location is `skills/paper-illustration-image2/scripts/paper_illustration_image2.py`; `tools/paper_illustration_image2.py` retained as `os.execv` shim for legacy resolver layers. |
-| `figure_renderer.py` | A (skill-local gate, single-skill) | `figure-spec` cannot produce vector SVG output without the renderer. **Phase 3.1 move**: canonical location is `skills/figure-spec/scripts/figure_renderer.py`; `tools/figure_renderer.py` retained as `os.execv` shim for legacy resolver layers. |
-| `experiment_queue/queue_manager.py`, `experiment_queue/build_manifest.py` | A (skill-local gate, single-skill) | `/experiment-queue` cannot operate without these; canonical resolver applies the same chain. **Phase 3.3 move**: canonical location is `skills/experiment-queue/scripts/{queue_manager.py, build_manifest.py}`; both `tools/experiment_queue/*.py` retained as `os.execv` shims for legacy resolver layers. |
+| `paper_illustration_image2.py` (`preflight`, `finalize`, `verify`) | A (skill-local gate) | Image2 finalization cannot complete without these checks; verify exits 1 on missing artifacts and that is a skill-local gate (the parent paper-writing workflow may still continue with the alternate illustration path). **Phase 3.2 move**: canonical location is `skills/aris-paper-illustration-image2/scripts/paper_illustration_image2.py`; `tools/paper_illustration_image2.py` retained as `os.execv` shim for legacy resolver layers. |
+| `figure_renderer.py` | A (skill-local gate, single-skill) | `figure-spec` cannot produce vector SVG output without the renderer. **Phase 3.1 move**: canonical location is `skills/aris-figure-spec/scripts/figure_renderer.py`; `tools/figure_renderer.py` retained as `os.execv` shim for legacy resolver layers. |
+| `experiment_queue/queue_manager.py`, `experiment_queue/build_manifest.py` | A (skill-local gate, single-skill) | `/aris-experiment-queue` cannot operate without these; canonical resolver applies the same chain. **Phase 3.3 move**: canonical location is `skills/aris-experiment-queue/scripts/{queue_manager.py, build_manifest.py}`; both `tools/experiment_queue/*.py` retained as `os.execv` shims for legacy resolver layers. |
 | `overleaf_audit.sh` | E (diagnostic) | Reports overleaf sync drift; surfaces gaps but does not gate the parent workflow |
-| `evidence_check.py` (in `/result-to-claim`, `/paper-claim-audit`) | B (side-effect) | Deterministic pre-check that downgrades hallucinated-evidence claims before the Codex jury; if unresolved the jury still runs (warn-and-skip). A deterministic gate DRIVES, it does not ACQUIT — `verified` means the cited number exists, not that it supports the claim |
-| `capture_filter.py` (in `/research-wiki` capture, `/meta-optimize` Step 3) | B (side-effect) | Anti-self-poisoning screen on durable captures; if unresolved the capture proceeds (the screen is advisory, and a passing screen is never an ACCEPT — the cross-model jury still judges) |
-| `provenance.py` (in `/meta-apply`; `assert_cross_family`/`stamp`) | A (gate) | The landing acquittal: if unresolved, `/meta-apply` cannot verify author≠reviewer family and MUST refuse to land (fail-closed). `stamp()` itself raises on same-family, so an unresolved or same-family case blocks the corpus mutation |
-| `run_state.py` (in `/research-pipeline`) | B (side-effect) | Resumability is a convenience; the pipeline still runs end-to-end without it (warn-and-skip, never block). Predicate = `RESUMABLE` / `— resume <run_id>` set |
-| `forensics_gate.py` (in `/integrity-forensics`, `/paper-writing` Phase 5.9/6.0, `/resubmit-pipeline`) | A (gate) | Typed policy gate + append-only obligations ledger for the Anti-Autoresearch launcher; at `assurance: submission` an unresolved helper blocks the Final Report / Overleaf push (never improvise the gate). `fresh` is the one-command downstream preflight; exit code is the source of truth |
-| `iteration_log.py` (in `/research-pipeline`, `/idea-discovery`) | B (side-effect) | Stall→pivot ledger is a convenience for overnight loops; the pipeline runs without it (warn-and-skip, never block). Predicate = an overnight heartbeat is driving the loop. Mainline-only for now (Codex-mirror sync pending external-cadence mirror). |
-| `cx_verify.py` (in `/citation-crosscheck` Step 3.5) | A (gate) | The fan-out's requirement-(4) **deterministic verifier gate** (`fan-out-pattern.md`): it assigns every `MATCH`/`MINOR` that is granted without a fetch (Step 4 may still resolve an `ESCALATE` to those labels, but only on the main agent's own primary-source evidence), and it FAILS CLOSED to `ESCALATE` (→ main-agent primary-source fetch) on any differing/absent identifying field, unknown venue pair, routing flag, or `found != true`. If unresolved, the skill MUST refuse to run rather than let the agent hand-assign verdicts. A deterministic gate DRIVES, it does not ACQUIT — a `MATCH` means "two independent records concur", never "verified against the publisher of record", and the gate never emits `MISMATCH`. Ships `--selftest` (run it before trusting the gate) and `--expect <CITED_KEY_COUNT>` (coverage/empty/duplicate-join check). Owner-local under `skills/citation-crosscheck/scripts/` (Layer 0); the Codex mirror resolves the same script via the Codex hybrid chain. |
+| `evidence_check.py` (in `/aris-result-to-claim`, `/aris-paper-claim-audit`) | B (side-effect) | Deterministic pre-check that downgrades hallucinated-evidence claims before the Codex jury; if unresolved the jury still runs (warn-and-skip). A deterministic gate DRIVES, it does not ACQUIT — `verified` means the cited number exists, not that it supports the claim |
+| `capture_filter.py` (in `/aris-research-wiki` capture, `/aris-meta-optimize` Step 3) | B (side-effect) | Anti-self-poisoning screen on durable captures; if unresolved the capture proceeds (the screen is advisory, and a passing screen is never an ACCEPT — the cross-model jury still judges) |
+| `provenance.py` (in `/aris-meta-apply`; `assert_cross_family`/`stamp`) | A (gate) | The landing acquittal: if unresolved, `/aris-meta-apply` cannot verify author≠reviewer family and MUST refuse to land (fail-closed). `stamp()` itself raises on same-family, so an unresolved or same-family case blocks the corpus mutation |
+| `run_state.py` (in `/aris-research-pipeline`) | B (side-effect) | Resumability is a convenience; the pipeline still runs end-to-end without it (warn-and-skip, never block). Predicate = `RESUMABLE` / `— resume <run_id>` set |
+| `forensics_gate.py` (in `/aris-integrity-forensics`, `/aris-paper-writing` Phase 5.9/6.0, `/aris-resubmit-pipeline`) | A (gate) | Typed policy gate + append-only obligations ledger for the Anti-Autoresearch launcher; at `assurance: submission` an unresolved helper blocks the Final Report / Overleaf push (never improvise the gate). `fresh` is the one-command downstream preflight; exit code is the source of truth |
+| `iteration_log.py` (in `/aris-research-pipeline`, `/aris-idea-discovery`) | B (side-effect) | Stall→pivot ledger is a convenience for overnight loops; the pipeline runs without it (warn-and-skip, never block). Predicate = an overnight heartbeat is driving the loop. Mainline-only for now (Codex-mirror sync pending external-cadence mirror). |
+| `cx_verify.py` (in `/aris-citation-crosscheck` Step 3.5) | A (gate) | The fan-out's requirement-(4) **deterministic verifier gate** (`fan-out-pattern.md`): it assigns every `MATCH`/`MINOR` that is granted without a fetch (Step 4 may still resolve an `ESCALATE` to those labels, but only on the main agent's own primary-source evidence), and it FAILS CLOSED to `ESCALATE` (→ main-agent primary-source fetch) on any differing/absent identifying field, unknown venue pair, routing flag, or `found != true`. If unresolved, the skill MUST refuse to run rather than let the agent hand-assign verdicts. A deterministic gate DRIVES, it does not ACQUIT — a `MATCH` means "two independent records concur", never "verified against the publisher of record", and the gate never emits `MISMATCH`. Ships `--selftest` (run it before trusting the gate) and `--expect <CITED_KEY_COUNT>` (coverage/empty/duplicate-join check). Owner-local under `skills/aris-citation-crosscheck/scripts/` (Layer 0); the Codex mirror resolves the same script via the Codex hybrid chain. |
 
 When a SKILL invokes a helper not listed above, add the row here as
 part of the same commit and link the chosen policy. Inconsistency in
@@ -378,16 +378,16 @@ the first thing to get skipped.
 
 ```
 📋 Submission audits required before Final Report:
-   [ ] 1. /proof-checker   → paper/PROOF_AUDIT.json
-   [ ] 2. /paper-claim-audit → paper/PAPER_CLAIM_AUDIT.json
-   [ ] 3. /citation-audit  → paper/CITATION_AUDIT.json
+   [ ] 1. /aris-proof-checker   → paper/PROOF_AUDIT.json
+   [ ] 2. /aris-paper-claim-audit → paper/PAPER_CLAIM_AUDIT.json
+   [ ] 3. /aris-citation-audit  → paper/CITATION_AUDIT.json
    [ ] 4. Resolve $AUDIT_VERIFIER via §2 (canonical name verify_paper_audits.sh)
           then: bash "$AUDIT_VERIFIER" paper/ --assurance submission
    [ ] 5. Block Final Report iff verifier exit code != 0
 ```
 
 Cheap, and empirically resists lazy skipping. Skip only for single-step
-invocations (one-off skills like `/arxiv 2501.12345`).
+invocations (one-off skills like `/aris-arxiv 2501.12345`).
 
 ### 5. Backfill / repair command — explicit manual fallback
 
@@ -396,9 +396,9 @@ able to run a command that **declares** the missed inputs and ingests
 them retroactively. Prefer explicit arguments over trace-scanning — the
 helper should not have to guess what to backfill.
 
-- ✅ `/research-wiki sync --arxiv-ids 2501.12345,1706.03762`
-- ✅ `/research-wiki sync --from-file ids.txt`
-- ⚠️ `/research-wiki sync` that scans `.aris/traces/` for arxiv IDs —
+- ✅ `/aris-research-wiki sync --arxiv-ids 2501.12345,1706.03762`
+- ✅ `/aris-research-wiki sync --from-file ids.txt`
+- ⚠️ `/aris-research-wiki sync` that scans `.aris/traces/` for arxiv IDs —
      only as a best-effort secondary mode, not the primary UX, and
      clearly labeled as heuristic.
 

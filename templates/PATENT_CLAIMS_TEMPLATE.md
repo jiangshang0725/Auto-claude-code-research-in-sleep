@@ -1,6 +1,6 @@
 # Patent Claims Worksheet
 
-> **Template for pre-drafting claims structure.** Fill in before running `/claims-drafting`, or use as a reference during claim drafting.
+> **Template for pre-drafting claims structure.** Fill in before running `/aris-claims-drafting`, or use as a reference during claim drafting.
 
 ## Invention Summary
 [One-sentence description of the core inventive concept.]

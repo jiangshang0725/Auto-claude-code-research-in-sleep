@@ -56,7 +56,7 @@ not *how rare does this sound*, it is **does this happen here**.
 Code that **executes remote commands, starts a network service, or installs an
 MCP server** is different. Trust-boundary findings there are in scope and the
 default is strict — that code runs on a user's GPU box with their credentials.
-`/experiment-queue`, `/run-experiment`, `/vast-gpu`, `/serverless-modal`,
+`/aris-experiment-queue`, `/aris-run-experiment`, `/aris-vast-gpu`, `/aris-serverless-modal`,
 `mcp-servers/*` and the installers are the surfaces this covers.
 
 ## Why this exists

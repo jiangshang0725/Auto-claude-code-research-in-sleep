@@ -14,10 +14,10 @@ depends on the skill and execution environment:
 
 | Skill | Default backend | Opt-in override |
 |-------|----------------|-----------------|
-| `/auto-review-loop` | **`copilot-native`** when the marker protocol binds the current Copilot CLI root session; otherwise **`codex`** | `codex` / `antigravity` (`gemini`) / `grok` / `claude-code` (`claude`, `claude-review`), plus the legacy routes below; `copilot` retains the custom-agent drive mode |
+| `/aris-auto-review-loop` | **`copilot-native`** when the marker protocol binds the current Copilot CLI root session; otherwise **`codex`** | `codex` / `antigravity` (`gemini`) / `grok` / `claude-code` (`claude`, `claude-review`), plus the legacy routes below; `copilot` retains the custom-agent drive mode |
 | All other reviewer skills | **Codex MCP** (`mcp__codex__codex`), model **`gpt-6-astra`** | `antigravity` / `grok` / `claude-code`, plus `oracle-pro` / `agy` / `manual` |
 
-When neither invocation nor project selects a reviewer, `/auto-review-loop` first attempts the
+When neither invocation nor project selects a reviewer, `/aris-auto-review-loop` first attempts the
 [native marker protocol](#copilot-cli-native-rubber-duck-default-for-auto-review-loop).
 It does not depend on the proposed `COPILOT_CLI` environment variable. Two
 separate root Bash calls bind a fresh run token to Copilot's persisted session
@@ -41,8 +41,8 @@ When Codex MCP is the resolved backend (the Claude Code host default outside the
 
 | Tier | `model_reasoning_effort` | Which calls |
 |------|--------------------------|-------------|
-| **Deep-audit** | `ultra` | `/proof-checker` · `/kill-argument` (attack / defense / adjudication threads; beast-mode extra axis probes stay `xhigh`) · `/research-review` · `/experiment-audit` · `/paper-claim-audit` · `/result-to-claim` · `/meta-apply` |
-| **Regular** | `xhigh` | every other reviewer call — including ALL rounds of `/auto-review-loop` and other multi-round loops (a `codex-reply` cannot change model/effort mid-thread), and per-item fan-outs like `/citation-audit` (per-entry fresh calls would multiply `ultra`'s delegation cost for no verdict gain) |
+| **Deep-audit** | `ultra` | `/aris-proof-checker` · `/aris-kill-argument` (attack / defense / adjudication threads; beast-mode extra axis probes stay `xhigh`) · `/aris-research-review` · `/aris-experiment-audit` · `/aris-paper-claim-audit` · `/aris-result-to-claim` · `/aris-meta-apply` |
+| **Regular** | `xhigh` | every other reviewer call — including ALL rounds of `/aris-auto-review-loop` and other multi-round loops (a `codex-reply` cannot change model/effort mid-thread), and per-item fan-outs like `/aris-citation-audit` (per-entry fresh calls would multiply `ultra`'s delegation cost for no verdict gain) |
 
 **Always pin BOTH `model` and `config.model_reasoning_effort` explicitly in the first call of every thread.** Do not rely on the user's `~/.codex/config.toml`: model and host defaults can be below the review floor.
 
@@ -134,7 +134,7 @@ mcp__llm-chat__review_reply:
 `review_reply` carries the prior user/reviewer exchanges in the MCP server, so
 multi-round skills do not silently lose continuity when the fallback activates.
 
-For `/auto-review-loop`, a safe HTTP fallback means the HTTP reviewer is the
+For `/aris-auto-review-loop`, a safe HTTP fallback means the HTTP reviewer is the
 backend that actually ran the current round. **Before the HTTP call**, replace
 the current-round snapshot as well as the forward-looking backend:
 
@@ -241,13 +241,13 @@ mcp__oracle__consult:
 
 | Skill | Use case for Pro |
 |-------|-----------------|
-| `/research-review` | Deeper critique on paper drafts |
-| `/auto-review-loop` | Final stress test (last round only in browser mode) |
-| `/experiment-audit` | Line-by-line eval code audit |
-| `/proof-checker` | Deep mathematical reasoning |
-| `/rebuttal` | Stress test before submission |
-| `/idea-creator` | Idea evaluation depth |
-| `/research-lit` | Literature analysis depth |
+| `/aris-research-review` | Deeper critique on paper drafts |
+| `/aris-auto-review-loop` | Final stress test (last round only in browser mode) |
+| `/aris-experiment-audit` | Line-by-line eval code audit |
+| `/aris-proof-checker` | Deep mathematical reasoning |
+| `/aris-rebuttal` | Stress test before submission |
+| `/aris-idea-creator` | Idea evaluation depth |
+| `/aris-research-lit` | Literature analysis depth |
 
 ### Installation
 
@@ -381,7 +381,7 @@ If the resolved backend is `manual`:
 
 ### Thread continuity
 
-For round 2+ in multi-round skills (`/auto-review-loop`, `/proof-checker` Phase 3):
+For round 2+ in multi-round skills (`/aris-auto-review-loop`, `/aris-proof-checker` Phase 3):
 - Use `mcp__manual_review__review_reply` with the saved `threadId`
 - The browser page displays previous prompt/response exchanges
 - The user should continue the conversation in the same model session for best results
@@ -403,14 +403,14 @@ The following skills are wired for manual review (Claude Code only):
 
 | Skill | Manual support |
 |-------|----------------|
-| `/research-review` | Yes |
-| `/auto-review-loop` | Yes |
-| `/experiment-audit` | Yes |
-| `/proof-checker` | Yes |
-| `/rebuttal` | Yes |
-| `/idea-creator` | Yes |
+| `/aris-research-review` | Yes |
+| `/aris-auto-review-loop` | Yes |
+| `/aris-experiment-audit` | Yes |
+| `/aris-proof-checker` | Yes |
+| `/aris-rebuttal` | Yes |
+| `/aris-idea-creator` | Yes |
 
-> `/research-lit` supports `oracle-pro` only; manual review is not wired because the skill has no reviewer call blocks.
+> `/aris-research-lit` supports `oracle-pro` only; manual review is not wired because the skill has no reviewer call blocks.
 
 > **Platform note**: This legacy manual-review recipe documents the main Claude
 > Code skills. It does not limit the selectable Antigravity, Grok or Claude Code
@@ -427,7 +427,7 @@ If manual-review MCP is not installed, `— reviewer: manual` prints install ins
 
 ### `codex exec` CLI is NOT an equivalent Codex backend
 
-The mainline reviewer contract is `mcp__codex__codex` + `mcp__codex__codex-reply`: skills rely on **thread continuity** (e.g. `/idea-creator` Phase 4 runs its devil's-advocate triage as a same-thread `codex-reply`), structured returns, and saved `threadId` traces. `codex exec --ephemeral` is a stateless one-shot — fine for a single self-contained review, but NOT a drop-in replacement: hand-rewriting every MCP call to `codex exec` silently loses reply continuity and tends to mangle SKILL.md instructions (observed in the wild as "the executor skips phases and improvises" — issue #284).
+The mainline reviewer contract is `mcp__codex__codex` + `mcp__codex__codex-reply`: skills rely on **thread continuity** (e.g. `/aris-idea-creator` Phase 4 runs its devil's-advocate triage as a same-thread `codex-reply`), structured returns, and saved `threadId` traces. `codex exec --ephemeral` is a stateless one-shot — fine for a single self-contained review, but NOT a drop-in replacement: hand-rewriting every MCP call to `codex exec` silently loses reply continuity and tends to mangle SKILL.md instructions (observed in the wild as "the executor skips phases and improvises" — issue #284).
 
 If Codex MCP is broken in your setup, prefer in order:
 
@@ -608,9 +608,9 @@ override it.
 
 ## Copilot CLI Custom Agent Profiles (`--reviewer: copilot` compatibility drive mode)
 
-**Scope: explicit compatibility path for `/auto-review-loop` only.** It does NOT claim to support all reviewer skills. Other skills (research-review, experiment-audit, proof-checker, rebuttal, idea-creator) are not wired and continue to use Codex MCP regardless of the `--reviewer: copilot` flag.
+**Scope: explicit compatibility path for `/aris-auto-review-loop` only.** It does NOT claim to support all reviewer skills. Other skills (research-review, experiment-audit, proof-checker, rebuttal, idea-creator) are not wired and continue to use Codex MCP regardless of the `--reviewer: copilot` flag.
 
-Copilot CLI with custom agent profiles is an **explicit opt-in** reviewer backend for `/auto-review-loop`. Pass `--reviewer: copilot` to use the documented `copilot --agent` subprocess with custom agent profiles for review instead of an external MCP server. The `COPILOT_CLI` environment variable is not used for auto-detection (it is an open proposal, github/copilot-cli#2107, not a shipped feature).
+Copilot CLI with custom agent profiles is an **explicit opt-in** reviewer backend for `/aris-auto-review-loop`. Pass `--reviewer: copilot` to use the documented `copilot --agent` subprocess with custom agent profiles for review instead of an external MCP server. The `COPILOT_CLI` environment variable is not used for auto-detection (it is an open proposal, github/copilot-cli#2107, not a shipped feature).
 
 **This is not the no-flag default.** In a bound Copilot session the default is
 `copilot-native`; outside Copilot it is `codex`. Pass `--reviewer: copilot` only
@@ -782,7 +782,7 @@ The profile name is the router-selected opposite-family profile (`aris-reviewer-
 
 ### Multi-Round Continuity
 
-`copilot --agent` does **not** expose a persistent thread/agent handle (no equivalent to `threadId` or `agentId`). For multi-round review (`/auto-review-loop`):
+`copilot --agent` does **not** expose a persistent thread/agent handle (no equivalent to `threadId` or `agentId`). For multi-round review (`/aris-auto-review-loop`):
 
 1. **Each round is a fresh `copilot --agent` call** with the same profile.
 2. **Reviewer memory is carried via one canonical written artifact** (`review-stage/REVIEWER_MEMORY.md`), passed as context in each round's prompt. The reviewer writes to this artifact at the end of each round.

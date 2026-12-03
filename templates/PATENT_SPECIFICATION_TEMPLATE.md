@@ -1,6 +1,6 @@
 # Patent Specification Skeleton
 
-> **Template for `/specification-writing`.** Provides pre-structured sections. The skill fills in content based on INVENTION_DISCLOSURE.md and CLAIMS.md.
+> **Template for `/aris-specification-writing`.** Provides pre-structured sections. The skill fills in content based on INVENTION_DISCLOSURE.md and CLAIMS.md.
 
 ## Metadata
 - **Title**: [发明名称 / Title of Invention]

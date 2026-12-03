@@ -16,7 +16,7 @@ Invariant this establishes (with the producer holding Bash-but-no-Write/Edit):
 
 Scope: this guard is GLOBAL (not skill-scoped — hooks have no reliable skill context).
 It blocks Bash *corpus writes* for every skill; legitimate corpus edits (yours, and
-/meta-apply's landing) use the Write/Edit tools and are unaffected. Blocking opaque
+/aris-meta-apply's landing) use the Write/Edit tools and are unaffected. Blocking opaque
 shell writes to the corpus is good hygiene regardless of who runs.
 
 Threat model: closes the ACCIDENTAL/casual self-acquittal path (an honest producer
@@ -75,7 +75,7 @@ def main() -> int:
             "BLOCKED by corpus_write_guard: Bash may not WRITE the skill corpus "
             f"(matched: {hit!r}). Corpus mutation must go through the Write/Edit tools "
             "(reviewable, attributable). A read-only producer (meta-optimize / corpus-"
-            "audit) stages patches to .aris/meta/ and hands off to /meta-apply, which "
+            "audit) stages patches to .aris/meta/ and hands off to /aris-meta-apply, which "
             "lands them with the Write/Edit tools after the cross-model jury + human gate.\n")
         return 2  # PreToolUse: block the call, show stderr to the model
     return 0

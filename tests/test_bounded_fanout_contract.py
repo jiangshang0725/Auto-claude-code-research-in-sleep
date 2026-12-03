@@ -19,7 +19,7 @@ EXPECTED_CONTRACT = {
     "ARIS_FANOUT_ALLOW_RECURSION": "false",
     "ARIS_FANOUT_REQUIRE_COVERAGE_RECEIPT": "true",
 }
-FANOUT_SKILLS = {"idea-creator", "research-lit", "proof-checker"}
+FANOUT_SKILLS = {"aris-idea-creator", "aris-research-lit", "aris-proof-checker"}
 READ_ONLY_TOOLS = {"Read", "Grep", "Glob"}
 FORBIDDEN_LEAF_TOOLS = {
     "Agent",
@@ -139,12 +139,12 @@ def test_fanout_skills_scope_agent_to_leaf_and_preserve_lean_implementation_work
         for skill_file in MAINLINE_SKILLS.glob("*/SKILL.md")
         if agent_grants(read(skill_file))
     }
-    assert skills_with_agent_grants == FANOUT_SKILLS | {"lean-formalize", "citation-crosscheck"}
-    assert agent_grants(read(MAINLINE_SKILLS / "lean-formalize" / "SKILL.md")) == ["Agent"]
+    assert skills_with_agent_grants == FANOUT_SKILLS | {"aris-lean-formalize", "aris-citation-crosscheck"}
+    assert agent_grants(read(MAINLINE_SKILLS / "aris-lean-formalize" / "SKILL.md")) == ["Agent"]
 
     # The citation workflow has distinct blind A/B/C extraction contexts;
     # its final verdict belongs to the main agent, not these generation leaves.
-    assert agent_grants(read(MAINLINE_SKILLS / "citation-crosscheck" / "SKILL.md")) == ["Agent"]
+    assert agent_grants(read(MAINLINE_SKILLS / "aris-citation-crosscheck" / "SKILL.md")) == ["Agent"]
 
     expected_grant = f"Agent({EXPECTED_CONTRACT['ARIS_FANOUT_AGENT_TYPE']})"
     for skill_name in FANOUT_SKILLS:
@@ -183,7 +183,7 @@ def test_codex_mirrors_disclose_prompt_only_worker_limits() -> None:
 
 def test_research_lit_freezes_leaf_readable_evidence_before_dispatch() -> None:
     for skill_root in (MAINLINE_SKILLS, CODEX_SKILLS):
-        text = read(skill_root / "research-lit" / "SKILL.md")
+        text = read(skill_root / "aris-research-lit" / "SKILL.md")
         normalized = normalize_whitespace(text).lower()
         assert ".aris/verify-papers/research-lit-evidence/" in text
         for field in (
@@ -202,7 +202,7 @@ def test_research_lit_freezes_leaf_readable_evidence_before_dispatch() -> None:
 
 def test_proof_checker_receipts_cover_source_units_not_discovered_obligations() -> None:
     for skill_root in (MAINLINE_SKILLS, CODEX_SKILLS):
-        text = read(skill_root / "proof-checker" / "SKILL.md")
+        text = read(skill_root / "aris-proof-checker" / "SKILL.md")
         normalized = normalize_whitespace(text).lower()
         assert "source-unit IDs" in text
         assert "after extraction" in normalized
@@ -232,11 +232,11 @@ def test_leaf_contract_keeps_lean_implementation_delegation_available() -> None:
     for reference_file in (MAINLINE_FANOUT, CODEX_FANOUT):
         normalized = normalize_whitespace(read(reference_file)).lower()
         assert "candidate-generation and source-extraction" in normalized
-        assert "lean-formalize" in normalized
+        assert "aris-lean-formalize" in normalized
         assert "owned modules" in normalized
         assert "actual caller" in normalized
 
     for skill_root in (MAINLINE_SKILLS, CODEX_SKILLS):
-        text = read(skill_root / "proof-checker" / "SKILL.md")
-        assert "lean-formalize" in text
-    assert "Skill(lean-formalize)" in frontmatter(read(MAINLINE_SKILLS / "proof-checker" / "SKILL.md"))
+        text = read(skill_root / "aris-proof-checker" / "SKILL.md")
+        assert "aris-lean-formalize" in text
+    assert "Skill(aris-lean-formalize)" in frontmatter(read(MAINLINE_SKILLS / "aris-proof-checker" / "SKILL.md"))

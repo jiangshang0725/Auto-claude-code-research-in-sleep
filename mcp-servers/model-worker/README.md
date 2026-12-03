@@ -112,7 +112,7 @@ and tool calls. `tools/list` does not call a model.
 The skill packs support an optional external writer independently of the reviewer, configured through flags or natural-language preferences:
 
 ```text
-/paper-writing "PAPER_PLAN.md" — writer: antigravity, writer-model: gemini-4-argon-high, writer-effort: high
+/aris-paper-writing "PAPER_PLAN.md" — writer: antigravity, writer-model: gemini-4-argon-high, writer-effort: high
 ```
 
 When an external writer is configured, the main executor reads the source material, prepares the narrative spine and factual brief, and passes the workspace, target files, and writing guidance to `worker`. The writer drafts the substantive prose, and the executor saves the returned `threadId` so `worker_reply` continues the same session. The executor then checks technical accuracy, formulas, citations, and compilation against that brief while preserving good wording, sending targeted revisions through `worker_reply`. Without an external writer, the main executor writes directly.

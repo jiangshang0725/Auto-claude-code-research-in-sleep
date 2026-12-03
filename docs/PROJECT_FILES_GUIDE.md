@@ -19,7 +19,7 @@ project/
 ├── MANIFEST.md                            # Output tracking manifest (auto-maintained)
 │
 ├── idea-stage/                            # W1: Idea Discovery outputs
-│   ├── IDEA_REPORT.md                     # Raw brainstorm output (from /idea-creator)
+│   ├── IDEA_REPORT.md                     # Raw brainstorm output (from /aris-idea-creator)
 │   ├── IDEA_CANDIDATES.md                 # Curated pool of viable ideas (post-review)
 │   ├── REF_PAPER_SUMMARY.md              # Reference paper summary (when REF_PAPER is set)
 │   └── docs/
@@ -36,7 +36,7 @@ project/
 │   └── round_N_*.md                       # Per-round review/proposal files
 │
 ├── review-stage/                          # W2: Auto Review outputs
-│   ├── AUTO_REVIEW.md                     # Review loop log (from /auto-review-loop)
+│   ├── AUTO_REVIEW.md                     # Review loop log (from /aris-auto-review-loop)
 │   └── REVIEW_STATE.json                  # Review loop recovery state
 │
 ├── paper/                                 # W3: Paper Writing outputs
@@ -52,11 +52,11 @@ project/
 
 | File | Created by | Purpose |
 |------|-----------|---------|
-| `idea-stage/IDEA_REPORT.md` | `/idea-creator` | Raw brainstorm output: all 8-12 ideas + pilot results + eliminated ideas |
-| `refine-logs/EXPERIMENT_PLAN.md` | `/experiment-plan` | Experiment design: claim map, blocks, run order, compute budget |
-| `refine-logs/EXPERIMENT_TRACKER.md` | `/experiment-plan` | Execution checklist: run ID, status (TODO→DONE), one-line notes |
-| `review-stage/AUTO_REVIEW.md` | `/auto-review-loop` | Cumulative review log: scores, reviewer responses, actions taken |
-| `review-stage/REVIEW_STATE.json` | `/auto-review-loop` | Recovery state for context compaction |
+| `idea-stage/IDEA_REPORT.md` | `/aris-idea-creator` | Raw brainstorm output: all 8-12 ideas + pilot results + eliminated ideas |
+| `refine-logs/EXPERIMENT_PLAN.md` | `/aris-experiment-plan` | Experiment design: claim map, blocks, run order, compute budget |
+| `refine-logs/EXPERIMENT_TRACKER.md` | `/aris-experiment-plan` | Execution checklist: run ID, status (TODO→DONE), one-line notes |
+| `review-stage/AUTO_REVIEW.md` | `/aris-auto-review-loop` | Cumulative review log: scores, reviewer responses, actions taken |
+| `review-stage/REVIEW_STATE.json` | `/aris-auto-review-loop` | Recovery state for context compaction |
 
 ### New Files (this guide)
 
@@ -101,7 +101,7 @@ findings.md                       (one-line entry — anomaly, root cause, decis
 
 | File | Write when... | Update frequency |
 |------|--------------|-----------------|
-| `IDEA_CANDIDATES.md` | After `/idea-discovery` completes (initial creation); after idea kill/selection (update status) | Per idea transition |
+| `IDEA_CANDIDATES.md` | After `/aris-idea-discovery` completes (initial creation); after idea kill/selection (update status) | Per idea transition |
 | `findings.md` | Discover something non-obvious during experiments, debugging, or analysis | As discoveries happen (append) |
 | `EXPERIMENT_LOG.md` | An experiment finishes (any experiment, successful or not) | After every experiment |
 | `idea-stage/docs/research_contract.md` | Select an idea to work on; baseline reproduced; major results obtained | Per stage milestone |
@@ -154,8 +154,8 @@ See [shared-references/output-versioning.md](../skills/shared-references/output-
 
 | Timestamp | Skill | File | Stage | Description |
 |-----------|-------|------|-------|-------------|
-| 2025-06-15 14:30 | /idea-creator | idea-stage/IDEA_REPORT.md | idea | 12 ideas from "LLM reasoning" |
+| 2025-06-15 14:30 | /aris-idea-creator | idea-stage/IDEA_REPORT.md | idea | 12 ideas from "LLM reasoning" |
 
-Skills append to this file after every write. It serves as a central index of all research artifacts and enables pre-flight checks (e.g., `/experiment-bridge` can verify that `refine-logs/EXPERIMENT_PLAN.md` exists before starting).
+Skills append to this file after every write. It serves as a central index of all research artifacts and enables pre-flight checks (e.g., `/aris-experiment-bridge` can verify that `refine-logs/EXPERIMENT_PLAN.md` exists before starting).
 
 See [shared-references/output-manifest.md](../skills/shared-references/output-manifest.md) for the full protocol.

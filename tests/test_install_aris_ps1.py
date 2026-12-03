@@ -255,7 +255,7 @@ def test_install_aris_ps1_claude_nonfanout_ignores_leaf_conflict(tmp_path: Path)
 
 def test_install_aris_ps1_claude_fanout_requires_leaf_source(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     (repo / "agents" / "aris-fanout-leaf.md").unlink()
     project = tmp_path / "project"
     project.mkdir()
@@ -265,12 +265,12 @@ def test_install_aris_ps1_claude_fanout_requires_leaf_source(tmp_path: Path) -> 
     assert result.returncode != 0
     assert "leaf agent not found" in (result.stderr or "") + (result.stdout or "")
     assert not (project / ".aris" / "installed-skills.txt").exists()
-    assert not path_item_exists(project / ".claude" / "skills" / "idea-creator")
+    assert not path_item_exists(project / ".claude" / "skills" / "aris-idea-creator")
 
 
 def test_install_aris_ps1_claude_dry_run_plans_leaf_symlink(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
 
@@ -282,7 +282,7 @@ def test_install_aris_ps1_claude_dry_run_plans_leaf_symlink(tmp_path: Path) -> N
 
 def test_install_aris_ps1_claude_preserves_leaf_conflicts(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "research-lit", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-research-lit", "# fan-out skill\n")
     project = tmp_path / "project"
     target = project / ".claude" / "agents" / "aris-fanout-leaf.md"
     target.parent.mkdir(parents=True)
@@ -301,7 +301,7 @@ def test_install_aris_ps1_claude_preserves_leaf_conflicts(tmp_path: Path) -> Non
 @requires_file_symlink
 def test_install_aris_ps1_claude_uninstall_removes_managed_leaf_symlink(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "proof-checker", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-proof-checker", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     target = project / ".claude" / "agents" / "aris-fanout-leaf.md"
@@ -316,7 +316,7 @@ def test_install_aris_ps1_claude_uninstall_removes_managed_leaf_symlink(tmp_path
 @requires_file_symlink
 def test_install_aris_ps1_claude_records_leaf_ownership(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
 
@@ -332,7 +332,7 @@ def test_install_aris_ps1_claude_records_leaf_ownership(tmp_path: Path) -> None:
 @requires_file_symlink
 def test_install_aris_ps1_repo_alias_reuses_and_uninstalls_owned_leaf(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     repo_alias = tmp_path / "repo-alias"
     make_junction(repo_alias, repo)
     project = tmp_path / "project"
@@ -362,7 +362,7 @@ def test_install_aris_ps1_repo_alias_reuses_and_uninstalls_owned_leaf(tmp_path: 
 @requires_file_symlink
 def test_install_aris_ps1_project_alias_accepts_leaf_ownership(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     project_alias = tmp_path / "project-alias"
@@ -381,7 +381,7 @@ def test_install_aris_ps1_project_alias_accepts_leaf_ownership(tmp_path: Path) -
 @requires_file_symlink
 def test_install_aris_ps1_uninstall_removes_owned_dangling_leaf(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     leaf = project / ".claude" / "agents" / "aris-fanout-leaf.md"
@@ -400,7 +400,7 @@ def test_install_aris_ps1_uninstall_removes_owned_dangling_leaf(tmp_path: Path) 
 @requires_file_symlink
 def test_install_aris_ps1_preserves_preexisting_matching_leaf_on_uninstall(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "proof-checker", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-proof-checker", "# fan-out skill\n")
     project = tmp_path / "project"
     target = project / ".claude" / "agents" / "aris-fanout-leaf.md"
     target.parent.mkdir(parents=True)
@@ -418,8 +418,8 @@ def test_install_aris_ps1_preserves_preexisting_matching_leaf_on_uninstall(tmp_p
 @requires_file_symlink
 def test_install_aris_ps1_reconcile_removes_leaf_after_last_fanout_skill(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
-    make_skill(repo / "skills" / "research-lit", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-research-lit", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     target = project / ".claude" / "agents" / "aris-fanout-leaf.md"
@@ -449,7 +449,7 @@ def test_install_aris_ps1_reconcile_removes_leaf_after_last_fanout_skill(tmp_pat
 @requires_file_symlink
 def test_install_aris_ps1_skill_apply_failure_rolls_back_new_leaf(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     skills_path = project / ".claude" / "skills"
     skills_path.parent.mkdir(parents=True)
@@ -470,7 +470,7 @@ def test_install_aris_ps1_skill_apply_failure_rolls_back_new_leaf(tmp_path: Path
 @requires_file_symlink
 def test_install_aris_ps1_rejects_agent_manifest_from_another_project(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     first_project = tmp_path / "first-project"
     first_project.mkdir()
     run_ps([str(first_project), "-Platform", "claude", "-ArisRepo", str(repo)])
@@ -498,7 +498,7 @@ def test_install_aris_ps1_rejects_agent_manifest_from_another_project(tmp_path: 
 @requires_file_symlink
 def test_install_aris_ps1_uninstall_preserves_leaf_under_linked_agents_parent(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "proof-checker", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-proof-checker", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     agents_dir = project / ".claude" / "agents"
@@ -521,7 +521,7 @@ def test_install_aris_ps1_uninstall_preserves_leaf_under_linked_agents_parent(tm
 
 def test_install_aris_ps1_claude_nonfanout_ignores_available_fanout_leaf_paths(tmp_path: Path) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     (repo / "agents" / "aris-fanout-leaf.md").unlink()
     project = tmp_path / "project"
     project.mkdir()
@@ -539,7 +539,7 @@ def test_install_aris_ps1_claude_nonfanout_ignores_available_fanout_leaf_paths(t
     assert (project / ".aris" / "installed-skills.txt").exists()
     assert user_leaf.read_text(encoding="utf-8") == "user-owned\n"
     assert path_item_exists(project / ".claude" / "skills" / "alpha")
-    assert not path_item_exists(project / ".claude" / "skills" / "idea-creator")
+    assert not path_item_exists(project / ".claude" / "skills" / "aris-idea-creator")
 
 
 @pytest.mark.parametrize("dry_run", [False, True])
@@ -548,7 +548,7 @@ def test_install_aris_ps1_claude_rejects_linked_agents_parent_before_mutation(
     dry_run: bool,
 ) -> None:
     repo = make_minimal_repo(tmp_path)
-    make_skill(repo / "skills" / "idea-creator", "# fan-out skill\n")
+    make_skill(repo / "skills" / "aris-idea-creator", "# fan-out skill\n")
     project = tmp_path / "project"
     project.mkdir()
     external_agents = tmp_path / "external-agents"

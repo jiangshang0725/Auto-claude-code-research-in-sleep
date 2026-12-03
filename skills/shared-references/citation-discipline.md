@@ -11,8 +11,8 @@ This is an intentionally longer reference. It is not meant to replace the main w
 - or you need to clean and standardize a bibliography in a more disciplined way.
 
 > **Quick map**: pre-search filter → `Pre-Search Verification Protocol` (this
-> file); submission-time bibliography audit → [`/citation-audit`](../citation-audit/SKILL.md);
-> numerical-claim audit → [`/paper-claim-audit`](../paper-claim-audit/SKILL.md).
+> file); submission-time bibliography audit → [`/aris-citation-audit`](../aris-citation-audit/SKILL.md);
+> numerical-claim audit → [`/aris-paper-claim-audit`](../aris-paper-claim-audit/SKILL.md).
 
 ## Contents
 
@@ -111,8 +111,8 @@ landscape surveys, or downstream writing.
 
 The protocol is implemented by `verify_papers.py` (canonical name; helper
 path resolved per `integration-contract.md` §2, Policy D1). The script is
-called by `/research-lit` (Step 1.5, mandatory), and is referenced by
-`/idea-creator` and `/novelty-check` as a required filter on cited papers.
+called by `/aris-research-lit` (Step 1.5, mandatory), and is referenced by
+`/aris-idea-creator` and `/aris-novelty-check` as a required filter on cited papers.
 
 **Three-layer fallback:**
 
@@ -166,14 +166,14 @@ to reduce CrossRef rate-limit risk. Default is a placeholder
 prefers a real contact for higher polite-pool throughput.
 
 **When NOT to use this protocol.** This is search-time filtering, not
-submission-time auditing. It does not replace `/citation-audit` (which checks
+submission-time auditing. It does not replace `/aris-citation-audit` (which checks
 already-written `.bib` entries against DBLP/CrossRef metadata + cite-context)
-or `/paper-claim-audit` (which verifies numerical claims against raw result
+or `/aris-paper-claim-audit` (which verifies numerical claims against raw result
 files). Run pre-search verification on candidate lists; run the audit skills
 before submission.
 
-**Invocation contract** (callers — `/research-lit`, `/idea-creator`,
-`/novelty-check` — must follow). Resolve `$VERIFY_PAPERS` via the
+**Invocation contract** (callers — `/aris-research-lit`, `/aris-idea-creator`,
+`/aris-novelty-check` — must follow). Resolve `$VERIFY_PAPERS` via the
 canonical chain in `integration-contract.md` §2, then invoke under
 the Policy D1 fallback. The full copy-safe snippet:
 

@@ -47,7 +47,7 @@ Claude Code 读到这些就知道怎么 SSH、激活环境、启动实验。GPT-
 **📖 完整配置指南 → [integrations/VAST_GPU_GUIDE_CN.md](integrations/VAST_GPU_GUIDE_CN.md)** 包含：
 - 账号 + `vastai` CLI + API key + SSH key 准备工作（5 个步骤）
 - ARIS 如何挑 GPU 并展示实时成本排序表
-- 手动租用：`/vast-gpu`（list / rent / destroy）
+- 手动租用：`/aris-vast-gpu`（list / rent / destroy）
 - 典型花费区间（RTX 4090 消融 ~$0.30-2/次，A100/H100 baseline ~$2-10/次）
 - 什么时候用 `gpu: vast` 比 `gpu: remote` / `gpu: local` 更划算
 

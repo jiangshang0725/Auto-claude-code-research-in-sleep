@@ -186,13 +186,13 @@ Now skills will:
 
 | Skill | Events | Push | Interactive |
 |-------|--------|------|-------------|
-| `/auto-review-loop` | Review scored (each round), loop complete | Score + verdict | + wait for continue/stop |
-| `/auto-paper-improvement-loop` | Review scored, all rounds done | Score progression | Score progression |
-| `/run-experiment` | Experiments deployed | GPU assignment + ETA | GPU assignment + ETA |
-| `/vast-gpu` | Instance rented/destroyed | Instance ID + cost | Instance ID + cost |
-| `/monitor-experiment` | Results collected | Results table | Results table |
-| `/idea-discovery` | Phase transitions, final report | Summary at each phase | + approve/reject at checkpoints |
-| `/research-pipeline` | Stage transitions, pipeline done | Stage summary | + approve/reject |
+| `/aris-auto-review-loop` | Review scored (each round), loop complete | Score + verdict | + wait for continue/stop |
+| `/aris-auto-paper-improvement-loop` | Review scored, all rounds done | Score progression | Score progression |
+| `/aris-run-experiment` | Experiments deployed | GPU assignment + ETA | GPU assignment + ETA |
+| `/aris-vast-gpu` | Instance rented/destroyed | Instance ID + cost | Instance ID + cost |
+| `/aris-monitor-experiment` | Results collected | Results table | Results table |
+| `/aris-idea-discovery` | Phase transitions, final report | Summary at each phase | + approve/reject at checkpoints |
+| `/aris-research-pipeline` | Stage transitions, pipeline done | Stage summary | + approve/reject |
 
 ## Alternative IM platforms
 
@@ -204,5 +204,5 @@ The push-only webhook pattern works with any service that accepts incoming webho
 
 ## Related skills
 
-- [`/feishu-notify`](../../skills/feishu-notify/SKILL.md) — notification SKILL (pushes the cards)
+- [`/aris-feishu-notify`](../../skills/aris-feishu-notify/SKILL.md) — notification SKILL (pushes the cards)
 - All long-running skills (review loops, experiments, pipelines) auto-emit cards when configured

@@ -186,13 +186,13 @@ EOF
 
 | Skill | 事件 | 推送模式 | 交互模式 |
 |-------|------|----------|----------|
-| `/auto-review-loop` | 每轮出分、循环结束 | 分数 + 结论 | + 等你决定继续/停止 |
-| `/auto-paper-improvement-loop` | 每轮出分、全部完成 | 分数进展表 | 分数进展表 |
-| `/run-experiment` | 实验已部署 | GPU 分配 + 预计时间 | GPU 分配 + 预计时间 |
-| `/vast-gpu` | 实例租用/销毁 | 实例 ID + 成本 | 实例 ID + 成本 |
-| `/monitor-experiment` | 结果已收集 | 结果对比表 | 结果对比表 |
-| `/idea-discovery` | 阶段切换、最终报告 | 各阶段摘要 | + 审批/拒绝 |
-| `/research-pipeline` | 阶段切换、流水线结束 | 阶段摘要 | + 审批/拒绝 |
+| `/aris-auto-review-loop` | 每轮出分、循环结束 | 分数 + 结论 | + 等你决定继续/停止 |
+| `/aris-auto-paper-improvement-loop` | 每轮出分、全部完成 | 分数进展表 | 分数进展表 |
+| `/aris-run-experiment` | 实验已部署 | GPU 分配 + 预计时间 | GPU 分配 + 预计时间 |
+| `/aris-vast-gpu` | 实例租用/销毁 | 实例 ID + 成本 | 实例 ID + 成本 |
+| `/aris-monitor-experiment` | 结果已收集 | 结果对比表 | 结果对比表 |
+| `/aris-idea-discovery` | 阶段切换、最终报告 | 各阶段摘要 | + 审批/拒绝 |
+| `/aris-research-pipeline` | 阶段切换、流水线结束 | 阶段摘要 | + 审批/拒绝 |
 
 ## 其他 IM 平台
 
@@ -204,5 +204,5 @@ EOF
 
 ## 相关 skill
 
-- [`/feishu-notify`](../../skills/feishu-notify/SKILL.md) —— 通知 SKILL（推送卡片）
+- [`/aris-feishu-notify`](../../skills/aris-feishu-notify/SKILL.md) —— 通知 SKILL（推送卡片）
 - 所有长跑 skill（review loop、实验、pipeline）在配置后自动发卡片

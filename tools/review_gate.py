@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic state transitions for /auto-review-loop reviewer backends.
+"""Deterministic state transitions for /aris-auto-review-loop reviewer backends.
 
 The skill remains the orchestrator.  This helper owns only the stop/continue/
 escalate decision so that the safety-critical transition table is executable

@@ -26,7 +26,7 @@
 ## 安装
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 
 mkdir -p ~/.codex/skills

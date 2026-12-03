@@ -144,7 +144,7 @@ If reviewer=oracle-pro:
 ## Copilot CLI reviewer behavior in the main skill set
 
 After invocation/project selection, the main
-`skills/shared-references/reviewer-routing.md` defaults `/auto-review-loop` to Copilot CLI's native complementary `rubber-duck`
+`skills/shared-references/reviewer-routing.md` defaults `/aris-auto-review-loop` to Copilot CLI's native complementary `rubber-duck`
 subagent when a host-session marker binds. Its stop gate requires revalidated
 native lifecycle/model/response evidence and a known cross-family pair. The
 older `--reviewer: copilot` custom-agent subprocess remains an explicit

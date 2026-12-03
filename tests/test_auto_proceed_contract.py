@@ -8,16 +8,16 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PIPELINE_SKILLS = (
-    REPO_ROOT / "skills" / "research-pipeline" / "SKILL.md",
-    REPO_ROOT / "skills" / "skills-codex" / "research-pipeline" / "SKILL.md",
+    REPO_ROOT / "skills" / "aris-research-pipeline" / "SKILL.md",
+    REPO_ROOT / "skills" / "skills-codex" / "aris-research-pipeline" / "SKILL.md",
 )
 IDEA_SKILLS = (
-    REPO_ROOT / "skills" / "idea-discovery" / "SKILL.md",
-    REPO_ROOT / "skills" / "skills-codex" / "idea-discovery" / "SKILL.md",
+    REPO_ROOT / "skills" / "aris-idea-discovery" / "SKILL.md",
+    REPO_ROOT / "skills" / "skills-codex" / "aris-idea-discovery" / "SKILL.md",
     REPO_ROOT
     / "skills"
     / "skills-codex-gemini-review"
-    / "idea-discovery"
+    / "aris-idea-discovery"
     / "SKILL.md",
 )
 AUTO_PROCEED_SKILLS = PIPELINE_SKILLS + IDEA_SKILLS
@@ -74,18 +74,18 @@ def test_silence_timeout_antipattern_is_absent() -> None:
 
 
 def test_research_pipeline_passes_resolved_mode_to_nested_workflows() -> None:
-    idea_invocation = '/idea-discovery "$ARGUMENTS" — AUTO_PROCEED: $AUTO_PROCEED'
+    idea_invocation = '/aris-idea-discovery "$ARGUMENTS" — AUTO_PROCEED: $AUTO_PROCEED'
     paper_invocations = (
-        '/paper-writing "NARRATIVE_REPORT.md" — venue: <VENUE>, AUTO_PROCEED: $AUTO_PROCEED',
-        '/paper-writing "NARRATIVE_REPORT.md" — venue: [VENUE], AUTO_PROCEED: $AUTO_PROCEED',
-        '/paper-writing "NARRATIVE_REPORT.md" — venue: $VENUE, AUTO_PROCEED: $AUTO_PROCEED',
+        '/aris-paper-writing "NARRATIVE_REPORT.md" — venue: <VENUE>, AUTO_PROCEED: $AUTO_PROCEED',
+        '/aris-paper-writing "NARRATIVE_REPORT.md" — venue: [VENUE], AUTO_PROCEED: $AUTO_PROCEED',
+        '/aris-paper-writing "NARRATIVE_REPORT.md" — venue: $VENUE, AUTO_PROCEED: $AUTO_PROCEED',
     )
     for path in PIPELINE_SKILLS:
         text = read(path)
         assert idea_invocation in text, path
         for invocation in paper_invocations:
             assert invocation in text, (path, invocation)
-        assert '/paper-writing "NARRATIVE_REPORT.md — venue: [VENUE]' not in text, path
+        assert '/aris-paper-writing "NARRATIVE_REPORT.md — venue: [VENUE]' not in text, path
 
 
 def test_user_docs_match_same_turn_auto_proceed_contract() -> None:

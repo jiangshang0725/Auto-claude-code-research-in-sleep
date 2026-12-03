@@ -6,7 +6,7 @@
 
 ## The Problem
 
-ARIS experiments run remotely in screen/tmux sessions. Current monitoring (`/monitor-experiment`) is **on-demand** — you have to actively ask "how are my experiments doing?". Between checks:
+ARIS experiments run remotely in screen/tmux sessions. Current monitoring (`/aris-monitor-experiment`) is **on-demand** — you have to actively ask "how are my experiments doing?". Between checks:
 
 - A training session can crash silently (screen dies, OOM kill)
 - A download can stall (network timeout, auth failure)
@@ -48,7 +48,7 @@ A lightweight Python daemon that runs on each GPU server, continuously monitorin
 scp tools/watchdog.py your-server:/path/to/project/tools/
 ```
 
-Or if using rsync for code sync (as in `/run-experiment`), just include `tools/` in the sync.
+Or if using rsync for code sync (as in `/aris-run-experiment`), just include `tools/` in the sync.
 
 ### 2. Start the daemon
 
@@ -149,22 +149,22 @@ python3 tools/watchdog.py --unregister exp01
 
 ## Integration with ARIS Workflows
 
-### With `/run-experiment`
+### With `/aris-run-experiment`
 
-After deploying an experiment with `/run-experiment`, register it with watchdog:
+After deploying an experiment with `/aris-run-experiment`, register it with watchdog:
 
 ```bash
-# /run-experiment launches screen session "exp01"
+# /aris-run-experiment launches screen session "exp01"
 # Then register it:
 python3 tools/watchdog.py --register '{"name":"exp01","type":"training","session":"exp01","gpus":[0,1]}'
 ```
 
-### With `/monitor-experiment`
+### With `/aris-monitor-experiment`
 
-`/monitor-experiment` does deep inspection (log parsing, W&B metrics, result collection). Watchdog does continuous surface-level health checks. They complement each other:
+`/aris-monitor-experiment` does deep inspection (log parsing, W&B metrics, result collection). Watchdog does continuous surface-level health checks. They complement each other:
 
 - **Watchdog** — "is it alive and using GPU?" (runs 24/7, low overhead)
-- **`/monitor-experiment`** — "what are the actual results?" (on-demand, detailed)
+- **`/aris-monitor-experiment`** — "what are the actual results?" (on-demand, detailed)
 
 ### With Session Recovery
 

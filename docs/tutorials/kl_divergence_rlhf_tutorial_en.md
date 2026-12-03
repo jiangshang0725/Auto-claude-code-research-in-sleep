@@ -1448,7 +1448,7 @@ Only listing without tradeoffs; not knowing SimPO / IPO have already partly expl
 
 ## §A Appendix: reference list
 
-Grouped by chapter. This section is a draft; **arXiv IDs and exact venues are not all verified online** — proofreading should re-check via `/arxiv` or codex web_search.
+Grouped by chapter. This section is a draft; **arXiv IDs and exact venues are not all verified online** — proofreading should re-check via `/aris-arxiv` or codex web_search.
 
 **KL fundamentals and estimators**
 

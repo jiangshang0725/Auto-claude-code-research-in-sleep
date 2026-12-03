@@ -20,7 +20,7 @@ It is recommended to create a dedicated Trae agent for ARIS workflows to avoid c
 ### 2.1 Clone the repository and configure Skills
 
 ```powershell
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 ```
 
 **Two ways to install Skills in Trae:**
@@ -151,7 +151,7 @@ Type `#` in the chat to quickly search and invoke skills. After typing `#`, you'
 Directly reference the skill file and attach an action instruction in the conversation:
 
 ```
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 Run the auto review loop for "factorized gap in discrete diffusion LMs".
 ```
 
@@ -172,7 +172,7 @@ Trae automatically discovers ARIS skills via the YAML `description` field in `SK
 
 **Claude Code:**
 ```
-/idea-discovery "your research direction"
+/aris-idea-discovery "your research direction"
 ```
 
 **Trae equivalent:**
@@ -193,7 +193,7 @@ Use the following sub-skills in order:
 
 **Claude Code:**
 ```
-/experiment-bridge
+/aris-experiment-bridge
 ```
 
 **Trae equivalent:**
@@ -207,7 +207,7 @@ Use run-experiment skill to deploy to GPU.
 
 **Claude Code:**
 ```
-/auto-review-loop "your paper topic"
+/aris-auto-review-loop "your paper topic"
 ```
 
 **Trae equivalent:**
@@ -224,7 +224,7 @@ Use MCP tool mcp__codex__codex for external review.
 
 **Claude Code:**
 ```
-/paper-writing "NARRATIVE_REPORT.md"
+/aris-paper-writing "NARRATIVE_REPORT.md"
 ```
 
 **Trae equivalent:**
@@ -272,7 +272,7 @@ Each stage reads output files from the previous stage, so context can be passed 
 Recovery example:
 
 ```text
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 @review-stage/REVIEW_STATE.json
 @review-stage/AUTO_REVIEW.md
 Resume the auto review loop from saved state.
@@ -283,7 +283,7 @@ Resume the auto review loop from saved state.
 Keep server configuration in project docs, then invoke:
 
 ```text
-@skills/run-experiment/SKILL.md
+@skills/aris-run-experiment/SKILL.md
 Deploy: python train.py --lr 1e-4 --epochs 100
 ```
 

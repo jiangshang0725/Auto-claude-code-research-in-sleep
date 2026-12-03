@@ -2,7 +2,7 @@
 """Legacy entry point — forwards to the canonical paper_illustration_image2.
 
 The canonical implementation now lives at
-    skills/paper-illustration-image2/scripts/paper_illustration_image2.py
+    skills/aris-paper-illustration-image2/scripts/paper_illustration_image2.py
 (Phase 3.2 — Arch C — self-contained single-owner helper).
 
 This shim keeps the four legacy resolver layers working without a
@@ -10,7 +10,7 @@ re-install:
 
   .aris/tools/paper_illustration_image2.py
        → $ARIS_REPO/tools/paper_illustration_image2.py (this shim)
-       → $ARIS_REPO/skills/paper-illustration-image2/scripts/paper_illustration_image2.py
+       → $ARIS_REPO/skills/aris-paper-illustration-image2/scripts/paper_illustration_image2.py
 
   tools/paper_illustration_image2.py (in-repo run)
        → this shim → canonical
@@ -35,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent
-REAL = REPO_ROOT / "skills" / "paper-illustration-image2" / "scripts" / "paper_illustration_image2.py"
+REAL = REPO_ROOT / "skills" / "aris-paper-illustration-image2" / "scripts" / "paper_illustration_image2.py"
 
 
 def _fail(msg: str) -> int:
@@ -48,8 +48,8 @@ def main() -> int:
         return _fail(
             f"ERROR: canonical paper_illustration_image2.py not found at {REAL}.\n"
             "       The Phase 3.2 migration moved this helper into the\n"
-            "       /paper-illustration-image2 SKILL\n"
-            "       ('skills/paper-illustration-image2/scripts/'). Your\n"
+            "       /aris-paper-illustration-image2 SKILL\n"
+            "       ('skills/aris-paper-illustration-image2/scripts/'). Your\n"
             "       local checkout may be incomplete — try `git pull` from the\n"
             "       ARIS repo, or rerun `bash tools/install_aris.sh` to refresh\n"
             "       the project-local symlink chain."

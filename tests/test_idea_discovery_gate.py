@@ -1,4 +1,4 @@
-"""Tests for the deterministic evidence gate used by /idea-discovery."""
+"""Tests for the deterministic evidence gate used by /aris-idea-discovery."""
 
 import sys
 import tempfile
@@ -378,10 +378,10 @@ def test_negative_review_stays_done_and_blocked_without_granting_receipt(monkeyp
 
 def test_idea_discovery_mirrors_require_the_evidence_gate():
     mainline = (
-        REPO_ROOT / "skills" / "idea-discovery" / "SKILL.md"
+        REPO_ROOT / "skills" / "aris-idea-discovery" / "SKILL.md"
     ).read_text(encoding="utf-8")
     codex = (
-        REPO_ROOT / "skills" / "skills-codex" / "idea-discovery" / "SKILL.md"
+        REPO_ROOT / "skills" / "skills-codex" / "aris-idea-discovery" / "SKILL.md"
     ).read_text(encoding="utf-8")
     for text in (mainline, codex):
         assert "Per-stage evidence gate" in text

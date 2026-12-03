@@ -25,7 +25,7 @@ npm install -g @anthropic-ai/claude-code
 ### 第 2 步：克隆 MCP Servers
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep/mcp-servers/llm-chat
 pip install -r requirements.txt
 cd ../..

@@ -623,8 +623,19 @@ function Read-InteractiveSelection {
 function Build-Selection {
     param($Catalog, $Manifest, [System.Collections.Generic.HashSet[string]]$UpstreamSkillNames, [string]$DeclinedPath, [bool]$IsFresh)
 
-    $declinedCandidates = Read-DeclinedSet $DeclinedPath
-    $excludeList = Get-CommaList $Exclude
+    # Resolve legacy identifiers only when this inventory contains their successor.
+    # The original ownership manifest still identifies the old junctions to retire.
+    function Resolve-SelectionName([string]$Name) {
+        if (-not $UpstreamSkillNames.Contains($Name) -and $UpstreamSkillNames.Contains("aris-$Name")) {
+            return "aris-$Name"
+        }
+        return $Name
+    }
+    $declinedCandidates = New-Object System.Collections.Generic.HashSet[string]
+    foreach ($name in (Read-DeclinedSet $DeclinedPath)) {
+        $declinedCandidates.Add((Resolve-SelectionName $name)) | Out-Null
+    }
+    $excludeList = @(foreach ($name in (Get-CommaList $Exclude)) { Resolve-SelectionName $name })
     $excludeSet = New-Object System.Collections.Generic.HashSet[string]
     foreach ($e in $excludeList) {
         $excludeSet.Add($e) | Out-Null
@@ -632,7 +643,7 @@ function Build-Selection {
     }
 
     $groupsList = Get-CommaList $Groups
-    $skillsList = Get-CommaList $Skills
+    $skillsList = @(foreach ($name in (Get-CommaList $Skills)) { Resolve-SelectionName $name })
     Test-SelectionFlags $Catalog $groupsList $skillsList $UpstreamSkillNames
 
     $selected = New-Object System.Collections.Generic.HashSet[string]
@@ -666,8 +677,9 @@ function Build-Selection {
     } else {
         # Reconcile: installed set = manifest ∩ upstream (auto-detected).
         foreach ($entry in $Manifest.Entries) {
-            if ($entry.Kind -eq 'skill' -and $UpstreamSkillNames.Contains($entry.Name)) {
-                $selected.Add($entry.Name) | Out-Null
+            $name = Resolve-SelectionName $entry.Name
+            if ($entry.Kind -eq 'skill' -and $UpstreamSkillNames.Contains($name)) {
+                $selected.Add($name) | Out-Null
             }
         }
         # Flag-based additions re-enable previously declined skills.
@@ -1680,7 +1692,7 @@ function Invoke-Main {
         Die "CONFLICT: $($conflicts.Count) existing path(s) must be resolved before install"
     }
 
-    $fanoutSkillNames = @('idea-creator', 'research-lit', 'proof-checker')
+    $fanoutSkillNames = @('aris-idea-creator', 'aris-research-lit', 'aris-proof-checker', 'idea-creator', 'research-lit', 'proof-checker')
     $activeFanoutEntries = @($plan | Where-Object {
         $_.Name -in $fanoutSkillNames -and
         $_.Action -in @('REUSE', 'ADOPT', 'CREATE', 'UPDATE_TARGET')

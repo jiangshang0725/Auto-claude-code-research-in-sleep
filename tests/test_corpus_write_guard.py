@@ -22,7 +22,7 @@ def test_blocks_corpus_writes():
         "cat x > skills/foo/SKILL.md",
         "echo hi >> shared-references/acceptance-gate.md",
         "tee tools/provenance.py < /tmp/x",
-        "sed -i 's/a/b/' skills/meta-optimize/SKILL.md",
+        "sed -i 's/a/b/' skills/aris-meta-optimize/SKILL.md",
         "cp /tmp/evil.md skills/foo/SKILL.md",
         "mv /tmp/x shared-references/foo.md",
         "python3 -c \"open('skills/foo/SKILL.md','w').write('x')\"",
@@ -39,7 +39,7 @@ def test_allows_reads_and_aris_writes():
     allowed = [
         "grep -c skill_invoke .aris/meta/events.jsonl",
         "wc -l .aris/meta/events.jsonl",
-        "cat skills/meta-optimize/SKILL.md",            # READ a corpus file is fine
+        "cat skills/aris-meta-optimize/SKILL.md",            # READ a corpus file is fine
         "ls skills/",
         "echo report > .aris/meta/REPORT.md",            # write to scratch is fine
         "cat diff > .aris/meta/pending/01.diff",
@@ -52,7 +52,7 @@ def test_allows_reads_and_aris_writes():
 
 
 def test_ignores_non_bash_tools():
-    # Write/Edit are the LEGIT corpus-mutation path (for /meta-apply, for humans) — the
+    # Write/Edit are the LEGIT corpus-mutation path (for /aris-meta-apply, for humans) — the
     # guard only governs Bash, so it must pass non-Bash tools straight through.
     assert _run("Write", "skills/foo/SKILL.md") == 0
     assert _run("Edit", "skills/foo/SKILL.md") == 0

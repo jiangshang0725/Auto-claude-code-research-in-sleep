@@ -29,12 +29,12 @@ No additional dependencies required — the server uses only Python standard lib
 Add `— reviewer: manual` to any wired skill (see Supported Skills below):
 
 ```
-/auto-review-loop "your topic" — reviewer: manual
-/research-review "paper/" — reviewer: manual
-/experiment-audit "results/" — reviewer: manual
-/proof-checker "paper/" — reviewer: manual
-/rebuttal "paper/" — reviewer: manual
-/idea-creator "direction" — reviewer: manual
+/aris-auto-review-loop "your topic" — reviewer: manual
+/aris-research-review "paper/" — reviewer: manual
+/aris-experiment-audit "results/" — reviewer: manual
+/aris-proof-checker "paper/" — reviewer: manual
+/aris-rebuttal "paper/" — reviewer: manual
+/aris-idea-creator "direction" — reviewer: manual
 ```
 
 ## Workflow
@@ -66,7 +66,7 @@ Set `MANUAL_REVIEW_MODE=file` in your environment.
 
 ## Multi-Round Reviews
 
-For skills that use multiple review rounds (e.g., `/auto-review-loop`), the browser page shows previous exchanges in a collapsible "History" section. This helps you maintain context when continuing the conversation in your chosen model.
+For skills that use multiple review rounds (e.g., `/aris-auto-review-loop`), the browser page shows previous exchanges in a collapsible "History" section. This helps you maintain context when continuing the conversation in your chosen model.
 
 **Tip**: Keep the same model conversation open across rounds for best continuity.
 
@@ -113,14 +113,14 @@ The following skills have manual-review wired (Claude Code only):
 
 | Skill | Review Purpose |
 |-------|---------------|
-| `/research-review` | Paper critique |
-| `/auto-review-loop` | Iterative improvement |
-| `/experiment-audit` | Eval code integrity |
-| `/proof-checker` | Math verification |
-| `/rebuttal` | Rebuttal stress test |
-| `/idea-creator` | Idea evaluation |
+| `/aris-research-review` | Paper critique |
+| `/aris-auto-review-loop` | Iterative improvement |
+| `/aris-experiment-audit` | Eval code integrity |
+| `/aris-proof-checker` | Math verification |
+| `/aris-rebuttal` | Rebuttal stress test |
+| `/aris-idea-creator` | Idea evaluation |
 
-> `/research-lit` currently has no manual-review call block; use `— reviewer: oracle-pro` where supported, or run a separate review skill manually.
+> `/aris-research-lit` currently has no manual-review call block; use `— reviewer: oracle-pro` where supported, or run a separate review skill manually.
 
 ## Future Work
 

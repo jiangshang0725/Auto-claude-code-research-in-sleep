@@ -19,15 +19,15 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 from convert_skills_to_llm_chat import convert_content  # noqa: E402
 
 FIXTURES = [
-    "skills/proof-checker/SKILL.md",
-    "skills/experiment-audit/SKILL.md",
-    "skills/research-review/SKILL.md",
-    "skills/result-to-claim/SKILL.md",
-    "skills/kill-argument/SKILL.md",
-    "skills/interview-cheatsheet/SKILL.md",
-    "skills/patent-review/SKILL.md",
-    "skills/render-html/SKILL.md",
-    "skills/auto-review-loop/SKILL.md",
+    "skills/aris-proof-checker/SKILL.md",
+    "skills/aris-experiment-audit/SKILL.md",
+    "skills/aris-research-review/SKILL.md",
+    "skills/aris-result-to-claim/SKILL.md",
+    "skills/aris-kill-argument/SKILL.md",
+    "skills/aris-interview-cheatsheet/SKILL.md",
+    "skills/aris-patent-review/SKILL.md",
+    "skills/aris-render-html/SKILL.md",
+    "skills/aris-auto-review-loop/SKILL.md",
 ]
 FORBIDDEN = re.compile(r"mcp__codex__|model_reasoning_effort|model_#|model:\s*[\"'`]?gpt-|model:\s*REVIEWER_MODEL")
 

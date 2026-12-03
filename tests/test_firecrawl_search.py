@@ -11,8 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PATH = ROOT / "tools" / "firecrawl_search.py"
 SKILLS = (
-    ROOT / "skills" / "firecrawl-search" / "SKILL.md",
-    ROOT / "skills" / "skills-codex" / "firecrawl-search" / "SKILL.md",
+    ROOT / "skills" / "aris-firecrawl-search" / "SKILL.md",
+    ROOT / "skills" / "skills-codex" / "aris-firecrawl-search" / "SKILL.md",
 )
 
 
@@ -426,7 +426,7 @@ def test_skill_description_lists_explicit_triggers_only():
     for path in SKILLS:
         text = path.read_text(encoding="utf-8")
         line = next(l for l in text.splitlines() if l.startswith("description: "))
-        assert line.endswith('Use when user says "firecrawl search", "firecrawl scrape" or "/firecrawl-search".')
+        assert line.endswith('Use when user says "firecrawl search", "firecrawl scrape" or "/aris-firecrawl-search".')
 
 
 def test_main_prints_json_and_exits_nonzero_when_all_scrapes_fail(monkeypatch, capsys):
@@ -515,7 +515,7 @@ def key_rules(text):
 def test_skill_files_reference_helper_and_untrusted_content_rule():
     texts = [path.read_text(encoding="utf-8") for path in SKILLS]
     for text in texts:
-        assert "name: firecrawl-search" in text
+        assert "name: aris-firecrawl-search" in text
         assert "firecrawl_search.py" in text
         assert "FIRECRAWL_API_KEY" in text
         assert "allowed-tools: Bash(*)\n" in text
@@ -587,7 +587,7 @@ def test_query_after_double_dash_may_start_with_a_dash():
 
 EVIDENCE_FOOTER = (
     "> Evidence boundary: web results are for discovery only, not citation evidence. "
-    "Confirm papers via `/arxiv`, `/semantic-scholar` or `verify_papers.py`."
+    "Confirm papers via `/aris-arxiv`, `/aris-semantic-scholar` or `verify_papers.py`."
 )
 
 

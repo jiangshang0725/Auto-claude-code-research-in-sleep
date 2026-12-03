@@ -1,4 +1,4 @@
-"""CI guard for the /citation-crosscheck deterministic verifier gate (cx_verify.py).
+"""CI guard for the /aris-citation-crosscheck deterministic verifier gate (cx_verify.py).
 
 cx_verify.py is a load-bearing gate: it decides which citations reach MATCH/MINOR without a
 main-agent fetch. Its correctness is covered by an in-script ``--selftest`` battery, and the
@@ -19,8 +19,8 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MAIN_GATE = REPO_ROOT / "skills" / "citation-crosscheck" / "scripts" / "cx_verify.py"
-CODEX_GATE = REPO_ROOT / "skills" / "skills-codex" / "citation-crosscheck" / "scripts" / "cx_verify.py"
+MAIN_GATE = REPO_ROOT / "skills" / "aris-citation-crosscheck" / "scripts" / "cx_verify.py"
+CODEX_GATE = REPO_ROOT / "skills" / "skills-codex" / "aris-citation-crosscheck" / "scripts" / "cx_verify.py"
 
 
 def test_gate_scripts_exist() -> None:
@@ -33,8 +33,8 @@ def test_mirror_copies_are_byte_identical() -> None:
     # two hosts silently run different gates.
     assert MAIN_GATE.read_bytes() == CODEX_GATE.read_bytes(), (
         "cx_verify.py mainline and Codex-mirror copies differ — re-sync them byte-for-byte "
-        "(cp skills/citation-crosscheck/scripts/cx_verify.py "
-        "skills/skills-codex/citation-crosscheck/scripts/cx_verify.py)"
+        "(cp skills/aris-citation-crosscheck/scripts/cx_verify.py "
+        "skills/skills-codex/aris-citation-crosscheck/scripts/cx_verify.py)"
     )
 
 

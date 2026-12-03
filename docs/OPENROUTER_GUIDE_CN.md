@@ -50,7 +50,7 @@
 | 执行者 | Anthropic 兼容 | Anthropic、OpenRouter 或其他 Claude Code 兼容端点 |
 | 审稿人 | OpenAI 兼容 | 通过 `llm-chat` 调用 `https://openrouter.ai/api/v1` |
 
-OpenRouter 应作为 `/auto-review-loop-llm` 的 opt-in 审稿后端。依赖跨模型审稿的生产审计和 assurance skill 应继续使用 `mcp__codex__codex`，除非你有意修改并重新审计 reviewer routing。
+OpenRouter 应作为 `/aris-auto-review-loop-llm` 的 opt-in 审稿后端。依赖跨模型审稿的生产审计和 assurance skill 应继续使用 `mcp__codex__codex`，除非你有意修改并重新审计 reviewer routing。
 
 ---
 
@@ -75,7 +75,7 @@ OpenRouter 应作为 `/auto-review-loop-llm` 的 opt-in 审稿后端。依赖跨
 ### Step 1：克隆 ARIS
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git /path/to/aris_repo
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git /path/to/aris_repo
 cd /path/to/aris_repo
 ```
 
@@ -166,11 +166,11 @@ cp mcp-servers/llm-chat/server.py ~/.claude/mcp-servers/llm-chat/server.py
 
 ## 在 ARIS 中使用
 
-需要 OpenRouter-backed review 时，使用已经内置的 `/auto-review-loop-llm`：
+需要 OpenRouter-backed review 时，使用已经内置的 `/aris-auto-review-loop-llm`：
 
 ```bash
 claude
-> /auto-review-loop-llm "你的论文主题"
+> /aris-auto-review-loop-llm "你的论文主题"
 ```
 
 不要把上游 skills 从 `mcp__codex__codex` 批量改写成 `mcp__llm-chat__chat`。带有 `assurance: submission` 的 skill，例如生产论文审计、证明检查和引用审计，依赖 ARIS 的 reviewer independence contract；除非你有意更新 reviewer routing，否则应保留默认 Codex MCP 路径。
@@ -198,7 +198,7 @@ curl -s "https://openrouter.ai/api/v1/chat/completions" \
 
 ```bash
 claude
-> 读一下这个项目，验证 /auto-review-loop-llm skill 是否正常可用
+> 读一下这个项目，验证 /aris-auto-review-loop-llm skill 是否正常可用
 ```
 
 ---

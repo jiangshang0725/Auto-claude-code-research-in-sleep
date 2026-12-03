@@ -67,7 +67,7 @@ User can override independently:
 - `— effort: balanced, assurance: submission` → normal depth, strict audits
 - `— effort: beast, assurance: draft` → maximum depth, no audit gate (legal but discouraged for real submissions)
 
-**Why split the axes?** Historically `effort: beast` did not enforce audits — phases like `/proof-checker`, `/paper-claim-audit`, `/citation-audit` were gated by content detectors that allowed silent skip. A user reported `effort: beast` produced a "draft-quality" paper with all three submission gates skipped. The split makes audit strictness independently verifiable and stops conflating "do more work" with "be more rigorous."
+**Why split the axes?** Historically `effort: beast` did not enforce audits — phases like `/aris-proof-checker`, `/aris-paper-claim-audit`, `/aris-citation-audit` were gated by content detectors that allowed silent skip. A user reported `effort: beast` produced a "draft-quality" paper with all three submission gates skipped. The split makes audit strictness independently verifiable and stops conflating "do more work" with "be more rigorous."
 
 ## Per-Skill Profiles
 

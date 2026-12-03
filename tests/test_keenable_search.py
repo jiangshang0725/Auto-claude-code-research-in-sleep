@@ -18,7 +18,7 @@ MODULE_PATH = ROOT / "tools" / "keenable_search.py"
 @pytest.mark.parametrize("layout", ["global_pointer", "project_link", "explicit", "manifest"])
 def test_codex_skill_resolves_helper_in_installed_layouts(tmp_path, layout):
     """Execute the documented shell resolver without touching the real home."""
-    skill = (ROOT / "skills/skills-codex/keenable-search/SKILL.md").read_text()
+    skill = (ROOT / "skills/skills-codex/aris-keenable-search/SKILL.md").read_text()
     step = skill.split("### Step 2: Locate Script", 1)[1]
     block = re.search(r"```bash\n(.*?)```", step, re.S).group(1)
     fixture_home = tmp_path / "fixture home"

@@ -3,7 +3,7 @@
 Codex-side resolution chain for `research_wiki.py`. Same purpose as the
 CC mirror at `../shared-references/wiki-helper-resolution.md`, adapted
 for Codex's install layout (the helper may live under
-`~/.codex/skills/research-wiki/` for global installs).
+`~/.codex/skills/aris-research-wiki/` for global installs).
 
 ## The chain
 
@@ -18,7 +18,7 @@ fi
 WIKI_SCRIPT=""
 [ -n "$ARIS_REPO" ] && [ -f "$ARIS_REPO/tools/research_wiki.py" ] && WIKI_SCRIPT="$ARIS_REPO/tools/research_wiki.py"
 [ -z "$WIKI_SCRIPT" ] && [ -f tools/research_wiki.py ] && WIKI_SCRIPT="tools/research_wiki.py"
-[ -z "$WIKI_SCRIPT" ] && [ -f ~/.codex/skills/research-wiki/research_wiki.py ] && WIKI_SCRIPT="$HOME/.codex/skills/research-wiki/research_wiki.py"
+[ -z "$WIKI_SCRIPT" ] && [ -f ~/.codex/skills/aris-research-wiki/research_wiki.py ] && WIKI_SCRIPT="$HOME/.codex/skills/aris-research-wiki/research_wiki.py"
 ```
 
 After the chain:
@@ -26,7 +26,7 @@ After the chain:
 - `[ -n "$WIKI_SCRIPT" ]` → helper located, use as `python3 "$WIKI_SCRIPT" <subcommand>`
 - `[ -z "$WIKI_SCRIPT" ]` → helper missing; pick a variant below
 
-## Variant A — hard-fail (for `/research-wiki` itself)
+## Variant A — hard-fail (for `/aris-research-wiki` itself)
 
 ```bash
 [ -n "$WIKI_SCRIPT" ] || {
@@ -65,5 +65,5 @@ or an empty string + warning.
 ## See also
 
 - [`integration-contract.md`](integration-contract.md) §2 — canonical-helper invariant
-- `../research-wiki/SKILL.md` (Codex side) — uses Variant A
+- `../aris-research-wiki/SKILL.md` (Codex side) — uses Variant A
 - CC-side mirror: `../../shared-references/wiki-helper-resolution.md`

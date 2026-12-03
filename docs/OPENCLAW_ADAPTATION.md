@@ -17,10 +17,10 @@ ARIS 的本质是「科研流程编排」：
 
 | ARIS /skill | OpenClaw 等价执行方式 | 产出文件 |
 |---|---|---|
-| `/research-lit` | 让 agent 执行文献扫描与结构化综述 | `outputs/lit_scan.md` |
-| `/idea-creator` | 让 agent 生成候选方案 + MVP + 失败信号 | `outputs/idea_report.md` |
-| `/run-experiment` | 生成实验矩阵、运行命令、日志路径规范 | `outputs/experiment_plan.md` / `outputs/runbook.md` |
-| `/auto-review-loop` | 轮次化评审（评分+最小修复动作） | `outputs/review_loop.md` |
+| `/aris-research-lit` | 让 agent 执行文献扫描与结构化综述 | `outputs/lit_scan.md` |
+| `/aris-idea-creator` | 让 agent 生成候选方案 + MVP + 失败信号 | `outputs/idea_report.md` |
+| `/aris-run-experiment` | 生成实验矩阵、运行命令、日志路径规范 | `outputs/experiment_plan.md` / `outputs/runbook.md` |
+| `/aris-auto-review-loop` | 轮次化评审（评分+最小修复动作） | `outputs/review_loop.md` |
 | 全流程 | 分阶段串联执行 | `outputs/final_summary.md` |
 
 ---

@@ -5,22 +5,22 @@
     "how busy are my remote machines?",
     "which cards are free before I launch a job"
   ],
-  "research-lit": [
+  "aris-research-lit": [
     "find me recent papers on this topic",
     "what has been published about diffusion language models lately",
     "pull together related work for my intro section"
   ],
-  "novelty-check": [
+  "aris-novelty-check": [
     "has anyone already done this idea?",
     "is my approach actually new or is it in the literature already",
     "check if this contribution is novel before I build it"
   ],
-  "citation-audit": [
+  "aris-citation-audit": [
     "make sure every reference in my paper is real and correctly attributed",
     "verify the bibliography before submission",
     "did I hallucinate any citations in this draft"
   ],
-  "kill-argument": [
+  "aris-kill-argument": [
     "what is the single strongest reason a reviewer would reject this paper",
     "give me the harshest rebuttal my theory paper would face",
     "simulate reviewer 2's most damaging objection"

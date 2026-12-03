@@ -3,7 +3,7 @@
 > 🇬🇧 English: [VAST_GPU_GUIDE.md](VAST_GPU_GUIDE.md)
 > ARIS [GPU 服务器配置](../../README_CN.md#%EF%B8%8F-安装)的三种模式之一。没有自己的 GPU 服务器时用这个。
 
-ARIS 支持从 [Vast.ai](https://vast.ai)（最便宜的 ML 硬件 spot 租赁市场）按需租 GPU。当你跑 `/run-experiment` 时，ARIS **分析你的训练任务**（模型大小、数据集、预估时间），搜索能放下这个负载的最便宜 GPU，然后按**总成本**（不是 $/hr）排序展示给你。你选一个，ARIS 全自动：租 → 配环境 → 跑 → 收结果 → 销毁。
+ARIS 支持从 [Vast.ai](https://vast.ai)（最便宜的 ML 硬件 spot 租赁市场）按需租 GPU。当你跑 `/aris-run-experiment` 时，ARIS **分析你的训练任务**（模型大小、数据集、预估时间），搜索能放下这个负载的最便宜 GPU，然后按**总成本**（不是 $/hr）排序展示给你。你选一个，ARIS 全自动：租 → 配环境 → 跑 → 收结果 → 销毁。
 
 ## 什么时候用 vs. `gpu: remote` / `gpu: local`
 
@@ -65,15 +65,15 @@ Vast.ai 适合一次性消融实验、跑 baseline、或者为某个单独实验
 
 ## 手动控制
 
-如果想在 `/run-experiment` 流程之外单独租 GPU，用专门的 skill：
+如果想在 `/aris-run-experiment` 流程之外单独租 GPU，用专门的 skill：
 
 ```
-/vast-gpu                          # 交互式：搜索、挑选、租用
-/vast-gpu list                     # 列出当前所有租用中的实例
-/vast-gpu destroy <instance-id>    # 手动销毁
+/aris-vast-gpu                          # 交互式：搜索、挑选、租用
+/aris-vast-gpu list                     # 列出当前所有租用中的实例
+/aris-vast-gpu destroy <instance-id>    # 手动销毁
 ```
 
-`auto_destroy: true` 让 `/run-experiment` 跑完后自动销毁实例；`false` 让实例保留，方便你 SSH 进去看结果。每次用完之后 `vastai show instances`（或 `/vast-gpu list`）确认一下没有静默扣费的实例。
+`auto_destroy: true` 让 `/aris-run-experiment` 跑完后自动销毁实例；`false` 让实例保留，方便你 SSH 进去看结果。每次用完之后 `vastai show instances`（或 `/aris-vast-gpu list`）确认一下没有静默扣费的实例。
 
 ## 大致花费
 
@@ -87,10 +87,10 @@ ARIS + Vast.ai 的典型工作负载：
 
 ## 没有服务器怎么办
 
-Review 和改写类 skill（`/auto-review-loop`、`/research-review`、`/paper-writing`、`/paper-compile`）不受影响。只有需要跑实验的修复会跳过（标记为"需人工跟进"）。
+Review 和改写类 skill（`/aris-auto-review-loop`、`/aris-research-review`、`/aris-paper-writing`、`/aris-paper-compile`）不受影响。只有需要跑实验的修复会跳过（标记为"需人工跟进"）。
 
 ## 相关 skill
 
-- [`/vast-gpu`](../../skills/vast-gpu/SKILL.md) —— 直接租用控制
-- [`/run-experiment`](../../skills/run-experiment/SKILL.md) —— 通过 `gpu: vast` 自动部署
-- [`/monitor-experiment`](../../skills/monitor-experiment/SKILL.md) —— 从租用中的实例收集结果
+- [`/aris-vast-gpu`](../../skills/aris-vast-gpu/SKILL.md) —— 直接租用控制
+- [`/aris-run-experiment`](../../skills/aris-run-experiment/SKILL.md) —— 通过 `gpu: vast` 自动部署
+- [`/aris-monitor-experiment`](../../skills/aris-monitor-experiment/SKILL.md) —— 从租用中的实例收集结果

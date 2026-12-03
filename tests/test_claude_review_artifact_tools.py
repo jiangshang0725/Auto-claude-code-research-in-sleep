@@ -41,8 +41,8 @@ SPEC.loader.exec_module(MODULE)
 # calls in each do so. These protect the frozen snapshot independently of
 # subsequent changes to the complete Codex pack.
 EXPECTED_ARTIFACT_BLOCKS = {
-    "auto-review-loop": 2,      # round-1 artifact review + round-2 changed-files reply
-    "research-review": 1,       # "Revised files:" follow-up round
+    "aris-auto-review-loop": 2,      # round-1 artifact review + round-2 changed-files reply
+    "aris-research-review": 1,       # "Revised files:" follow-up round
 }
 
 # Read-only means read-only: a reviewer never edits the work it reviews.
@@ -168,7 +168,7 @@ class FrozenOverlayTests(unittest.TestCase):
         with mock.patch.object(gen, "SRC_ROOT", Path("/missing-base")), \
              mock.patch.object(gen, "DEST_ROOT", Path("/missing-overlay")):
             with self.assertRaisesRegex(RuntimeError, "overlays are frozen"):
-                gen.generate_one("research-review")
+                gen.generate_one("aris-research-review")
             with self.assertRaisesRegex(SystemExit, "overlays are frozen"):
                 gen.main()
 

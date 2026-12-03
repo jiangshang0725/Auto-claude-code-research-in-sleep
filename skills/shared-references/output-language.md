@@ -31,15 +31,15 @@ Determine the output language using this priority:
 
 | Skill | Language Support | Notes |
 |-------|-----------------|-------|
-| /idea-creator | Full | IDEA_REPORT.md follows language setting |
-| /idea-discovery | Full | Inherits from sub-skills |
-| /analyze-results | Full | Result analysis follows language setting |
-| /auto-review-loop | Partial | AUTO_REVIEW.md follows setting; reviewer prompts stay English |
-| /experiment-plan | Full | EXPERIMENT_PLAN.md follows setting |
-| /experiment-bridge | Full | EXPERIMENT_RESULTS.md follows setting |
-| /research-refine | Full | FINAL_PROPOSAL.md follows setting |
-| /research-refine-pipeline | Full | PIPELINE_SUMMARY.md follows setting |
-| /research-pipeline | Full | Inherits from sub-skills |
-| /result-to-claim | Full | Claim descriptions follow setting |
-| /paper-writing | Skip | Always English LaTeX for submission |
-| /paper-write | Skip | Always English LaTeX |
+| /aris-idea-creator | Full | IDEA_REPORT.md follows language setting |
+| /aris-idea-discovery | Full | Inherits from sub-skills |
+| /aris-analyze-results | Full | Result analysis follows language setting |
+| /aris-auto-review-loop | Partial | AUTO_REVIEW.md follows setting; reviewer prompts stay English |
+| /aris-experiment-plan | Full | EXPERIMENT_PLAN.md follows setting |
+| /aris-experiment-bridge | Full | EXPERIMENT_RESULTS.md follows setting |
+| /aris-research-refine | Full | FINAL_PROPOSAL.md follows setting |
+| /aris-research-refine-pipeline | Full | PIPELINE_SUMMARY.md follows setting |
+| /aris-research-pipeline | Full | Inherits from sub-skills |
+| /aris-result-to-claim | Full | Claim descriptions follow setting |
+| /aris-paper-writing | Skip | Always English LaTeX for submission |
+| /aris-paper-write | Skip | Always English LaTeX |

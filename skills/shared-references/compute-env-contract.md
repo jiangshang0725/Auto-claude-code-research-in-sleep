@@ -8,8 +8,8 @@
 > proprietary `host.*` runtime — everything here runs on plain bash + SSH +
 > subagents.
 
-Every ARIS compute skill (`/run-experiment`, `/experiment-queue`,
-`/serverless-modal`, `/vast-gpu`, `/qzcli`) needs the same three things for a
+Every ARIS compute skill (`/aris-run-experiment`, `/aris-experiment-queue`,
+`/aris-serverless-modal`, `/aris-vast-gpu`, `/aris-qzcli`) needs the same three things for a
 job: a software stack (exact versions, often with load-bearing install order),
 possibly large weights placed where the tool looks, and a resource shape. What
 varies per provider is only HOW those materialize. Without a shared contract,
@@ -25,8 +25,8 @@ already is. The shape determines what "build", "register", and "resolve" mean.
 | Shape | ARIS examples | Build = | Env name resolves to |
 |---|---|---|---|
 | **Direct SSH host** (conda/venv) | personal GPU boxes, lab servers | YOU are the renderer: `conda create -n <name> python=<X>`, then run `pip_phases` in order | the conda env name itself (`conda run -n <name> …`) |
-| **Scheduler cluster** (Slurm/PBS; Qizhi-like platforms) | `/qzcli` targets | `module load` or a container image built OFF-cluster and pulled (compute nodes often have **no internet** — pre-stage everything) | scheduler directives + container path in shared scratch (mind purge windows) |
-| **Managed API** (serverless) | `/serverless-modal`, Vast.ai templates | the provider's image definition (Modal `Image`, Vast template) — render the same spec into it | the provider's opaque image ref, recorded in the ledger |
+| **Scheduler cluster** (Slurm/PBS; Qizhi-like platforms) | `/aris-qzcli` targets | `module load` or a container image built OFF-cluster and pulled (compute nodes often have **no internet** — pre-stage everything) | scheduler directives + container path in shared scratch (mind purge windows) |
+| **Managed API** (serverless) | `/aris-serverless-modal`, Vast.ai templates | the provider's image definition (Modal `Image`, Vast template) — render the same spec into it | the provider's opaque image ref, recorded in the ledger |
 
 ### Reuse an existing environment first
 

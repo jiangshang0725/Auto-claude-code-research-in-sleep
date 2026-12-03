@@ -66,7 +66,7 @@ The LLM should update Pipeline Status **immediately** when any of these happen:
 
 ### Why You Need a Research Contract
 
-After Workflow 1 (`/idea-discovery`), `idea-stage/IDEA_REPORT.md` contains 8-12 candidate ideas. Once you pick one and move to implementation, keeping all candidates in context wastes the LLM's working memory and degrades its output quality.
+After Workflow 1 (`/aris-idea-discovery`), `idea-stage/IDEA_REPORT.md` contains 8-12 candidate ideas. Once you pick one and move to implementation, keeping all candidates in context wastes the LLM's working memory and degrades its output quality.
 
 **`idea-stage/docs/research_contract.md`** solves this by extracting *only the active idea* into a focused working document — claims, experiment design, baselines, and results. New sessions read this instead of the full IDEA_REPORT.md. See [`templates/RESEARCH_CONTRACT_TEMPLATE.md`](../templates/RESEARCH_CONTRACT_TEMPLATE.md) for the template.
 
@@ -147,7 +147,7 @@ Host-managed Goal bindings and budgets do not move with a handoff, and a paused
 Goal stays paused until the user resumes it. Preparing a handoff during ongoing
 work does not itself stop that work.
 
-ARIS's `/auto-review-loop` option `compact: true` selects concise recovery files
+ARIS's `/aris-auto-review-loop` option `compact: true` selects concise recovery files
 such as `findings.md` and `EXPERIMENT_LOG.md`; it is not a host context-compression
 command. The detailed prepare/continue workflow lives in HERO's skill.
 
@@ -249,13 +249,13 @@ fi
 STAGE=$(grep -oP '(?<=stage:\s).*' "$PROJECT_DIR/CLAUDE.md" 2>/dev/null | head -1 | tr -d ' ')
 case "$STAGE" in
   idea-discovery)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: idea-discovery. Resume with /idea-discovery or /research-lit." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: idea-discovery. Resume with /aris-idea-discovery or /aris-research-lit." ;;
   implementation)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: implementation. Resume with /experiment-bridge." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: implementation. Resume with /aris-experiment-bridge." ;;
   training)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: training. Check experiments, then /auto-review-loop if results are ready." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: training. Check experiments, then /aris-auto-review-loop if results are ready." ;;
   paper)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: paper. Resume with /paper-writing or /paper-write." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: paper. Resume with /aris-paper-writing or /aris-paper-write." ;;
 esac
 
 [ -n "$OUTPUT" ] && echo -e "$OUTPUT"

@@ -7,8 +7,8 @@ lever (the frontmatter `description`) was tuned by pure judgment, with zero
 measurement. This tool turns trigger behavior into a number.
 
 MEASURE-ONLY BY DESIGN. It never rewrites a description. Its report is
-EVIDENCE for a /meta-optimize proposal (which lands only via the human-gated
-/meta-apply) — "a loop can drive, never acquit" applies to description tuning
+EVIDENCE for a /aris-meta-optimize proposal (which lands only via the human-gated
+/aris-meta-apply) — "a loop can drive, never acquit" applies to description tuning
 too.
 
 How it works (adapted from Anthropic's Claude Science `skill-creator`

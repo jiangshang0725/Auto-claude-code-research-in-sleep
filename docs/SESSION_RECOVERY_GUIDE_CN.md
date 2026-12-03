@@ -66,7 +66,7 @@ LLM 应在以下情况发生时**立即更新**：
 
 ### 为什么需要 Research Contract
 
-工作流 1（`/idea-discovery`）完成后，`idea-stage/IDEA_REPORT.md` 包含 8-12 个候选 idea。一旦选定一个进入实现阶段，把所有候选都留在上下文中会浪费 LLM 的工作记忆、降低输出质量。
+工作流 1（`/aris-idea-discovery`）完成后，`idea-stage/IDEA_REPORT.md` 包含 8-12 个候选 idea。一旦选定一个进入实现阶段，把所有候选都留在上下文中会浪费 LLM 的工作记忆、降低输出质量。
 
 **`idea-stage/docs/research_contract.md`** 解决这个问题：只提取*当前正在做的那一个 idea* 到一份聚焦的工作文档——claim、实验设计、baseline、结果。新 session 读这个，而不是读整个 IDEA_REPORT.md。模板见 [`templates/RESEARCH_CONTRACT_TEMPLATE.md`](../templates/RESEARCH_CONTRACT_TEMPLATE.md)。
 
@@ -130,7 +130,7 @@ Claude Code：/session-handoff continue，从 NEXT_SESSION.md 接续。
 
 新会话读取入口及原始材料，核对文件变化和任务实时状态，复用已完成的证据，继续已授权工作，并保留在途 worker 的写域归属。这是新上下文读取磁盘状态，与恢复旧聊天不同。宿主管理的 Goal 绑定和预算不会随交接迁移；暂停的 Goal 仍需用户恢复。在进行中的任务里准备交接，也不自动终止该任务。
 
-ARIS 的 `/auto-review-loop` 参数 `compact: true` 是优先读取 `findings.md`、`EXPERIMENT_LOG.md` 等精简恢复材料，不是宿主压缩上下文的命令。完整的 prepare/continue 机制见 HERO 技能。
+ARIS 的 `/aris-auto-review-loop` 参数 `compact: true` 是优先读取 `findings.md`、`EXPERIMENT_LOG.md` 等精简恢复材料，不是宿主压缩上下文的命令。完整的 prepare/continue 机制见 HERO 技能。
 
 ## 可选：Claude Code Hooks 自动化
 
@@ -225,13 +225,13 @@ fi
 STAGE=$(grep -oP '(?<=stage:\s).*' "$PROJECT_DIR/CLAUDE.md" 2>/dev/null | head -1 | tr -d ' ')
 case "$STAGE" in
   idea-discovery)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: idea-discovery. Resume with /idea-discovery or /research-lit." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: idea-discovery. Resume with /aris-idea-discovery or /aris-research-lit." ;;
   implementation)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: implementation. Resume with /experiment-bridge." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: implementation. Resume with /aris-experiment-bridge." ;;
   training)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: training. Check experiments, then /auto-review-loop if results are ready." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: training. Check experiments, then /aris-auto-review-loop if results are ready." ;;
   paper)
-    OUTPUT="$OUTPUT\n\n[session-restore] Stage: paper. Resume with /paper-writing or /paper-write." ;;
+    OUTPUT="$OUTPUT\n\n[session-restore] Stage: paper. Resume with /aris-paper-writing or /aris-paper-write." ;;
 esac
 
 [ -n "$OUTPUT" ] && echo -e "$OUTPUT"

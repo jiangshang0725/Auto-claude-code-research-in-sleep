@@ -2,7 +2,7 @@
 """Legacy entry point — forwards to canonical build_manifest.
 
 Phase 3.3 (Arch C) moved the implementation to
-    skills/experiment-queue/scripts/build_manifest.py
+    skills/aris-experiment-queue/scripts/build_manifest.py
 
 This shim keeps the directory-level resolver chain working
 (.aris/tools/experiment_queue/ → tools/experiment_queue/ →
@@ -11,7 +11,7 @@ file ~/.aris/repo, #366). Once a SKILL has resolved
 the directory, it runs `python3 $QUEUE_TOOLS/build_manifest.py`,
 which lands here, which os.execv's into the canonical script.
 
-See `skills/experiment-queue/SKILL.md` for the resolver block.
+See `skills/aris-experiment-queue/SKILL.md` for the resolver block.
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
-REAL = REPO_ROOT / "skills" / "experiment-queue" / "scripts" / "build_manifest.py"
+REAL = REPO_ROOT / "skills" / "aris-experiment-queue" / "scripts" / "build_manifest.py"
 
 
 def main() -> int:
@@ -30,7 +30,7 @@ def main() -> int:
         sys.stderr.write(
             f"ERROR: canonical build_manifest.py not found at {REAL}.\n"
             "       Phase 3.3 moved this helper into the\n"
-            "       /experiment-queue SKILL ('skills/experiment-queue/scripts/').\n"
+            "       /aris-experiment-queue SKILL ('skills/aris-experiment-queue/scripts/').\n"
             "       Your local checkout may be incomplete — try `git pull`\n"
             "       or rerun `bash tools/install_aris.sh` to refresh the\n"
             "       project-local symlink chain.\n"
