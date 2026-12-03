@@ -73,6 +73,23 @@ class SelectiveInstallTest(unittest.TestCase):
             source.write_text("---\nname: aris-fanout-leaf\n---\n", encoding="utf-8")
         return source
 
+    def test_reconcile_migrates_owned_names_and_declines_after_source_rename(self):
+        self._run("--skills", "beta")
+        source = self.repo / "skills"
+        catalog = self.repo / "tools" / "skill-groups.tsv"
+        text = catalog.read_text()
+        for name in ("alpha", "beta", "gamma", "delta"):
+            (source / name).rename(source / f"aris-{name}")
+            text = text.replace(name, f"aris-{name}")
+        catalog.write_text(text)
+        self._run("--reconcile", "--skip-new")
+        installed = self.project / ".claude" / "skills"
+        self.assertTrue((installed / "aris-beta" / "SKILL.md").is_file())
+        self.assertFalse((installed / "beta").is_symlink())
+        declined = (self.project / ".aris" / "skills-declined.txt").read_text().splitlines()
+        self.assertIn("aris-delta", declined)
+        self.assertNotIn("delta", declined)
+
     def _run(self, *extra_args, check=True):
         result = subprocess.run(
             [

@@ -52,7 +52,7 @@ Antigravity 支持多种模型作为**执行器**（运行 ARIS 工作流的模�
 ### 3.1 安装 Skills
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 
 # 方案 A：全局安装（所有项目可用）
@@ -174,7 +174,7 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 要求 agent 读取特定 SKILL.md：
 
 ```
-读取 skills/auto-review-loop/SKILL.md 并按照其指令执行。
+读取 skills/aris-auto-review-loop/SKILL.md 并按照其指令执行。
 课题："factorized gap in discrete diffusion LMs"。
 ```
 
@@ -188,7 +188,7 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 
 **Claude Code：**
 ```
-/idea-discovery "your research direction"
+/aris-idea-discovery "your research direction"
 ```
 
 **Antigravity 等价：**
@@ -196,62 +196,62 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 运行完整的 idea discovery 流程，方向："your research direction"。
 
 按顺序执行以下子技能：
-1. 读取并执行 skills/research-lit/SKILL.md —— 文献综述
-2. 读取并执行 skills/idea-creator/SKILL.md —— 头脑风暴
-3. 读取并执行 skills/novelty-check/SKILL.md —— 新颖性验证
-4. 读取并执行 skills/research-review/SKILL.md —— 深度评审
-5. 读取并执行 skills/research-refine-pipeline/SKILL.md —— 方法精化 + 实验规划
+1. 读取并执行 skills/aris-research-lit/SKILL.md —— 文献综述
+2. 读取并执行 skills/aris-idea-creator/SKILL.md —— 头脑风暴
+3. 读取并执行 skills/aris-novelty-check/SKILL.md —— 新颖性验证
+4. 读取并执行 skills/aris-research-review/SKILL.md —— 深度评审
+5. 读取并执行 skills/aris-research-refine-pipeline/SKILL.md —— 方法精化 + 实验规划
 ```
 
 ### Workflow 1.5：Experiment Bridge（实验桥接）
 
 **Claude Code：**
 ```
-/experiment-bridge
+/aris-experiment-bridge
 ```
 
 **Antigravity 等价：**
 ```
-读取并执行 skills/experiment-bridge/SKILL.md。
+读取并执行 skills/aris-experiment-bridge/SKILL.md。
 读取 refine-logs/EXPERIMENT_PLAN.md 并实现实验。
-通过 skills/run-experiment/SKILL.md 部署到 GPU。
+通过 skills/aris-run-experiment/SKILL.md 部署到 GPU。
 ```
 
 ### Workflow 2：Auto Review Loop（自动评审循环）
 
 **Claude Code：**
 ```
-/auto-review-loop "your paper topic"
+/aris-auto-review-loop "your paper topic"
 ```
 
 **Antigravity 等价：**
 ```
-读取并执行 skills/auto-review-loop/SKILL.md。
+读取并执行 skills/aris-auto-review-loop/SKILL.md。
 对 "your paper topic" 运行自动评审循环。
 读取项目叙事文档、记忆文件和实验结果。
 使用 MCP 工具 mcp__codex__codex 进行外部审阅。
 ```
 
-> **注意：** 如果使用 `llm-chat` MCP，把 `mcp__codex__codex` 替换为 `mcp__llm-chat__chat`。或使用适配版技能：`skills/auto-review-loop-llm/SKILL.md`。
+> **注意：** 如果使用 `llm-chat` MCP，把 `mcp__codex__codex` 替换为 `mcp__llm-chat__chat`。或使用适配版技能：`skills/aris-auto-review-loop-llm/SKILL.md`。
 
 ### Workflow 3：Paper Writing（论文写作）
 
 **Claude Code：**
 ```
-/paper-writing "NARRATIVE_REPORT.md"
+/aris-paper-writing "NARRATIVE_REPORT.md"
 ```
 
 **Antigravity 等价：**
 ```
-读取并执行 skills/paper-writing/SKILL.md。
+读取并执行 skills/aris-paper-writing/SKILL.md。
 输入：项目根目录的 NARRATIVE_REPORT.md。
 
 按顺序执行以下子技能：
-1. 读取并执行 skills/paper-plan/SKILL.md —— 大纲 + claims-evidence matrix
-2. 读取并执行 skills/paper-figure/SKILL.md —— 生成图表
-3. 读取并执行 skills/paper-write/SKILL.md —— 写 LaTeX 章节
-4. 读取并执行 skills/paper-compile/SKILL.md —— 编译 PDF
-5. 读取并执行 skills/auto-paper-improvement-loop/SKILL.md —— 审阅与润色
+1. 读取并执行 skills/aris-paper-plan/SKILL.md —— 大纲 + claims-evidence matrix
+2. 读取并执行 skills/aris-paper-figure/SKILL.md —— 生成图表
+3. 读取并执行 skills/aris-paper-write/SKILL.md —— 写 LaTeX 章节
+4. 读取并执行 skills/aris-paper-compile/SKILL.md —— 编译 PDF
+5. 读取并执行 skills/aris-auto-paper-improvement-loop/SKILL.md —— 审阅与润色
 ```
 
 ### 全流程分阶段建议
@@ -260,10 +260,10 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 
 | 阶段 | 执行方式 | 产出文件 |
 |------|---------|---------|
-| 1 | 创意发现：`skills/idea-discovery/SKILL.md` + 研究方向 | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
-| 2 | 实验桥接：`skills/experiment-bridge/SKILL.md` | 实验脚本与结果 |
-| 3 | 自动评审：`skills/auto-review-loop/SKILL.md` | `review-stage/AUTO_REVIEW.md` |
-| 4 | 论文写作：`skills/paper-writing/SKILL.md` + `NARRATIVE_REPORT.md` | `paper/` 目录 |
+| 1 | 创意发现：`skills/aris-idea-discovery/SKILL.md` + 研究方向 | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
+| 2 | 实验桥接：`skills/aris-experiment-bridge/SKILL.md` | 实验脚本与结果 |
+| 3 | 自动评审：`skills/aris-auto-review-loop/SKILL.md` | `review-stage/AUTO_REVIEW.md` |
+| 4 | 论文写作：`skills/aris-paper-writing/SKILL.md` + `NARRATIVE_REPORT.md` | `paper/` 目录 |
 
 ## 6. MCP 工具对照
 
@@ -289,7 +289,7 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 中断恢复示例：
 
 ```
-读取 skills/auto-review-loop/SKILL.md，然后读取 review-stage/REVIEW_STATE.json 和 review-stage/AUTO_REVIEW.md。
+读取 skills/aris-auto-review-loop/SKILL.md，然后读取 review-stage/REVIEW_STATE.json 和 review-stage/AUTO_REVIEW.md。
 从保存的状态恢复自动评审循环。
 ```
 
@@ -303,9 +303,9 @@ Antigravity 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 
 
 ### 内置浏览器
 Antigravity 内置浏览器，可用于：
-- 预览 `/paper-figure` 生成的图表
-- `/research-lit` 中的 arXiv 搜索
-- 查看 `/paper-compile` 编译的 PDF
+- 预览 `/aris-paper-figure` 生成的图表
+- `/aris-research-lit` 中的 arXiv 搜索
+- 查看 `/aris-paper-compile` 编译的 PDF
 
 ### Artifact 系统
 ARIS 产出自然映射到 Antigravity 的 artifact 系统：
@@ -315,7 +315,7 @@ ARIS 产出自然映射到 Antigravity 的 artifact 系统：
 
 ### 知识持久化
 Antigravity 的知识系统跨对话保留上下文：
-- `/auto-review-loop` 的评审发现在未来会话中可用
+- `/aris-auto-review-loop` 的评审发现在未来会话中可用
 - 实验配置和结果持久保存在知识条目中
 
 ## 9. 常见限制与处理
@@ -333,22 +333,22 @@ Antigravity 的知识系统跨对话保留上下文：
 
 ```
 # 文献综述
-读取 skills/research-lit/SKILL.md，搜索 "discrete diffusion models" 相关论文。
+读取 skills/aris-research-lit/SKILL.md，搜索 "discrete diffusion models" 相关论文。
 
 # 创意发现（完整流程）
-读取 skills/idea-discovery/SKILL.md，对 "factorized gap in discrete diffusion LMs" 运行创意发现。
+读取 skills/aris-idea-discovery/SKILL.md，对 "factorized gap in discrete diffusion LMs" 运行创意发现。
 
 # 单次深度评审
-读取 skills/research-review/SKILL.md，评审我的研究：[描述或指向文件]。
+读取 skills/aris-research-review/SKILL.md，评审我的研究：[描述或指向文件]。
 
 # 自动评审循环
-读取 skills/auto-review-loop/SKILL.md，运行自动评审循环。课题："your paper topic"。
+读取 skills/aris-auto-review-loop/SKILL.md，运行自动评审循环。课题："your paper topic"。
 
 # 论文写作
-读取 skills/paper-writing/SKILL.md，根据 NARRATIVE_REPORT.md 写论文。
+读取 skills/aris-paper-writing/SKILL.md，根据 NARRATIVE_REPORT.md 写论文。
 
 # 部署实验
-读取 skills/run-experiment/SKILL.md 和 GEMINI.md。
+读取 skills/aris-run-experiment/SKILL.md 和 GEMINI.md。
 部署：python train.py --lr 1e-4 --epochs 100
 ```
 
@@ -360,4 +360,4 @@ Antigravity 的知识系统跨对话保留上下文：
 - [ ] 选择模型：Claude Opus 4.6 (Thinking) 或 Gemini 3.1 Pro (high)
 - [ ] 用自然语言或显式技能引用替代 `/斜杠命令`
 - [ ] 验证 MCP 工具可用（codex 或 llm-chat）
-- [ ] 快速测试：`读取 skills/research-review/SKILL.md 并评审我的项目`
+- [ ] 快速测试：`读取 skills/aris-research-review/SKILL.md 并评审我的项目`

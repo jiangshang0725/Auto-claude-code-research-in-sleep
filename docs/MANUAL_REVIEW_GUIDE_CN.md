@@ -29,12 +29,12 @@ claude mcp add manual-review -s user -- python3 /path/to/Auto-claude-code-resear
 在已接线的技能后添加 `— reviewer: manual`（见下方支持的技能）：
 
 ```
-/auto-review-loop "your topic" — reviewer: manual
-/research-review "paper/" — reviewer: manual
-/experiment-audit "results/" — reviewer: manual
-/proof-checker "paper/" — reviewer: manual
-/rebuttal "paper/" — reviewer: manual
-/idea-creator "direction" — reviewer: manual
+/aris-auto-review-loop "your topic" — reviewer: manual
+/aris-research-review "paper/" — reviewer: manual
+/aris-experiment-audit "results/" — reviewer: manual
+/aris-proof-checker "paper/" — reviewer: manual
+/aris-rebuttal "paper/" — reviewer: manual
+/aris-idea-creator "direction" — reviewer: manual
 ```
 
 ## 工作流程
@@ -62,7 +62,7 @@ claude mcp add manual-review -s user -- python3 /path/to/Auto-claude-code-resear
 
 ## 多轮评审
 
-对于使用多轮评审的技能（如 `/auto-review-loop`），浏览器页面会在可折叠的"历史对话"区域显示之前的交互。这帮助你在所选模型中保持上下文连续性。
+对于使用多轮评审的技能（如 `/aris-auto-review-loop`），浏览器页面会在可折叠的"历史对话"区域显示之前的交互。这帮助你在所选模型中保持上下文连续性。
 
 **建议**：跨轮次保持同一个模型对话窗口，以获得最佳连续性。
 
@@ -101,14 +101,14 @@ ARIS 从这一行推导评审模型的家族，并拒绝与执行器同家族的
 
 | 技能 | 评审用途 |
 |------|----------|
-| `/research-review` | 论文评审 |
-| `/auto-review-loop` | 迭代改进 |
-| `/experiment-audit` | 实验代码审计 |
-| `/proof-checker` | 数学证明验证 |
-| `/rebuttal` | 反驳压力测试 |
-| `/idea-creator` | 想法评估 |
+| `/aris-research-review` | 论文评审 |
+| `/aris-auto-review-loop` | 迭代改进 |
+| `/aris-experiment-audit` | 实验代码审计 |
+| `/aris-proof-checker` | 数学证明验证 |
+| `/aris-rebuttal` | 反驳压力测试 |
+| `/aris-idea-creator` | 想法评估 |
 
-> `/research-lit` 当前没有 manual-review 调用块；如需文献分析深度评审，请使用已支持的 `oracle-pro` 路由或单独运行评审 skill。
+> `/aris-research-lit` 当前没有 manual-review 调用块；如需文献分析深度评审，请使用已支持的 `oracle-pro` 路由或单独运行评审 skill。
 
 ## 后续计划
 

@@ -4,7 +4,7 @@
 
 Skills are plain Markdown files. Fork and customize:
 
-> 💡 **Parameter pass-through**: Parameters flow down the call chain automatically. For example, `/research-pipeline "topic" — sources: zotero, arxiv download: true` passes `sources` and `arxiv download` through `idea-discovery` all the way down to `research-lit`. This also works for optional sources such as `deepxiv` and `exa`: `/research-pipeline "topic" — sources: all, deepxiv, exa`. You can set any downstream parameter at any level — just add `— key: value` to your command.
+> 💡 **Parameter pass-through**: Parameters flow down the call chain automatically. For example, `/aris-research-pipeline "topic" — sources: zotero, arxiv download: true` passes `sources` and `arxiv download` through `idea-discovery` all the way down to `research-lit`. This also works for optional sources such as `deepxiv` and `exa`: `/aris-research-pipeline "topic" — sources: all, deepxiv, exa`. You can set any downstream parameter at any level — just add `— key: value` to your command.
 >
 > ```
 > research-pipeline  ──→  idea-discovery      ──→  research-lit
@@ -19,10 +19,10 @@ Skills are plain Markdown files. Fork and customize:
 
 Tune end-to-end behavior: GPU target, arXiv download, code review, human checkpoints, base repo, W&B logging, compact summaries, reference paper, illustration backend, and auto-proceed.
 
-Override inline: `/research-pipeline "topic" — auto proceed: false, illustration: mermaid`
+Override inline: `/aris-research-pipeline "topic" — auto proceed: false, illustration: mermaid`
 
 <details>
-<summary><b>Show constants, defaults, and pass-through for <code>/research-pipeline</code></b></summary>
+<summary><b>Show constants, defaults, and pass-through for <code>/aris-research-pipeline</code></b></summary>
 
 | Constant | Default | Description | Pass-through |
 |----------|---------|-------------|:---:|
@@ -44,7 +44,7 @@ Override inline: `/research-pipeline "topic" — auto proceed: false, illustrati
 Tune stopping criteria: how many review→fix iterations, score threshold to declare submission-ready, and GPU-hour budget above which long experiments get flagged for manual follow-up.
 
 <details>
-<summary><b>Show stopping criteria for <code>/auto-review-loop</code></b></summary>
+<summary><b>Show stopping criteria for <code>/aris-auto-review-loop</code></b></summary>
 
 | Constant | Default | Description |
 |----------|---------|-------------|
@@ -58,10 +58,10 @@ Tune stopping criteria: how many review→fix iterations, score threshold to dec
 
 Tune the pilot phase: max hours per pilot, hard timeout, max ideas piloted in parallel, total GPU budget, plus auto-proceed and arXiv download toggles.
 
-Override inline: `/idea-discovery "topic" — pilot budget: 4h per idea, sources: zotero, arxiv download: true`
+Override inline: `/aris-idea-discovery "topic" — pilot budget: 4h per idea, sources: zotero, arxiv download: true`
 
 <details>
-<summary><b>Show pilot-budget constants for <code>/idea-discovery</code> and <code>/idea-creator</code></b></summary>
+<summary><b>Show pilot-budget constants for <code>/aris-idea-discovery</code> and <code>/aris-idea-creator</code></b></summary>
 
 | Constant | Default | Description | Pass-through |
 |----------|---------|-------------|:---:|
@@ -83,10 +83,10 @@ silent-response timeout to resume after a turn ends.
 
 Tune deployment safety: GPT-6-Astra code review, auto-deploy after review, sanity-test smallest experiment first, parallel run cap, W&B logging, and base-repo URL.
 
-Override inline: `/experiment-bridge — base repo: https://github.com/org/project`
+Override inline: `/aris-experiment-bridge — base repo: https://github.com/org/project`
 
 <details>
-<summary><b>Show deployment and safety constants for <code>/experiment-bridge</code></b></summary>
+<summary><b>Show deployment and safety constants for <code>/aris-experiment-bridge</code></b></summary>
 
 | Constant | Default | Description |
 |----------|---------|-------------|
@@ -103,10 +103,10 @@ Override inline: `/experiment-bridge — base repo: https://github.com/org/proje
 
 Tune sourcing: local PDF directories, local-scan cap, which sources to search (Zotero / Obsidian / web / Semantic Scholar / DeepXiv / Exa), and arXiv PDF download settings.
 
-Override inline: `/research-lit "topic" — sources: zotero, web`, `/research-lit "topic" — sources: all, deepxiv`, `/research-lit "topic" — sources: all, exa`, `/research-lit "topic" — arxiv download: true, max download: 10`
+Override inline: `/aris-research-lit "topic" — sources: zotero, web`, `/aris-research-lit "topic" — sources: all, deepxiv`, `/aris-research-lit "topic" — sources: all, exa`, `/aris-research-lit "topic" — arxiv download: true, max download: 10`
 
 <details>
-<summary><b>Show source-selection and arXiv download constants for <code>/research-lit</code></b></summary>
+<summary><b>Show source-selection and arXiv download constants for <code>/aris-research-lit</code></b></summary>
 
 | Constant | Default | Description |
 |----------|---------|-------------|
@@ -122,10 +122,10 @@ Override inline: `/research-lit "topic" — sources: zotero, web`, `/research-li
 
 Tune paper format: real BibTeX from DBLP, target venue (ICLR/NeurIPS/ICML/CVPR/ACL/AAAI/IEEE…), anonymous author block, page limit, and illustration backend.
 
-Override inline: `/paper-write — target venue: NeurIPS, illustration: mermaid`
+Override inline: `/aris-paper-write — target venue: NeurIPS, illustration: mermaid`
 
 <details>
-<summary><b>Show paper-format and illustration constants for <code>/paper-write</code></b></summary>
+<summary><b>Show paper-format and illustration constants for <code>/aris-paper-write</code></b></summary>
 
 | Constant | Default | Description |
 |----------|---------|-------------|

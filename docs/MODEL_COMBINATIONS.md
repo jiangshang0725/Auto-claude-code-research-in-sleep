@@ -37,7 +37,7 @@ Beyond the default Claude × GPT-6-Astra route, ARIS ships **11 alternative rout
 - **Alt C.1** — [OpenRouter](OPENROUTER_GUIDE.md) as an opt-in `llm-chat` reviewer backend: one key, many models; pin a concrete reviewer model and keep it in a different family from the executor.
 - **Alt G** or **Alt I** — Codex stays as executor, only the reviewer changes (Claude or Gemini).
 - **Alt H** — Antigravity as the executor (Claude Opus 4.6 or Gemini 3.1 Pro), GPT-6-Astra or any `llm-chat` reviewer.
-- **Alt J** — Install the full Claude Code or Codex skill pack, register the bridge as `antigravity`, and reuse your AGY login. Run `/research-review — reviewer: antigravity` in Claude Code or `$research-review — reviewer: antigravity` in Codex. Pick a Gemini ID from `agy models` with `reviewer model: <id>`.
+- **Alt J** — Install the full Claude Code or Codex skill pack, register the bridge as `antigravity`, and reuse your AGY login. Run `/aris-research-review — reviewer: antigravity` in Claude Code or `$aris-research-review — reviewer: antigravity` in Codex. Pick a Gemini ID from `agy models` with `reviewer model: <id>`.
 
 \* Alt G normally relies on local Codex CLI and Claude Code CLI logins. Direct API keys are optional, not required.
 
@@ -114,7 +114,7 @@ Use the project-local symlink install from [§ Install Skills above](#install-sk
 <summary><b>Show global-copy fallback install commands and the non-Claude executor verification prompt</b></summary>
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 cp -r skills/* ~/.claude/skills/
 claude
@@ -124,9 +124,9 @@ claude
 >
 > ```
 > Read through this project and verify all skills are working:
-> /idea-creator, /research-review, /auto-review-loop, /novelty-check,
-> /idea-discovery, /research-pipeline, /research-lit, /run-experiment,
-> /analyze-results, /monitor-experiment, /pixel-art
+> /aris-idea-creator, /aris-research-review, /aris-auto-review-loop, /aris-novelty-check,
+> /aris-idea-discovery, /aris-research-pipeline, /aris-research-lit, /aris-run-experiment,
+> /aris-analyze-results, /aris-monitor-experiment, /aris-pixel-art
 > ```
 
 </details>

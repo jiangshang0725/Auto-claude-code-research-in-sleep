@@ -54,7 +54,7 @@ families through `review_gate.py`; the route name is not a family identity.
 Pass `--verdict "<actual verdict>"`. Add `--review-completed` only for a
 successful finished review and `--review-scope-complete` only when the requested
 inputs and obligations were actually covered. Add `--review-positive` only
-after the skill's own positive gate succeeds. For `/auto-review-loop`, that means
+after the skill's own positive gate succeeds. For `/aris-auto-review-loop`, that means
 score ≥ 6 AND verdict `ready`/`almost`, so a raw `ready` at score 5 is not positive.
 Other steps may use `clean`, PASS/KILL schemes or another raw verdict; keep that
 value in `--verdict` rather than duplicating its gate logic in the trace helper.

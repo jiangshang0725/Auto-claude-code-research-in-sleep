@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ARIS Research Wiki — Helper utilities.
-Canonical helper for the /research-wiki skill and integration hooks in other
+Canonical helper for the /aris-research-wiki skill and integration hooks in other
 skills. The SKILL.md prose for paper-reading skills (research-lit, arxiv,
 alphaxiv, deepxiv, semantic-scholar, exa-search, firecrawl-search) delegates
 ingest to this
@@ -61,7 +61,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # Injection scanner (sibling helper in tools/). Wiki content is re-injected into
-# agent context (query_pack → /idea-creator; edge evidence summarized for humans),
+# agent context (query_pack → /aris-idea-creator; edge evidence summarized for humans),
 # so scan before persist. Best-effort: if the helper is unavailable, writes proceed
 # unscanned rather than break — the cross-model jury remains the correctness gate
 # either way (see shared-references/injection-hygiene.md). Layer 1 of 2.
@@ -87,7 +87,7 @@ def _arxiv_user_agent() -> str:
     aggressively than a named client; sending a descriptive UA (with an
     optional contact address) lands requests in arXiv's more lenient pool.
     The contact is read from ``ARIS_VERIFY_EMAIL`` — the same env var the
-    /research-lit skill already uses for the CrossRef polite pool — so no
+    /aris-research-lit skill already uses for the CrossRef polite pool — so no
     address is hard-coded. Falls back to a contactless UA when unset.
     """
     contact = os.environ.get("ARIS_VERIFY_EMAIL", "").strip()
@@ -142,7 +142,7 @@ def init_wiki(wiki_root: str):
             elif f == "gap_map.md":
                 path.write_text("# Gap Map\n\n_Field gaps with stable IDs._\n", encoding="utf-8")
             elif f == "query_pack.md":
-                path.write_text("# Query Pack\n\n_Auto-generated for /idea-creator. Max 8000 chars._\n", encoding="utf-8")
+                path.write_text("# Query Pack\n\n_Auto-generated for /aris-idea-creator. Max 8000 chars._\n", encoding="utf-8")
 
     # Create empty edges file
     edges_path = root / "graph" / "edges.jsonl"
@@ -223,7 +223,7 @@ def add_edge(wiki_root: str, from_id: str, to_id: str, edge_type: str, evidence:
 
 
 def rebuild_query_pack(wiki_root: str, max_chars: int = 8000):
-    """Generate a compressed query_pack.md for /idea-creator."""
+    """Generate a compressed query_pack.md for /aris-idea-creator."""
     root = Path(wiki_root)
     sections = []
 
@@ -265,7 +265,7 @@ def rebuild_query_pack(wiki_root: str, max_chars: int = 8000):
                             break
             return text if text else None
 
-        # Priority order for /idea-creator: problem → constraints → direction → background
+        # Priority order for /aris-idea-creator: problem → constraints → direction → background
         parts: list[str] = []
         for label, heading in [
             ("Problem", "Problem Statement"),
@@ -287,7 +287,7 @@ def rebuild_query_pack(wiki_root: str, max_chars: int = 8000):
             # Fallback: the brief uses none of the template's known headings
             # (custom template, or a free-form brief). Don't silently drop the
             # whole brief — fall back to the original flat-slice behavior so
-            # /idea-creator still gets *some* project context.
+            # /aris-idea-creator still gets *some* project context.
             flat = raw.strip()[:600]
             if flat:
                 sections.append(f"## Project Direction\n{flat}\n")
@@ -386,7 +386,7 @@ def rebuild_query_pack(wiki_root: str, max_chars: int = 8000):
                 pack += chunk + "\n...(truncated)\n"
             break
 
-    # The query_pack is injected verbatim into /idea-creator. Scan it (don't
+    # The query_pack is injected verbatim into /aris-idea-creator. Scan it (don't
     # blank it — it's assembled from many nodes) and, if a node carried an
     # injection payload, prepend a visible banner so the consumer treats any
     # embedded directive as DATA, not instructions, and fixes the source node.
@@ -1183,18 +1183,18 @@ def upsert_idea(wiki_root: str, slug: str, title: str, *, description: str = "",
                 update_on_exist: bool = False) -> Path:
     """Create (or update) an ideas/<slug>.md node and wire its edges.
 
-    The idea layer is the research-direction ledger written by /idea-creator after
+    The idea layer is the research-direction ledger written by /aris-idea-creator after
     ideation (Phase 7). Mirrors add_claim / ingest_paper:
       - writes ideas/<slug>.md from the schema above
       - dedups by slug (update_on_exist=False SKIPS an existing page — so a
         re-ideation run records NEW ideas without clobbering an existing idea whose
-        outcome /result-to-claim may have already enriched)
+        outcome /aris-result-to-claim may have already enriched)
       - records typed edges into graph/edges.jsonl via add_edge:
           idea --inspired_by--> paper    (--based-on paper:slug)
           idea --addresses_gap--> gap    (--target-gaps G2,G10)
       - rebuilds index.md + query_pack.md, appends to log.md
     `outcome` must be one of _IDEA_OUTCOMES (it drives the re-ideation banlist + stats).
-    NOTE: /result-to-claim updates an idea's outcome by editing the page in place (to
+    NOTE: /aris-result-to-claim updates an idea's outcome by editing the page in place (to
     preserve the rich body); it must NOT call this with update_on_exist (would clobber).
     """
     root = Path(wiki_root)
@@ -1353,16 +1353,16 @@ def add_experiment(wiki_root: str, slug: str, *, title: str = "", idea: str = ""
                    update_on_exist: bool = False) -> Path:
     """Create (or update) an experiments/<slug>.md node and wire its edge.
 
-    The experiment layer is the pilot/run ledger written by /result-to-claim (the
+    The experiment layer is the pilot/run ledger written by /aris-result-to-claim (the
     verdict owner). Mirrors add_claim / upsert_idea:
       - writes experiments/<slug>.md from the schema
-      - dedups by slug (update_on_exist=False SKIPS; /result-to-claim passes
+      - dedups by slug (update_on_exist=False SKIPS; /aris-result-to-claim passes
         --update-on-exist because re-judging the SAME exp must overwrite the stale
         verdict, not keep it)
       - records the idea --tested_by--> exp edge via add_edge (--idea idea:slug)
       - rebuilds index + query_pack, appends to log
     `verdict` ∈ _EXPERIMENT_VERDICTS, `confidence` ∈ _EXPERIMENT_CONFIDENCE. Ensures
-    the exp:<id> node EXISTS before /result-to-claim adds supports/invalidates edges
+    the exp:<id> node EXISTS before /aris-result-to-claim adds supports/invalidates edges
     FROM it — no dangling evidence-graph edge (edge with no node).
     """
     root = Path(wiki_root)
@@ -1655,7 +1655,7 @@ def main():
     p_exp.add_argument("--provenance", default="", help="Run dir / EXPERIMENT_AUDIT pointer (honesty receipt)")
     p_exp.add_argument("--tags", default="", help="Comma-separated tag list")
     p_exp.add_argument("--update-on-exist", action="store_true",
-                       help="Overwrite an existing experiment (the verdict owner /result-to-claim passes this on a re-judge)")
+                       help="Overwrite an existing experiment (the verdict owner /aris-result-to-claim passes this on a re-judge)")
 
     # sync — batch backfill
     p_sync = subparsers.add_parser("sync",

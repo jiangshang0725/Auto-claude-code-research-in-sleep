@@ -30,8 +30,8 @@ INSTALL_SCRIPT = REPO_ROOT / "tools" / "install_aris.sh"
 
 # Two real skills from the live repo: the conflict symlink points CONFLICT_NAME
 # at WRONG_TARGET_NAME's directory (inside aris-repo, so S2 allows replacement).
-CONFLICT_NAME = "arxiv"
-WRONG_TARGET_NAME = "deepxiv"
+CONFLICT_NAME = "aris-arxiv"
+WRONG_TARGET_NAME = "aris-deepxiv"
 
 
 class ReplaceLinkTest(unittest.TestCase):

@@ -7,9 +7,9 @@ same-family-safe. The thing being judged at that gate — not the loop's
 subject matter, not how many agents ran — decides whether Claude may
 judge it.**
 
-ARIS has loops that keep working until a condition is met: `/auto-review-loop`,
-`/dse-loop`, the `/experiment-bridge` auto-debug cycle, the
-`/auto-paper-improvement-loop`, and any future "keep going until X"
+ARIS has loops that keep working until a condition is met: `/aris-auto-review-loop`,
+`/aris-dse-loop`, the `/aris-experiment-bridge` auto-debug cycle, the
+`/aris-auto-paper-improvement-loop`, and any future "keep going until X"
 skill. Every such loop terminates on a gate it evaluates each iteration:
 "are we done yet?" That gate is where same-family self-acquittal sneaks
 in. The loop body can be all Claude; the **gate** is what this contract
@@ -98,7 +98,7 @@ output is the right answer" — Type-B.
 ## Compound gates: split, don't average
 
 Many natural-language stop conditions secretly bundle an A-part and a
-B-part. `/auto-review-loop`'s real condition is *"score >= 6 AND verdict
+B-part. `/aris-auto-review-loop`'s real condition is *"score >= 6 AND verdict
 contains 'ready'"* evaluated each round — but the **score and the
 verdict both come from the cross-model reviewer**, so the A-part Claude
 owns is only "did round N's reviewer return?" and "is round < MAX_ROUNDS?".
@@ -166,20 +166,20 @@ writes.
 
 | Loop | Headline stop gate | Type | Who acquits | Status |
 |---|---|---|---|---|
-| `/dse-loop` | objective metric converged / TIMEOUT / PATIENCE | A | benchmark harness emits the number; Claude reads & compares to budget | ✅ safe same-model |
-| `/experiment-bridge` auto-debug | "did it run / did it converge" (exit 0, no NaN, training started) | A | exit codes, log parse | ✅ safe same-model |
-| `/run-experiment`, `/experiment-queue` retry | job finished / OOM-retry exhausted / N jobs done | A | scheduler + exit codes | ✅ safe same-model |
-| `/auto-review-loop` | score >= 6 AND verdict "ready", per round | B | **codex** assigns score & verdict | ✅ already cross-model |
-| `/auto-paper-improvement-loop` | "review satisfied" (2 rounds) | B | **codex (GPT xhigh)** review | ✅ already cross-model |
-| `/result-to-claim` | `claim_supported ∈ {yes,partial,no}` + `integrity_status` | B | **codex** judges results vs claims | ✅ cross-model |
-| `/kill-argument` | rejection memo → defense, residual issues | B | two fresh **codex** threads | ✅ cross-model |
-| `/proof-checker` | each gap closed, per round | B | **codex** re-reviews each round | ✅ cross-model |
-| `/experiment-audit` | integrity verdict (fake GT, normalization fraud) | B | **codex** audits the eval code | ✅ cross-model |
-| `/paper-claim-audit` | every number matches result files | B | fresh zero-context **cross-model** reviewer | ✅ cross-model |
-| `/citation-audit` | every entry real & in-context | B | fresh **cross-model** reviewer | ✅ cross-model |
-| `/paper-writing` Phase 6 (submission) | `verify_paper_audits.sh` exit 0 | A (gate) **wrapping** B (the audits) | external verifier reads cross-model JSON | ✅ A-gate over B-verdicts |
+| `/aris-dse-loop` | objective metric converged / TIMEOUT / PATIENCE | A | benchmark harness emits the number; Claude reads & compares to budget | ✅ safe same-model |
+| `/aris-experiment-bridge` auto-debug | "did it run / did it converge" (exit 0, no NaN, training started) | A | exit codes, log parse | ✅ safe same-model |
+| `/aris-run-experiment`, `/aris-experiment-queue` retry | job finished / OOM-retry exhausted / N jobs done | A | scheduler + exit codes | ✅ safe same-model |
+| `/aris-auto-review-loop` | score >= 6 AND verdict "ready", per round | B | **codex** assigns score & verdict | ✅ already cross-model |
+| `/aris-auto-paper-improvement-loop` | "review satisfied" (2 rounds) | B | **codex (GPT xhigh)** review | ✅ already cross-model |
+| `/aris-result-to-claim` | `claim_supported ∈ {yes,partial,no}` + `integrity_status` | B | **codex** judges results vs claims | ✅ cross-model |
+| `/aris-kill-argument` | rejection memo → defense, residual issues | B | two fresh **codex** threads | ✅ cross-model |
+| `/aris-proof-checker` | each gap closed, per round | B | **codex** re-reviews each round | ✅ cross-model |
+| `/aris-experiment-audit` | integrity verdict (fake GT, normalization fraud) | B | **codex** audits the eval code | ✅ cross-model |
+| `/aris-paper-claim-audit` | every number matches result files | B | fresh zero-context **cross-model** reviewer | ✅ cross-model |
+| `/aris-citation-audit` | every entry real & in-context | B | fresh **cross-model** reviewer | ✅ cross-model |
+| `/aris-paper-writing` Phase 6 (submission) | `verify_paper_audits.sh` exit 0 | A (gate) **wrapping** B (the audits) | external verifier reads cross-model JSON | ✅ A-gate over B-verdicts |
 
-> 📌 The `/auto-review-loop` row reflects the skill's stop logic: `score >= 6`
+> 📌 The `/aris-auto-review-loop` row reflects the skill's stop logic: `score >= 6`
 > AND verdict contains "ready"/"almost", evaluated each round. (Its `Constants`
 > block previously stated this with `OR` and a stale verdict vocabulary — an
 > internal inconsistency now reconciled to the `AND` form the Phase-E stop
@@ -204,7 +204,7 @@ Two patterns to notice:
 
 ### The dse-loop caveat (objective ≠ acceptance)
 
-`/dse-loop` optimizes a metric the benchmark *itself* produces (cycles,
+`/aris-dse-loop` optimizes a metric the benchmark *itself* produces (cycles,
 area, coverage). "Config B beats config A on the harness's own number"
 is Type-A — a parser, not Claude, owns it. But two adjacent judgments are
 Type-B and must NOT be folded into the loop's self-acquittal:
@@ -215,7 +215,7 @@ Type-B and must NOT be folded into the loop's self-acquittal:
 
 So dse may self-terminate on *"best config found within budget"* (A), but
 the claim *"and this is a publishable result"* leaves the loop and goes
-through `/result-to-claim` (B). Driving the search is in-family; acquitting
+through `/aris-result-to-claim` (B). Driving the search is in-family; acquitting
 the science is not.
 
 ## Tie to fan-out: breadth is same-family; the jury is not
@@ -313,7 +313,7 @@ A green gate lowers risk; it does not transfer accountability.
 - `reviewer-independence.md` — the single-shot form: executor never
   filters the reviewer's inputs. Type-B gates inherit this in full.
 - `experiment-integrity.md` — the experiment form: the model that writes
-  experiment code must not judge its integrity. `/experiment-audit`'s
+  experiment code must not judge its integrity. `/aris-experiment-audit`'s
   Type-B verdict is the loop instance of this rule.
 - `reviewer-routing.md` — where Type-B gates send their verdict (codex
   default, oracle-pro on request, manual only with a verified non-Claude

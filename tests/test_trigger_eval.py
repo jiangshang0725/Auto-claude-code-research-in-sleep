@@ -75,8 +75,8 @@ class ClassifyTest(unittest.TestCase):
 
     def test_reading_target_skill_md_is_trigger(self):
         out, _ = TE.classify(
-            [("Read", {"file_path": "/home/u/.claude/skills/research-lit/SKILL.md"})],
-            "research-lit")
+            [("Read", {"file_path": "/home/u/.claude/skills/aris-research-lit/SKILL.md"})],
+            "aris-research-lit")
         self.assertEqual(out, "trigger")
 
     def test_no_skill_engagement_is_miss(self):

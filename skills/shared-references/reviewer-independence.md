@@ -65,13 +65,13 @@ mcp__codex__codex:
 ## When to apply
 
 This protocol applies to ALL cross-model review calls in ARIS:
-- `/research-review` — paper review
-- `/auto-review-loop` — iterative review
-- `/paper-plan` — outline review
-- `/paper-write` — section review
-- `/paper-figure` — figure quality review
-- `/rebuttal` — stress test
-- `/meta-optimize` — patch review
+- `/aris-research-review` — paper review
+- `/aris-auto-review-loop` — iterative review
+- `/aris-paper-plan` — outline review
+- `/aris-paper-write` — section review
+- `/aris-paper-figure` — figure quality review
+- `/aris-rebuttal` — stress test
+- `/aris-meta-optimize` — patch review
 - Any skill that sends artifacts to `mcp__codex__codex` or `mcp__codex__codex-reply`
 
 ## Exception

@@ -2,7 +2,7 @@
 
 This test:
 1. Starts the MCP server as a subprocess (exactly how Claude Code would)
-2. Sends a realistic review prompt (same format as /research-review sends to Codex)
+2. Sends a realistic review prompt (same format as /aris-research-review sends to Codex)
 3. Simulates a user submitting a response via the HTTP endpoint
 4. Verifies the MCP returns the correct format that skills expect
 5. Tests review_reply (multi-round) with threadId continuity
@@ -23,7 +23,7 @@ import pytest
 
 SERVER_PATH = Path(__file__).parent.parent / "mcp-servers" / "manual-review" / "server.py"
 
-# A realistic review prompt (shortened version of what /research-review sends to Codex)
+# A realistic review prompt (shortened version of what /aris-research-review sends to Codex)
 REALISTIC_PROMPT = """You are reviewing a NeurIPS paper. Please provide a detailed, structured review.
 
 ## Paper Title: Factorized Discrete Diffusion for Efficient Text Generation
@@ -192,7 +192,7 @@ def test_manual_review_integration():
         send_jsonrpc(proc, "notifications/initialized", {}, req_id=2)
         read_response(proc)
 
-        # --- Step 2: Simulate /research-review calling review tool ---
+        # --- Step 2: Simulate /aris-research-review calling review tool ---
 
         # We need to find the port after the tool call starts the HTTP server.
         # The tool call will block until user submits, so we send it and then

@@ -1,6 +1,6 @@
 # Evidence Pre-check
 
-ARIS's claim audits (`/result-to-claim`, `/experiment-audit`, `/paper-claim-audit`)
+ARIS's claim audits (`/aris-result-to-claim`, `/aris-experiment-audit`, `/aris-paper-claim-audit`)
 spend a cross-model (codex/gemini) call to judge whether a claim is supported. The
 cheapest, most common integrity failure is *hallucinated evidence*: a claim cites
 a number + a source file, and the file doesn't exist or the number isn't in it.
@@ -35,13 +35,13 @@ normalized substring.
 
 ## Where ARIS uses it
 
-- **`/result-to-claim`** Step 1.5: parse each claim's cited `(value, source)`,
+- **`/aris-result-to-claim`** Step 1.5: parse each claim's cited `(value, source)`,
   run the batch pre-check, and **before the codex judgment** mark any claim whose
   evidence is `path_missing` / `value_not_found` as **unsupported — evidence not
   found**, and pass the per-claim pre-check status into the codex prompt so the
   jury sees which claims have verified vs hallucinated evidence.
-- **To extend:** `/experiment-audit` (the "phantom results" check is exactly
-  this) and `/paper-claim-audit` (every reported number → its result file).
+- **To extend:** `/aris-experiment-audit` (the "phantom results" check is exactly
+  this) and `/aris-paper-claim-audit` (every reported number → its result file).
 
 ## API / CLI
 

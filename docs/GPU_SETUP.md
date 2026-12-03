@@ -50,7 +50,7 @@ Drop this in `CLAUDE.md`:
 **📖 Full setup guide → [integrations/VAST_GPU_GUIDE.md](integrations/VAST_GPU_GUIDE.md)** covers:
 - Account + `vastai` CLI install + API key + SSH key prerequisites (5 steps)
 - How ARIS picks GPUs and shows a live cost-ranked table
-- Manual rental via `/vast-gpu` (list / rent / destroy)
+- Manual rental via `/aris-vast-gpu` (list / rent / destroy)
 - Typical cost expectations (~$0.30-2 for ablations on RTX 4090, ~$2-10 for A100/H100 baselines)
 - When `gpu: vast` is preferable to `gpu: remote` / `gpu: local`
 

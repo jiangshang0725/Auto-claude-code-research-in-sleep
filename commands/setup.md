@@ -67,8 +67,8 @@ cat ~/.aris/repo
 
 - Restart Claude Code — MCP servers are loaded at startup. Then
   `claude mcp list` must show `codex: python3 …/codex-exec/server.py - ✔ Connected`.
-- Plugin skills are namespaced: type `/aris:idea-discovery "…"`,
-  `/aris:paper-writing "…"`, `/aris:research-implement-feature "…"`. Skills
+- Plugin skills are namespaced: type `/aris:aris-idea-discovery "…"`,
+  `/aris:aris-paper-writing "…"`, `/aris:aris-research-implement-feature "…"`. Skills
   call each other by their short names internally; only what the user types
   carries the `aris:` prefix.
 - The reviewer model comes from `~/.codex/config.toml` (ARIS assumes

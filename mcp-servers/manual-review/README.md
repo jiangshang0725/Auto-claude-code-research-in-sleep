@@ -26,8 +26,8 @@ A human-in-the-loop MCP server for ARIS cross-model review. Instead of calling C
 claude mcp add manual-review -s user -- python3 /path/to/mcp-servers/manual-review/server.py
 
 # Then use in any skill:
-/auto-review-loop "topic" — reviewer: manual
-/research-review "paper/" — reviewer: manual
+/aris-auto-review-loop "topic" — reviewer: manual
+/aris-research-review "paper/" — reviewer: manual
 ```
 
 ## Modes
@@ -91,8 +91,8 @@ ARIS 跨模型评审的人工中转 MCP 服务器。不自动调用 Codex/GPT AP
 claude mcp add manual-review -s user -- python3 /path/to/mcp-servers/manual-review/server.py
 
 # 在任意技能中使用：
-/auto-review-loop "topic" — reviewer: manual
-/research-review "paper/" — reviewer: manual
+/aris-auto-review-loop "topic" — reviewer: manual
+/aris-research-review "paper/" — reviewer: manual
 ```
 
 ## 模式

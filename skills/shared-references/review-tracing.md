@@ -146,7 +146,7 @@ Pass `--verdict "<actual verdict>"` to preserve the substantive assessment.
 Add `--review-completed` only after a successful, finished review and
 `--review-scope-complete` only when it covered the required inputs and review
 obligations. Add `--review-positive` only after the skill's own gate determines
-the review is positive. For example, `/auto-review-loop` requires score ≥ 6 AND
+the review is positive. For example, `/aris-auto-review-loop` requires score ≥ 6 AND
 verdict `ready`/`almost`; a raw `ready` with score 5 is not positive. Other skills
 can use `clean`, PASS/KILL schemes or their own verdicts without adding another
 parser here. Preserve that raw value with `--verdict`; the trace helper does not
@@ -453,13 +453,13 @@ After writing a trace, append a compact summary event to `.aris/meta/events.json
 {"event":"review_trace","skill":"auto-review-loop","purpose":"round-1-review","thread_id":null,"trace_path":".aris/traces/auto-review-loop/2026-04-15_run01/","backend":"copilot-native","tool":"task(agent_type=rubber-duck)","executor_model":"claude-sonnet-4.6","executor_model_source":"host-session-event","executor_family":"anthropic","reviewer_model_source":"host-session-event","reviewer_family":"openai","family_relation":"different","independence_verified":true,"native_evidence_id":"cne_0123456789abcdef0123456789abcdef","native_evidence_path":"/project/review-stage/COPILOT_NATIVE_run_20260715_a1b2c3d4_ROUND_1_REVIEW.evidence.json","status":"ok"}
 ```
 
-This allows `/meta-optimize` to discover traces without reading the full trace files.
+This allows `/aris-meta-optimize` to discover traces without reading the full trace files.
 
 ## Debugging With Traces
 
 Traces are not only audit evidence — they are the **first place to look when a
 verdict is surprising**: a score regresses round-to-round, two reviewer backends
-disagree, or `/result-to-claim` contradicts an earlier claim. Before re-invoking
+disagree, or `/aris-result-to-claim` contradicts an earlier claim. Before re-invoking
 the reviewer for "a better answer", read the raw transcript and find the moment
 its judgment actually changed:
 
@@ -479,7 +479,7 @@ divergence — cite it, don't guess. Re-running the reviewer without reading the
 trace is tuning by vibe: you get a new opinion, not an explanation.
 
 This is the same muscle ARIS already applies to code failures (the "**Read the
-error** — parse traceback, stderr, and log files" step in `/experiment-bridge`'s
+error** — parse traceback, stderr, and log files" step in `/aris-experiment-bridge`'s
 auto-debug sequence, and `/codex:rescue` reading tracebacks before a retry) —
 applied to saved AI-judgment transcripts instead of stderr. The trace is written
 in English and most of it is the reviewer talking to itself; the discipline is

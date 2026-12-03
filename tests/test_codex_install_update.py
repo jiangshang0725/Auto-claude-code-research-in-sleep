@@ -401,8 +401,8 @@ def test_smart_update_codex_copy_install_and_symlink_refusal(tmp_path: Path) -> 
 
     managed_project = tmp_path / "managed-project"
     (managed_project / ".agents" / "skills").mkdir(parents=True)
-    (managed_project / ".agents" / "skills" / "auto-review-loop").symlink_to(
-        REPO_ROOT / "skills" / "skills-codex" / "auto-review-loop"
+    (managed_project / ".agents" / "skills" / "aris-auto-review-loop").symlink_to(
+        REPO_ROOT / "skills" / "skills-codex" / "aris-auto-review-loop"
     )
     refused = run(
         ["bash", str(UPDATE_SCRIPT), "--project", str(managed_project)],
@@ -439,14 +439,14 @@ def test_smart_update_codex_allows_unrelated_symlinked_skills(tmp_path: Path) ->
 def test_smart_update_codex_refuses_aris_symlinked_skills(tmp_path: Path) -> None:
     local = tmp_path / "local"
     local.mkdir()
-    (local / "auto-review-loop").symlink_to(
-        REPO_ROOT / "skills" / "skills-codex" / "auto-review-loop"
+    (local / "aris-auto-review-loop").symlink_to(
+        REPO_ROOT / "skills" / "skills-codex" / "aris-auto-review-loop"
     )
 
     refused = run(["bash", str(UPDATE_SCRIPT), "--local", str(local)], check=False)
 
     assert refused.returncode != 0
-    assert "symlink-managed ARIS entry 'auto-review-loop'" in refused.stderr
+    assert "symlink-managed ARIS entry 'aris-auto-review-loop'" in refused.stderr
 
 
 def test_smart_update_codex_ignores_local_only_shared_reference_failures(tmp_path: Path) -> None:
@@ -493,15 +493,15 @@ def test_smart_update_codex_local_respects_overlay(tmp_path: Path) -> None:
         ]
     )
 
-    installed = (local / "auto-review-loop" / "SKILL.md").read_text()
+    installed = (local / "aris-auto-review-loop" / "SKILL.md").read_text()
     overlay = (
         REPO_ROOT
         / "skills"
         / "skills-codex-claude-review"
-        / "auto-review-loop"
+        / "aris-auto-review-loop"
         / "SKILL.md"
     ).read_text()
-    base = (REPO_ROOT / "skills" / "skills-codex" / "auto-review-loop" / "SKILL.md").read_text()
+    base = (REPO_ROOT / "skills" / "skills-codex" / "aris-auto-review-loop" / "SKILL.md").read_text()
 
     assert installed == overlay
     assert installed != base
@@ -510,15 +510,15 @@ def test_smart_update_codex_local_respects_overlay(tmp_path: Path) -> None:
 def test_smart_update_codex_overlay_updates_existing_base_copy(tmp_path: Path) -> None:
     local = tmp_path / "local"
     local.mkdir()
-    base_skill = REPO_ROOT / "skills" / "skills-codex" / "auto-review-loop"
+    base_skill = REPO_ROOT / "skills" / "skills-codex" / "aris-auto-review-loop"
     overlay_skill = (
         REPO_ROOT
         / "skills"
         / "skills-codex-claude-review"
-        / "auto-review-loop"
+        / "aris-auto-review-loop"
     )
 
-    run(["cp", "-a", str(base_skill), str(local / "auto-review-loop")])
+    run(["cp", "-a", str(base_skill), str(local / "aris-auto-review-loop")])
 
     dry_run = run(
         [
@@ -531,7 +531,7 @@ def test_smart_update_codex_overlay_updates_existing_base_copy(tmp_path: Path) -
         ]
     )
     assert "Safe update: 1" in dry_run.stdout
-    assert "  auto-review-loop" in dry_run.stdout
+    assert "  aris-auto-review-loop" in dry_run.stdout
 
     run(
         [
@@ -545,7 +545,7 @@ def test_smart_update_codex_overlay_updates_existing_base_copy(tmp_path: Path) -
         ]
     )
 
-    assert (local / "auto-review-loop" / "SKILL.md").read_text() == (
+    assert (local / "aris-auto-review-loop" / "SKILL.md").read_text() == (
         overlay_skill / "SKILL.md"
     ).read_text()
 
@@ -553,11 +553,11 @@ def test_smart_update_codex_overlay_updates_existing_base_copy(tmp_path: Path) -
 def test_smart_update_codex_overlay_preserves_custom_local_copy(tmp_path: Path) -> None:
     local = tmp_path / "local"
     local.mkdir()
-    base_skill = REPO_ROOT / "skills" / "skills-codex" / "auto-review-loop"
+    base_skill = REPO_ROOT / "skills" / "skills-codex" / "aris-auto-review-loop"
 
-    run(["cp", "-a", str(base_skill), str(local / "auto-review-loop")])
-    custom_text = (local / "auto-review-loop" / "SKILL.md").read_text() + "\n<!-- local customization -->\n"
-    (local / "auto-review-loop" / "SKILL.md").write_text(custom_text)
+    run(["cp", "-a", str(base_skill), str(local / "aris-auto-review-loop")])
+    custom_text = (local / "aris-auto-review-loop" / "SKILL.md").read_text() + "\n<!-- local customization -->\n"
+    (local / "aris-auto-review-loop" / "SKILL.md").write_text(custom_text)
 
     result = run(
         [
@@ -572,4 +572,4 @@ def test_smart_update_codex_overlay_preserves_custom_local_copy(tmp_path: Path) 
     )
 
     assert "Needs merge: 1" in result.stdout
-    assert (local / "auto-review-loop" / "SKILL.md").read_text() == custom_text
+    assert (local / "aris-auto-review-loop" / "SKILL.md").read_text() == custom_text

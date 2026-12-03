@@ -22,7 +22,7 @@ def test_documented_sync_preserves_runnable_project_and_excludes_other_files(
     rsync = shutil.which("rsync")
     if not rsync:
         pytest.skip("rsync is not installed")
-    skill = (REPO / skill_root / "run-experiment/SKILL.md").read_text()
+    skill = (REPO / skill_root / "aris-run-experiment/SKILL.md").read_text()
     blocks = re.findall(r"```bash\n(.*?)```", skill, re.S)
     command = next(block for block in blocks if block.startswith("rsync -avz --prune-empty-dirs"))
     argv = shlex.split(command.replace("\\\n", ""))

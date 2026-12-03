@@ -1446,7 +1446,7 @@ Gao 2023 的 BoN gold reward 拟合：$R_g(d) = d(\alpha_g - \gamma_g d)$，$d =
 
 ## §A 附录：参考文献清单
 
-按章节分组。本节为草稿初版，**arXiv ID 与精确发表场所未经在线核实**——校验时应通过 `/arxiv` 或 codex web_search 重新查证。
+按章节分组。本节为草稿初版，**arXiv ID 与精确发表场所未经在线核实**——校验时应通过 `/aris-arxiv` 或 codex web_search 重新查证。
 
 **KL 基础与 estimators**
 

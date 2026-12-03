@@ -380,11 +380,23 @@ validate_selection_flags() {  # $1 = upstream file
     done
 }
 
+# Read names from stdin, resolving old IDs only if their prefixed skill exists.
+# Leave ownership records intact so the planner can retire managed old links.
+canonical_selection_names() {
+    awk -F'|' 'NR==FNR { if ($1=="skill") known[$2]=1; next }
+        NF { if (!($0 in known) && ("aris-" $0) in known) print "aris-" $0; else print }' "$1" -
+}
+
 # Build the selected-skill set (one name per line in $3).
 build_selection() {  # $1 = upstream file, $2 = declined-candidates out file, $3 = selected out file
     local upstream="$1" declined_out="$2" out="$3"
     : > "$out"
     load_declined "$declined_out"
+    local declined_names
+    declined_names="$(canonical_selection_names "$upstream" < "$declined_out")"
+    printf '%s\n' "$declined_names" > "$declined_out"
+    SELECT_SKILLS="$(printf '%s\n' "$SELECT_SKILLS" | tr ',' '\n' | canonical_selection_names "$upstream" | paste -sd, -)"
+    EXCLUDE_SKILLS="$(printf '%s\n' "$EXCLUDE_SKILLS" | tr ',' '\n' | canonical_selection_names "$upstream" | paste -sd, -)"
 
     local excl; excl="$(mktemp -t aris-codex-excl.XXXX)"
     echo "$EXCLUDE_SKILLS" | tr ',' '\n' | grep -v '^$' > "$excl" || true
@@ -424,6 +436,8 @@ build_selection() {  # $1 = upstream file, $2 = declined-candidates out file, $3
         # Reconcile: installed set = manifest ∩ upstream (auto-detected).
         manifest_names "$MANIFEST_DATA" | while read -r name; do
             [[ "$(manifest_kind_of "$MANIFEST_DATA" "$name")" == "skill" ]] || continue
+            echo "$name"
+        done | canonical_selection_names "$upstream" | while read -r name; do
             upstream_has_skill "$name" "$upstream" && echo "$name"
         done >> "$out" || true
         # Flag-based additions re-enable previously declined skills.

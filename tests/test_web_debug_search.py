@@ -3,8 +3,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
-    REPO_ROOT / "skills" / "web-debug-search" / "SKILL.md",
-    REPO_ROOT / "skills" / "skills-codex" / "web-debug-search" / "SKILL.md",
+    REPO_ROOT / "skills" / "aris-web-debug-search" / "SKILL.md",
+    REPO_ROOT / "skills" / "skills-codex" / "aris-web-debug-search" / "SKILL.md",
 )
 
 
@@ -20,7 +20,7 @@ def test_web_debug_search_mirrors_are_present_and_identical() -> None:
     texts = skill_texts()
     assert texts[0] == texts[1]
     for text in texts:
-        assert "name: web-debug-search" in text
+        assert "name: aris-web-debug-search" in text
         assert "WebSearch" in text and "WebFetch" in text
         assert "argument-hint:" in text
         assert "comma-separated" in text

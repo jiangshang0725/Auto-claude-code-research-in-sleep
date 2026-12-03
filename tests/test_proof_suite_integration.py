@@ -7,8 +7,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 MAIN = REPO_ROOT / "skills"
 CODEX = MAIN / "skills-codex"
 
-PROOF_SUITE = {"proof-orchestrator"}
-REMOVED_CHECKER = "proof-checker" + "-v2"
+PROOF_SUITE = {"aris-proof-orchestrator"}
+REMOVED_CHECKER = "aris-proof-checker" + "-v2"
 INTERNALIZED_REFERENCES = {
     "proof-audit-rubric.md",
     "deepseek-routing.md",
@@ -32,18 +32,18 @@ def test_retired_checker_is_not_shipped() -> None:
 
 
 def test_existing_paper_workflows_keep_the_original_proof_checker() -> None:
-    for name in ("paper-writing", "auto-paper-improvement-loop", "resubmit-pipeline"):
+    for name in ("aris-paper-writing", "aris-auto-paper-improvement-loop", "aris-resubmit-pipeline"):
         text = read(MAIN / name / "SKILL.md")
-        assert "/proof-checker" in text
+        assert "/aris-proof-checker" in text
         assert REMOVED_CHECKER not in text
 
 
 def test_optional_deepseek_audit_is_internalized() -> None:
     for root in (MAIN, CODEX):
-        skill_root = root / "proof-orchestrator"
+        skill_root = root / "aris-proof-orchestrator"
         skill = read(skill_root / "SKILL.md")
         assert "user explicitly requests DeepSeek review" in skill
-        assert "Existing paper workflows continue to use ARIS's canonical `/proof-checker`" in skill
+        assert "Existing paper workflows continue to use ARIS's canonical `/aris-proof-checker`" in skill
         assert "Optional DeepSeek Audit" in skill
         for reference in INTERNALIZED_REFERENCES:
             assert (skill_root / "references" / reference).is_file()

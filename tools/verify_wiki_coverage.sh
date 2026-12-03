@@ -3,7 +3,7 @@
 #
 # Compares arXiv IDs referenced in recent session artifacts against those
 # already ingested into `research-wiki/papers/`. Reports the delta so the
-# user can run `/research-wiki sync --arxiv-ids <missing>` to backfill.
+# user can run `/aris-research-wiki sync --arxiv-ids <missing>` to backfill.
 #
 # This is a best-effort diagnostic. Because ARIS has no canonical "papers
 # I actually read" log (unlike paper-writing's audit artifacts), scans

@@ -1,9 +1,9 @@
 # Zotero 集成（可选）
 
 > 🇬🇧 English: [ZOTERO.md](ZOTERO.md)
-> 接入 [`/research-lit`](../../skills/research-lit/SKILL.md) 以及调用它的上游 skill（`/idea-discovery`、`/research-pipeline`）。
+> 接入 [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) 以及调用它的上游 skill（`/aris-idea-discovery`、`/aris-research-pipeline`）。
 
-如果你用 [Zotero](https://www.zotero.org/) 管理论文，`/research-lit` 可以搜索你的文献库、读取标注/高亮、导出 BibTeX——全部在联网搜索**之前**完成。这能显著提升引用质量，因为文献检索从你已经审过的论文开始。
+如果你用 [Zotero](https://www.zotero.org/) 管理论文，`/aris-research-lit` 可以搜索你的文献库、读取标注/高亮、导出 BibTeX——全部在联网搜索**之前**完成。这能显著提升引用质量，因为文献检索从你已经审过的论文开始。
 
 ## 推荐的 MCP server
 
@@ -23,14 +23,14 @@ claude mcp add zotero -s user -- zotero-mcp \
 
 > API Key 在 https://www.zotero.org/settings/keys 获取
 
-## 启用后 `/research-lit` 新增能力
+## 启用后 `/aris-research-lit` 新增能力
 
 - 🔍 按主题搜索 Zotero 库（含语义/向量搜索）
 - 📂 浏览 Collections 和 Tags
 - 📝 读取你的 PDF 标注和高亮（你**个人**认为重要的内容）
 - 📄 导出 BibTeX 供论文写作直接使用
 
-## 配置 Zotero 后 `/research-lit` 的搜索顺序
+## 配置 Zotero 后 `/aris-research-lit` 的搜索顺序
 
 配置后默认顺序变成：
 
@@ -44,14 +44,14 @@ claude mcp add zotero -s user -- zotero-mcp \
 
 ## 不用 Zotero？
 
-没配置时 `/research-lit` 自动跳过，用本地 PDF + 网络搜索。无报错无警告。
+没配置时 `/aris-research-lit` 自动跳过，用本地 PDF + 网络搜索。无报错无警告。
 
 ## Zotero + Obsidian 组合工作流
 
-很多研究者用 Zotero 存论文、Obsidian 记笔记。两个集成可以同时工作——`/research-lit` 先查 Zotero（原始论文 + 标注），再查 Obsidian（加工后笔记），再查本地 PDF，最后搜网络。Obsidian 半边的配置见 [OBSIDIAN_CN.md](OBSIDIAN_CN.md)。
+很多研究者用 Zotero 存论文、Obsidian 记笔记。两个集成可以同时工作——`/aris-research-lit` 先查 Zotero（原始论文 + 标注），再查 Obsidian（加工后笔记），再查本地 PDF，最后搜网络。Obsidian 半边的配置见 [OBSIDIAN_CN.md](OBSIDIAN_CN.md)。
 
 ## 相关 skill
 
-- [`/research-lit`](../../skills/research-lit/SKILL.md) —— 主要消费者
-- [`/idea-discovery`](../../skills/idea-discovery/SKILL.md) —— 内部调用 `/research-lit`
-- [`/research-pipeline`](../../skills/research-pipeline/SKILL.md) —— Workflow 1 + 2 + 3 端到端
+- [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) —— 主要消费者
+- [`/aris-idea-discovery`](../../skills/aris-idea-discovery/SKILL.md) —— 内部调用 `/aris-research-lit`
+- [`/aris-research-pipeline`](../../skills/aris-research-pipeline/SKILL.md) —— Workflow 1 + 2 + 3 端到端

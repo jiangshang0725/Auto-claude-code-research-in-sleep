@@ -6,7 +6,7 @@
 
 ## 问题
 
-ARIS 实验在远程 screen/tmux session 中运行。当前的监控（`/monitor-experiment`）是**按需的** — 你必须主动问"实验怎么样了"。在两次检查之间：
+ARIS 实验在远程 screen/tmux session 中运行。当前的监控（`/aris-monitor-experiment`）是**按需的** — 你必须主动问"实验怎么样了"。在两次检查之间：
 
 - 训练 session 可能静默崩溃（screen 死了、OOM kill）
 - 下载可能卡住（网络超时、认证失败）
@@ -47,7 +47,7 @@ ARIS 实验在远程 screen/tmux session 中运行。当前的监控（`/monitor
 scp tools/watchdog.py your-server:/path/to/project/tools/
 ```
 
-或者在用 rsync 同步代码时（如 `/run-experiment`），把 `tools/` 目录一起同步。
+或者在用 rsync 同步代码时（如 `/aris-run-experiment`），把 `tools/` 目录一起同步。
 
 ### 2. 启动守护进程
 
@@ -148,22 +148,22 @@ python3 tools/watchdog.py --unregister exp01
 
 ## 与 ARIS 工作流集成
 
-### 配合 `/run-experiment`
+### 配合 `/aris-run-experiment`
 
-用 `/run-experiment` 部署实验后，注册到 watchdog：
+用 `/aris-run-experiment` 部署实验后，注册到 watchdog：
 
 ```bash
-# /run-experiment 启动 screen session "exp01"
+# /aris-run-experiment 启动 screen session "exp01"
 # 然后注册：
 python3 tools/watchdog.py --register '{"name":"exp01","type":"training","session":"exp01","gpus":[0,1]}'
 ```
 
-### 配合 `/monitor-experiment`
+### 配合 `/aris-monitor-experiment`
 
-`/monitor-experiment` 做深度检查（日志解析、W&B 指标、结果收集）。Watchdog 做持续的表面健康检查。互补关系：
+`/aris-monitor-experiment` 做深度检查（日志解析、W&B 指标、结果收集）。Watchdog 做持续的表面健康检查。互补关系：
 
 - **Watchdog** — "它活着吗？GPU 在用吗？"（7×24 运行，低开销）
-- **`/monitor-experiment`** — "实际结果怎么样？"（按需、详细）
+- **`/aris-monitor-experiment`** — "实际结果怎么样？"（按需、详细）
 
 ### 配合会话恢复
 

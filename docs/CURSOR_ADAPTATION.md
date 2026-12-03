@@ -18,7 +18,7 @@
 ### 2.1 Clone the repo
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 ```
 
 > **Important:** Open this repo (or add it as a workspace folder) in Cursor. The `@skills/...` references throughout this guide use Cursor's `@`-file feature, which only resolves files within your open workspace. If you work in a separate project, either copy the `skills/` folder into it or add the ARIS repo as a second workspace folder (File → Add Folder to Workspace).
@@ -88,12 +88,12 @@ Claude Code uses `/skill-name` to auto-load a SKILL.md. In Cursor, you have thre
 In Cursor's agent mode chat, type:
 
 ```
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 
 Run the auto review loop for "factorized gap in discrete diffusion LMs".
 ```
 
-Cursor reads the full SKILL.md and follows the instructions. This is the closest equivalent to Claude Code's `/auto-review-loop`.
+Cursor reads the full SKILL.md and follows the instructions. This is the closest equivalent to Claude Code's `/aris-auto-review-loop`.
 
 ### Approach B: Convert to Cursor Rules (for frequent use)
 
@@ -125,22 +125,22 @@ Copy the relevant workflow instructions directly into the chat. Best for quick, 
 
 **Claude Code:**
 ```
-/idea-discovery "your research direction"
+/aris-idea-discovery "your research direction"
 ```
 
 **Cursor equivalent:**
 ```
-@skills/idea-discovery/SKILL.md
+@skills/aris-idea-discovery/SKILL.md
 
 Run the full idea discovery pipeline for "your research direction".
 
 Use these sub-skills in sequence (the SKILL.md references them as
 /skill-name which is Claude Code syntax — use these @-references instead):
-1. @skills/research-lit/SKILL.md — literature survey
-2. @skills/idea-creator/SKILL.md — brainstorm ideas
-3. @skills/novelty-check/SKILL.md — verify novelty
-4. @skills/research-review/SKILL.md — critical review
-5. @skills/research-refine-pipeline/SKILL.md — refine method + plan experiments
+1. @skills/aris-research-lit/SKILL.md — literature survey
+2. @skills/aris-idea-creator/SKILL.md — brainstorm ideas
+3. @skills/aris-novelty-check/SKILL.md — verify novelty
+4. @skills/aris-research-review/SKILL.md — critical review
+5. @skills/aris-research-refine-pipeline/SKILL.md — refine method + plan experiments
 ```
 
 > **Tip:** Cursor's context window may be smaller than Claude Code's. For long pipelines, run each phase in a separate chat and pass results via files (e.g., `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`).
@@ -149,67 +149,67 @@ Use these sub-skills in sequence (the SKILL.md references them as
 
 **Claude Code:**
 ```
-/experiment-bridge
+/aris-experiment-bridge
 ```
 
 **Cursor equivalent:**
 ```
-@skills/experiment-bridge/SKILL.md
+@skills/aris-experiment-bridge/SKILL.md
 
 Read refine-logs/EXPERIMENT_PLAN.md and implement the experiments.
-Deploy to GPU via @skills/run-experiment/SKILL.md.
+Deploy to GPU via @skills/aris-run-experiment/SKILL.md.
 ```
 
 ### Workflow 2: Auto Review Loop
 
 **Claude Code:**
 ```
-/auto-review-loop "your paper topic"
+/aris-auto-review-loop "your paper topic"
 ```
 
 **Cursor equivalent:**
 ```
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 
 Run the auto review loop for "your paper topic".
 Read project narrative docs, memory files, experiment results.
 Use MCP tool mcp__codex__codex for external review.
 ```
 
-> **Important:** If using the `llm-chat` MCP instead of Codex, replace `mcp__codex__codex` with `mcp__llm-chat__chat` in your prompt. See [auto-review-loop-llm](../skills/auto-review-loop-llm/SKILL.md) for the adapted skill.
+> **Important:** If using the `llm-chat` MCP instead of Codex, replace `mcp__codex__codex` with `mcp__llm-chat__chat` in your prompt. See [auto-review-loop-llm](../skills/aris-auto-review-loop-llm/SKILL.md) for the adapted skill.
 
 ### Workflow 3: Paper Writing
 
 **Claude Code:**
 ```
-/paper-writing "NARRATIVE_REPORT.md"
+/aris-paper-writing "NARRATIVE_REPORT.md"
 ```
 
 **Cursor equivalent:**
 ```
-@skills/paper-writing/SKILL.md
+@skills/aris-paper-writing/SKILL.md
 @NARRATIVE_REPORT.md
 
 Run the full paper writing pipeline from NARRATIVE_REPORT.md.
 
 Sub-skills to use in sequence (replace /skill-name from SKILL.md):
-1. @skills/paper-plan/SKILL.md — outline + claims-evidence matrix
-2. @skills/paper-figure/SKILL.md — generate plots and tables
-3. @skills/paper-write/SKILL.md — write LaTeX sections
-4. @skills/paper-compile/SKILL.md — build PDF
-5. @skills/auto-paper-improvement-loop/SKILL.md — review and polish
+1. @skills/aris-paper-plan/SKILL.md — outline + claims-evidence matrix
+2. @skills/aris-paper-figure/SKILL.md — generate plots and tables
+3. @skills/aris-paper-write/SKILL.md — write LaTeX sections
+4. @skills/aris-paper-compile/SKILL.md — build PDF
+5. @skills/aris-auto-paper-improvement-loop/SKILL.md — review and polish
 ```
 
 ### Full Pipeline
 
-For the full pipeline (`/research-pipeline`), break it into stages across chat sessions:
+For the full pipeline (`/aris-research-pipeline`), break it into stages across chat sessions:
 
 | Stage | What to do | Output files |
 |-------|-----------|-------------|
-| 1 | `@skills/idea-discovery/SKILL.md` + your direction | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
-| 2 | `@skills/experiment-bridge/SKILL.md` + `@refine-logs/EXPERIMENT_PLAN.md` + `@refine-logs/FINAL_PROPOSAL.md` | Experiment scripts, results |
-| 3 | `@skills/auto-review-loop/SKILL.md` + your topic | `review-stage/AUTO_REVIEW.md` |
-| 4 | `@skills/paper-writing/SKILL.md` + `@NARRATIVE_REPORT.md` | `paper/` directory |
+| 1 | `@skills/aris-idea-discovery/SKILL.md` + your direction | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
+| 2 | `@skills/aris-experiment-bridge/SKILL.md` + `@refine-logs/EXPERIMENT_PLAN.md` + `@refine-logs/FINAL_PROPOSAL.md` | Experiment scripts, results |
+| 3 | `@skills/aris-auto-review-loop/SKILL.md` + your topic | `review-stage/AUTO_REVIEW.md` |
+| 4 | `@skills/aris-paper-writing/SKILL.md` + `@NARRATIVE_REPORT.md` | `paper/` directory |
 
 Each stage reads the previous stage's output files, so context carries forward even across sessions.
 
@@ -233,18 +233,18 @@ ARIS workflows persist state to files for crash recovery. These work identically
 
 | File | Purpose | Written by |
 |------|---------|-----------|
-| `review-stage/REVIEW_STATE.json` | Auto-review loop progress | `/auto-review-loop` |
-| `review-stage/AUTO_REVIEW.md` | Cumulative review log | `/auto-review-loop` |
-| `idea-stage/IDEA_REPORT.md` | Ranked ideas with pilot results | `/idea-discovery` |
-| `PAPER_PLAN.md` | Paper outline + claims-evidence matrix | `/paper-plan` |
-| `refine-logs/FINAL_PROPOSAL.md` | Refined method proposal | `/research-refine` |
-| `refine-logs/EXPERIMENT_PLAN.md` | Experiment roadmap | `/experiment-plan` |
-| `refine-logs/EXPERIMENT_TRACKER.md` | Run-by-run execution status | `/experiment-plan` |
+| `review-stage/REVIEW_STATE.json` | Auto-review loop progress | `/aris-auto-review-loop` |
+| `review-stage/AUTO_REVIEW.md` | Cumulative review log | `/aris-auto-review-loop` |
+| `idea-stage/IDEA_REPORT.md` | Ranked ideas with pilot results | `/aris-idea-discovery` |
+| `PAPER_PLAN.md` | Paper outline + claims-evidence matrix | `/aris-paper-plan` |
+| `refine-logs/FINAL_PROPOSAL.md` | Refined method proposal | `/aris-research-refine` |
+| `refine-logs/EXPERIMENT_PLAN.md` | Experiment roadmap | `/aris-experiment-plan` |
+| `refine-logs/EXPERIMENT_TRACKER.md` | Run-by-run execution status | `/aris-experiment-plan` |
 
 If a Cursor chat session ends mid-workflow, start a new session and reference the state file:
 
 ```
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 @review-stage/REVIEW_STATE.json
 @review-stage/AUTO_REVIEW.md
 
@@ -257,7 +257,7 @@ Same as Claude Code — add your server info to `CLAUDE.md` (or any project doc 
 
 ```
 @CLAUDE.md
-@skills/run-experiment/SKILL.md
+@skills/aris-run-experiment/SKILL.md
 
 Deploy the training script to the remote GPU server.
 ```
@@ -278,28 +278,28 @@ Deploy the training script to the remote GPU server.
 
 ```
 # Literature survey
-@skills/research-lit/SKILL.md
+@skills/aris-research-lit/SKILL.md
 Search for papers on "discrete diffusion models".
 
 # Idea discovery (full pipeline)
-@skills/idea-discovery/SKILL.md
+@skills/aris-idea-discovery/SKILL.md
 Run idea discovery for "factorized gap in discrete diffusion LMs".
 
 # Single deep review
-@skills/research-review/SKILL.md
+@skills/aris-research-review/SKILL.md
 Review this research: [paste or @-reference your work].
 
 # Auto review loop
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 Run the auto review loop. Topic: "your paper topic".
 
 # Paper writing
-@skills/paper-writing/SKILL.md
+@skills/aris-paper-writing/SKILL.md
 @NARRATIVE_REPORT.md
 Write the paper from this narrative report.
 
 # Run experiment
-@skills/run-experiment/SKILL.md
+@skills/aris-run-experiment/SKILL.md
 @CLAUDE.md
 Deploy: python train.py --lr 1e-4 --epochs 100
 ```

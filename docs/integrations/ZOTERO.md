@@ -1,9 +1,9 @@
 # Zotero Integration (Optional)
 
 > 🇨🇳 中文版：[ZOTERO_CN.md](ZOTERO_CN.md)
-> Plugs into [`/research-lit`](../../skills/research-lit/SKILL.md) and the upstream skills that call it (`/idea-discovery`, `/research-pipeline`).
+> Plugs into [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) and the upstream skills that call it (`/aris-idea-discovery`, `/aris-research-pipeline`).
 
-If you use [Zotero](https://www.zotero.org/) to manage your paper library, `/research-lit` can search your collections, read your annotations/highlights, and export BibTeX — all **before** searching the web. This dramatically improves citation quality because the literature search starts from papers you've already vetted.
+If you use [Zotero](https://www.zotero.org/) to manage your paper library, `/aris-research-lit` can search your collections, read your annotations/highlights, and export BibTeX — all **before** searching the web. This dramatically improves citation quality because the literature search starts from papers you've already vetted.
 
 ## Recommended MCP server
 
@@ -23,14 +23,14 @@ claude mcp add zotero -s user -- zotero-mcp \
 
 > Get your API key at https://www.zotero.org/settings/keys
 
-## What it enables in `/research-lit`
+## What it enables in `/aris-research-lit`
 
 - 🔍 Search your Zotero library by topic (including semantic/vector search)
 - 📂 Browse collections and tags
 - 📝 Read your PDF annotations and highlights (what *you* personally found important)
 - 📄 Export BibTeX for direct use in paper writing
 
-## How `/research-lit` orders sources
+## How `/aris-research-lit` orders sources
 
 When Zotero is configured, the default search order becomes:
 
@@ -44,14 +44,14 @@ Override the default with `— sources: zotero, web` or `— sources: all`.
 
 ## Fallback: no Zotero
 
-Without Zotero configured, `/research-lit` automatically skips it and uses local PDFs + web search instead. No errors, no warnings.
+Without Zotero configured, `/aris-research-lit` automatically skips it and uses local PDFs + web search instead. No errors, no warnings.
 
 ## Combined Zotero + Obsidian workflow
 
-Many researchers use Zotero for paper storage and Obsidian for notes. Both integrations work simultaneously — `/research-lit` checks Zotero first (raw papers + annotations), then Obsidian (your processed notes), then local PDFs, then web. See [OBSIDIAN.md](OBSIDIAN.md) for the Obsidian half of the setup.
+Many researchers use Zotero for paper storage and Obsidian for notes. Both integrations work simultaneously — `/aris-research-lit` checks Zotero first (raw papers + annotations), then Obsidian (your processed notes), then local PDFs, then web. See [OBSIDIAN.md](OBSIDIAN.md) for the Obsidian half of the setup.
 
 ## Related skills
 
-- [`/research-lit`](../../skills/research-lit/SKILL.md) — primary consumer
-- [`/idea-discovery`](../../skills/idea-discovery/SKILL.md) — uses `/research-lit` internally
-- [`/research-pipeline`](../../skills/research-pipeline/SKILL.md) — Workflow 1 + 2 + 3 end-to-end
+- [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) — primary consumer
+- [`/aris-idea-discovery`](../../skills/aris-idea-discovery/SKILL.md) — uses `/aris-research-lit` internally
+- [`/aris-research-pipeline`](../../skills/aris-research-pipeline/SKILL.md) — Workflow 1 + 2 + 3 end-to-end

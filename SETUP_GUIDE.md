@@ -1,5 +1,7 @@
 # ARIS Quick Setup Guide
 
+This fork prefixes skill IDs and directories with lowercase `aris-`. In Claude Code use `/aris-idea-discovery` for a project skill or `/aris:aris-idea-discovery` for the plugin. A Codex copy install exposes `$aris-idea-discovery`. When project links resolve into the plugin repository, the Codex picker can show the qualified name `$aris:aris-idea-discovery`. The installers accept legacy selection names. Reconcile existing managed project links with the updated installer. Manually copied legacy skills are managed separately.
+
 > Get ARIS fully configured from scratch. Once done, you're ready to use the complete research workflow.
 >
 > This guide targets a **macOS local + remote Linux GPU server** setup with the recommended configuration: **Claude Code as executor, Codex MCP (GPT) as reviewer**.
@@ -66,7 +68,7 @@ Install ARIS skills into your project via symlinks (the recommended project-loca
 
 ```bash
 # 1. Clone ARIS once to a stable location, ~/aris_repo is the local dir name (customizable)
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git ~/aris_repo
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git ~/aris_repo
 
 # 2. Install in each project that uses ARIS (via symlinks):
 cd ~/your-paper-project
@@ -75,7 +77,7 @@ bash ~/aris_repo/tools/install_aris.sh
 # Install only what you need (selective install):
 bash ~/aris_repo/tools/install_aris.sh --list-groups                  # show the 10 skill groups
 bash ~/aris_repo/tools/install_aris.sh --groups paper-core,lit-search # install by group
-bash ~/aris_repo/tools/install_aris.sh --skills paper-writing         # by skill (hard deps auto-included)
+bash ~/aris_repo/tools/install_aris.sh --skills aris-paper-writing         # by skill (hard deps auto-included)
 # A fresh install with no selection flags (run in a terminal) opens a checkbox picker (Space toggles, group rows toggle all)
 
 # Other useful flags:
@@ -202,7 +204,7 @@ Research Wiki is ARIS's core knowledge base — it automatically accumulates pap
 Open Claude Code in your research project directory and enter:
 
 ```
-/research-wiki init
+/aris-research-wiki init
 ```
 
 This creates a `research-wiki/` directory. See [`research_wiki.py`](tools/research_wiki.py):
@@ -212,10 +214,10 @@ research-wiki/
   index.md               ← categorical index (auto-generated)
   log.md                 ← append-only timeline
   gap_map.md             ← field gap map
-  query_pack.md          ← compressed summary (for /idea-creator)
-  papers/                ← auto-populated by /alphaxiv, /arxiv, etc.
-  ideas/                 ← auto-populated by /idea-creator
-  experiments/           ← auto-populated by /result-to-claim
+  query_pack.md          ← compressed summary (for /aris-idea-creator)
+  papers/                ← auto-populated by /aris-alphaxiv, /aris-arxiv, etc.
+  ideas/                 ← auto-populated by /aris-idea-creator
+  experiments/           ← auto-populated by /aris-result-to-claim
   claims/                ← scientific claims
   graph/                 ← relationship graph (edges.jsonl)
 ```
@@ -244,7 +246,7 @@ Receiving GPT's answer means cross-model communication is working.
 **2. Test skill recognition** — enter in Claude Code:
 
 ```
-/alphaxiv https://arxiv.org/abs/1706.03762
+/aris-alphaxiv https://arxiv.org/abs/1706.03762
 ```
 
 A successful invocation means skills are installed. This skill will also auto-write the paper into Research Wiki — check `research-wiki/papers/`.
@@ -268,12 +270,12 @@ You're now ready to use ARIS research workflows:
 
 ```
 claude
-> /idea-discovery "your research direction"          # Workflow 1 — be specific! not "NLP" but "factorized gap in discrete diffusion LMs"
-> /experiment-bridge                                 # Workflow 1.5 — have a plan? implement + deploy + collect results
-> /auto-review-loop "your paper topic or scope"      # Workflow 2: review → fix → re-review overnight
-> /paper-writing "NARRATIVE_REPORT.md"               # Workflow 3: narrative → polished PDF
-> /rebuttal "paper/ + reviews" — venue: ICML          # Workflow 4: parse reviews → draft rebuttal → follow-up
-> /resubmit-pipeline "paper/" — venue: NeurIPS        # Workflow 5: port to new venue (text-only, no new experiments)
-> /paper-talk "paper/" — venue: ICLR                  # Workflow 6: paper → Beamer + PPTX talk + speaker notes + assurance audits
-> /research-pipeline "your research direction"       # Full pipeline: W1 → 1.5 → 2 → handoff; default stops at NARRATIVE_REPORT.md. Add `— auto_write: true, venue: ICLR` to chain W3 paper writing too
+> /aris-idea-discovery "your research direction"          # Workflow 1 — be specific! not "NLP" but "factorized gap in discrete diffusion LMs"
+> /aris-experiment-bridge                                 # Workflow 1.5 — have a plan? implement + deploy + collect results
+> /aris-auto-review-loop "your paper topic or scope"      # Workflow 2: review → fix → re-review overnight
+> /aris-paper-writing "NARRATIVE_REPORT.md"               # Workflow 3: narrative → polished PDF
+> /aris-rebuttal "paper/ + reviews" — venue: ICML          # Workflow 4: parse reviews → draft rebuttal → follow-up
+> /aris-resubmit-pipeline "paper/" — venue: NeurIPS        # Workflow 5: port to new venue (text-only, no new experiments)
+> /aris-paper-talk "paper/" — venue: ICLR                  # Workflow 6: paper → Beamer + PPTX talk + speaker notes + assurance audits
+> /aris-research-pipeline "your research direction"       # Full pipeline: W1 → 1.5 → 2 → handoff; default stops at NARRATIVE_REPORT.md. Add `— auto_write: true, venue: ICLR` to chain W3 paper writing too
 ```

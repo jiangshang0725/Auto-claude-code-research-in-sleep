@@ -144,7 +144,7 @@
 
 ```bash
 # 使用通用 LLM 审查 skill
-/auto-review-loop-llm
+/aris-auto-review-loop-llm
 ```
 
 ---
@@ -156,7 +156,7 @@
 安装完 `llm-chat` MCP 服务器后，在 Claude Code 对话中执行：
 
 ```
-Read skills/auto-review-loop-llm/SKILL.md as a reference.
+Read skills/aris-auto-review-loop-llm/SKILL.md as a reference.
 It replaces mcp__codex__codex with mcp__llm-chat__chat.
 Now rewrite ALL other skills that use mcp__codex__codex / mcp__codex__codex-reply
 to use mcp__llm-chat__chat instead, following the same pattern.

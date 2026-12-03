@@ -2,7 +2,7 @@
 """Deterministic prompt-injection / promptware / exfiltration scanner for ARIS.
 
 ARIS injects model- and web-authored content back into agent context: MEMORY.md,
-research-wiki nodes/edges, the query_pack that feeds /idea-creator, fetched paper
+research-wiki nodes/edges, the query_pack that feeds /aris-idea-creator, fetched paper
 abstracts, and community-PR-authored SKILL.md. None of that was scanned before.
 This module is the cheap, deterministic FIRST layer of ARIS's two-layer defense:
 

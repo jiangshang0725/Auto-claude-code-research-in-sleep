@@ -248,7 +248,7 @@ blocking based on assurance level.
   Add results/ or downgrade to `— assurance: draft`."
 
 ### Stale audit (user edited paper after running audits)
-- User runs `/paper-writing` at beast → all audits PASS, files written
+- User runs `/aris-paper-writing` at beast → all audits PASS, files written
 - User edits `sec/5.evidence.tex` to change a number
 - User reruns the verifier (or re-finalizes)
 - Verifier rehashes → `audited_input_hashes` mismatch → `STALE` flag → exit 1

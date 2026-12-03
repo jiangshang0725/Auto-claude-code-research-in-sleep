@@ -3,7 +3,7 @@
 > 🇨🇳 中文版：[VAST_GPU_GUIDE_CN.md](VAST_GPU_GUIDE_CN.md)
 > Part of the ARIS [GPU Server Setup](../../README.md#%EF%B8%8F-setup) options. Use this when you don't own a GPU server.
 
-ARIS supports renting GPUs on demand from [Vast.ai](https://vast.ai) — the cheapest spot-rental marketplace for ML hardware. When you run `/run-experiment`, ARIS **analyzes your training task** (model size, dataset, estimated time), searches for the cheapest GPU that fits the workload, and presents options ranked by **estimated total cost** (not just $/hr). After you pick, it handles everything: rent → setup → run → collect results → destroy.
+ARIS supports renting GPUs on demand from [Vast.ai](https://vast.ai) — the cheapest spot-rental marketplace for ML hardware. When you run `/aris-run-experiment`, ARIS **analyzes your training task** (model size, dataset, estimated time), searches for the cheapest GPU that fits the workload, and presents options ranked by **estimated total cost** (not just $/hr). After you pick, it handles everything: rent → setup → run → collect results → destroy.
 
 ## When to use this vs. `gpu: remote` / `gpu: local`
 
@@ -65,15 +65,15 @@ Pick a number and ARIS handles the rest.
 
 ## Manual control
 
-For one-off rentals outside the `/run-experiment` flow, use the dedicated skill:
+For one-off rentals outside the `/aris-run-experiment` flow, use the dedicated skill:
 
 ```
-/vast-gpu                          # interactive — search, pick, rent
-/vast-gpu list                     # list your current rented instances
-/vast-gpu destroy <instance-id>    # tear down manually
+/aris-vast-gpu                          # interactive — search, pick, rent
+/aris-vast-gpu list                     # list your current rented instances
+/aris-vast-gpu destroy <instance-id>    # tear down manually
 ```
 
-`auto_destroy: true` will tear instances down after `/run-experiment` finishes; `false` leaves them up so you can SSH in and inspect. Always run `vastai show instances` (or `/vast-gpu list`) after a session to confirm nothing is silently billing you.
+`auto_destroy: true` will tear instances down after `/aris-run-experiment` finishes; `false` leaves them up so you can SSH in and inspect. Always run `vastai show instances` (or `/aris-vast-gpu list`) after a session to confirm nothing is silently billing you.
 
 ## Cost expectations
 
@@ -87,10 +87,10 @@ Set `max_budget` in `CLAUDE.md` to get a warning when ARIS's estimate exceeds yo
 
 ## Fallback: no server at all
 
-The review and rewriting skills (`/auto-review-loop`, `/research-review`, `/paper-writing`, `/paper-compile`) still work without GPU access. Only experiment-related fixes will be skipped (flagged for manual follow-up).
+The review and rewriting skills (`/aris-auto-review-loop`, `/aris-research-review`, `/aris-paper-writing`, `/aris-paper-compile`) still work without GPU access. Only experiment-related fixes will be skipped (flagged for manual follow-up).
 
 ## Related skills
 
-- [`/vast-gpu`](../../skills/vast-gpu/SKILL.md) — direct rental control
-- [`/run-experiment`](../../skills/run-experiment/SKILL.md) — auto-deploy via `gpu: vast`
-- [`/monitor-experiment`](../../skills/monitor-experiment/SKILL.md) — collect results from running rentals
+- [`/aris-vast-gpu`](../../skills/aris-vast-gpu/SKILL.md) — direct rental control
+- [`/aris-run-experiment`](../../skills/aris-run-experiment/SKILL.md) — auto-deploy via `gpu: vast`
+- [`/aris-monitor-experiment`](../../skills/aris-monitor-experiment/SKILL.md) — collect results from running rentals

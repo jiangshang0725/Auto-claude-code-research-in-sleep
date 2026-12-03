@@ -1,6 +1,6 @@
 # Invention Brief
 
-> **Template for input to `/patent-pipeline`.** Provide detailed invention disclosure instead of a one-line prompt. Supports both structured and conversational input.
+> **Template for input to `/aris-patent-pipeline`.** Provide detailed invention disclosure instead of a one-line prompt. Supports both structured and conversational input.
 
 ## Title (发明名称)
 [A concise title reflecting the technical content. e.g., "一种基于注意力机制的图像去噪方法及装置"]

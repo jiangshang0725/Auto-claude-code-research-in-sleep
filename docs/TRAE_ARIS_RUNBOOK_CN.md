@@ -18,7 +18,7 @@
 ### 2.1 克隆仓库并配置 Skills
 
 ```powershell
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 ```
 
 **安装 Skills 到 Trae 的两种方式：**
@@ -151,7 +151,7 @@ Trae 支持以下五种方式调用 Skills：
 直接引用技能文件并在对话中附加动作指令：
 
 ```
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 请为「factorized gap in discrete diffusion LMs」运行自动审查循环。
 ```
 
@@ -172,7 +172,7 @@ Trae 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 技能�
 
 **Claude Code：**
 ```
-/idea-discovery "your research direction"
+/aris-idea-discovery "your research direction"
 ```
 
 **Trae 等价写法：**
@@ -193,7 +193,7 @@ Trae 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 技能�
 
 **Claude Code：**
 ```
-/experiment-bridge
+/aris-experiment-bridge
 ```
 
 **Trae 等价写法：**
@@ -207,7 +207,7 @@ Trae 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 技能�
 
 **Claude Code：**
 ```
-/auto-review-loop "your paper topic"
+/aris-auto-review-loop "your paper topic"
 ```
 
 **Trae 等价写法：**
@@ -224,7 +224,7 @@ Trae 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 技能�
 
 **Claude Code：**
 ```
-/paper-writing "NARRATIVE_REPORT.md"
+/aris-paper-writing "NARRATIVE_REPORT.md"
 ```
 
 **Trae 等价写法：**
@@ -272,7 +272,7 @@ Trae 通过 `SKILL.md` 中的 YAML `description` 字段自动发现 ARIS 技能�
 中断恢复示例：
 
 ```text
-@skills/auto-review-loop/SKILL.md
+@skills/aris-auto-review-loop/SKILL.md
 @review-stage/REVIEW_STATE.json
 @review-stage/AUTO_REVIEW.md
 Resume the auto review loop from saved state.
@@ -283,7 +283,7 @@ Resume the auto review loop from saved state.
 和 ARIS 原流程一致，在项目说明里提供服务器信息，然后调用：
 
 ```text
-@skills/run-experiment/SKILL.md
+@skills/aris-run-experiment/SKILL.md
 Deploy: python train.py --lr 1e-4 --epochs 100
 ```
 

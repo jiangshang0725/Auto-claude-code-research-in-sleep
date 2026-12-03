@@ -1,9 +1,9 @@
 # Obsidian + arXiv Integration (Optional)
 
 > 🇨🇳 中文版：[OBSIDIAN_CN.md](OBSIDIAN_CN.md)
-> Plugs into [`/research-lit`](../../skills/research-lit/SKILL.md) and the upstream skills that call it. Pairs naturally with the [Zotero integration](ZOTERO.md).
+> Plugs into [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) and the upstream skills that call it. Pairs naturally with the [Zotero integration](ZOTERO.md).
 
-If you use [Obsidian](https://obsidian.md/) for research notes, `/research-lit` can search your vault for paper summaries, tagged references, and your own insights. These are usually more valuable than raw papers because they already encode your judgments.
+If you use [Obsidian](https://obsidian.md/) for research notes, `/aris-research-lit` can search your vault for paper summaries, tagged references, and your own insights. These are usually more valuable than raw papers because they already encode your judgments.
 
 ## Recommended MCP server
 
@@ -23,7 +23,7 @@ git clone https://github.com/kepano/obsidian-skills.git
 cp -r obsidian-skills/.claude /path/to/your/vault/
 ```
 
-## What it enables in `/research-lit`
+## What it enables in `/aris-research-lit`
 
 - 🔍 Search your vault for notes on the research topic
 - 🏷️ Find notes by tags (e.g., `#paper-review`, `#diffusion-models`)
@@ -32,34 +32,34 @@ cp -r obsidian-skills/.claude /path/to/your/vault/
 
 ## Fallback: no Obsidian
 
-Without Obsidian configured, `/research-lit` automatically skips it and works as before. No errors, no warnings.
+Without Obsidian configured, `/aris-research-lit` automatically skips it and works as before. No errors, no warnings.
 
 ## Combined Zotero + Obsidian workflow
 
-Many researchers use Zotero for paper storage and Obsidian for notes. Both integrations work simultaneously — `/research-lit` checks Zotero first (raw papers + annotations), then Obsidian (your processed notes), then local PDFs, then web search. See [ZOTERO.md](ZOTERO.md) for the Zotero half.
+Many researchers use Zotero for paper storage and Obsidian for notes. Both integrations work simultaneously — `/aris-research-lit` checks Zotero first (raw papers + annotations), then Obsidian (your processed notes), then local PDFs, then web search. See [ZOTERO.md](ZOTERO.md) for the Zotero half.
 
 ---
 
 ## arXiv (built-in, no setup)
 
-`/research-lit` automatically queries the arXiv API for structured metadata (title, abstract, full author list, categories) — richer than web search snippets. **No setup required.**
+`/aris-research-lit` automatically queries the arXiv API for structured metadata (title, abstract, full author list, categories) — richer than web search snippets. **No setup required.**
 
 By default, only metadata is fetched (no files downloaded). To also download the most relevant PDFs:
 
 ```
-/research-lit "topic" — arxiv download: true                    # download top 5 PDFs
-/research-lit "topic" — arxiv download: true, max download: 10  # download up to 10
+/aris-research-lit "topic" — arxiv download: true                    # download top 5 PDFs
+/aris-research-lit "topic" — arxiv download: true, max download: 10  # download up to 10
 ```
 
-For standalone arXiv access, use the dedicated [`/arxiv`](../../skills/arxiv/SKILL.md) skill:
+For standalone arXiv access, use the dedicated [`/aris-arxiv`](../../skills/aris-arxiv/SKILL.md) skill:
 
 ```
-/arxiv "attention mechanism"           # search
-/arxiv "2301.07041" — download         # download specific paper
+/aris-arxiv "attention mechanism"           # search
+/aris-arxiv "2301.07041" — download         # download specific paper
 ```
 
 ## Related skills
 
-- [`/research-lit`](../../skills/research-lit/SKILL.md) — primary consumer
-- [`/arxiv`](../../skills/arxiv/SKILL.md) — standalone arXiv search/download
-- [`/idea-discovery`](../../skills/idea-discovery/SKILL.md) — uses `/research-lit` internally
+- [`/aris-research-lit`](../../skills/aris-research-lit/SKILL.md) — primary consumer
+- [`/aris-arxiv`](../../skills/aris-arxiv/SKILL.md) — standalone arXiv search/download
+- [`/aris-idea-discovery`](../../skills/aris-idea-discovery/SKILL.md) — uses `/aris-research-lit` internally

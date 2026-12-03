@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 forensics_gate.py — typed policy gate + append-only obligations ledger for the
-/integrity-forensics launcher (Anti-Autoresearch integration).
+/aris-integrity-forensics launcher (Anti-Autoresearch integration).
 
 Doctrine (cross-model design review, 2026-07-12):
 
@@ -601,7 +601,7 @@ def cmd_fresh(args):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Typed gate + obligations for /integrity-forensics.")
+    ap = argparse.ArgumentParser(description="Typed gate + obligations for /aris-integrity-forensics.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     g = sub.add_parser("gate", help="compute the policy decision from an Anti-AR report")

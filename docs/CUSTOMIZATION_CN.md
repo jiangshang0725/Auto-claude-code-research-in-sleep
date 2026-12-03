@@ -4,7 +4,7 @@
 
 Skills 就是普通的 Markdown 文件，fork 后随意改：
 
-> 💡 **参数自动透传**：参数沿调用链自动向下传递。例如 `/research-pipeline "方向" — sources: zotero, arxiv download: true` 会将 `sources` 和 `arxiv download` 经 `idea-discovery` 一路传到 `research-lit`。这同样适用于 `deepxiv` 和 `exa` 这类可选源：`/research-pipeline "方向" — sources: all, deepxiv, exa`。你可以在任何层级设置下游参数——只需加 `— key: value`。
+> 💡 **参数自动透传**：参数沿调用链自动向下传递。例如 `/aris-research-pipeline "方向" — sources: zotero, arxiv download: true` 会将 `sources` 和 `arxiv download` 经 `idea-discovery` 一路传到 `research-lit`。这同样适用于 `deepxiv` 和 `exa` 这类可选源：`/aris-research-pipeline "方向" — sources: all, deepxiv, exa`。你可以在任何层级设置下游参数——只需加 `— key: value`。
 >
 > ```
 > research-pipeline  ──→  idea-discovery      ──→  research-lit
@@ -19,10 +19,10 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 
 调端到端行为：GPU 目标、arXiv 下载、代码审查、人工 checkpoint、base repo、W&B 日志、精简摘要、参考论文、作图后端，以及自动继续。
 
-行内覆盖：`/research-pipeline "方向" — auto proceed: false, wandb: true, illustration: true`
+行内覆盖：`/aris-research-pipeline "方向" — auto proceed: false, wandb: true, illustration: true`
 
 <details>
-<summary><b>展开 <code>/research-pipeline</code> 的常量、默认值与透传</b></summary>
+<summary><b>展开 <code>/aris-research-pipeline</code> 的常量、默认值与透传</b></summary>
 
 | 常量 | 默认值 | 说明 | 透传 |
 |------|--------|------|:---:|
@@ -44,7 +44,7 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 调停止条件：review→修复 轮数上限、判定"可投稿"的分数阈值、超过哪个 GPU-小时预算的实验自动标记为需人工跟进。
 
 <details>
-<summary><b>展开 <code>/auto-review-loop</code> 的停止条件</b></summary>
+<summary><b>展开 <code>/aris-auto-review-loop</code> 的停止条件</b></summary>
 
 | 常量 | 默认值 | 说明 |
 |------|--------|------|
@@ -58,10 +58,10 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 
 调 pilot 阶段：单 pilot 最大耗时、硬超时、并行 pilot 数、总 GPU 预算，外加自动继续和 arXiv 下载开关。
 
-行内覆盖：`/idea-discovery "方向" — pilot budget: 4h per idea, sources: zotero, arxiv download: true`
+行内覆盖：`/aris-idea-discovery "方向" — pilot budget: 4h per idea, sources: zotero, arxiv download: true`
 
 <details>
-<summary><b>展开 <code>/idea-discovery</code> 与 <code>/idea-creator</code> 的 pilot 预算常量</b></summary>
+<summary><b>展开 <code>/aris-idea-discovery</code> 与 <code>/aris-idea-creator</code> 的 pilot 预算常量</b></summary>
 
 | 常量 | 默认值 | 说明 | 透传 |
 |------|--------|------|:---:|
@@ -82,10 +82,10 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 
 调部署安全：GPT-6-Astra 代码审查、审查后自动部署、最小实验先跑、并行上限、W&B 日志、base repo URL。
 
-行内覆盖：`/experiment-bridge — code review: false, wandb: true`
+行内覆盖：`/aris-experiment-bridge — code review: false, wandb: true`
 
 <details>
-<summary><b>展开 <code>/experiment-bridge</code> 的部署与安全常量</b></summary>
+<summary><b>展开 <code>/aris-experiment-bridge</code> 的部署与安全常量</b></summary>
 
 | 常量 | 默认值 | 说明 |
 |------|--------|------|
@@ -102,10 +102,10 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 
 调来源：本地 PDF 目录、本地扫描上限、搜索哪些源（Zotero / Obsidian / 网络 / Semantic Scholar / DeepXiv / Exa），以及 arXiv PDF 自动下载设置。
 
-行内覆盖：`/research-lit "方向" — sources: zotero, web`、`/research-lit "方向" — sources: all, deepxiv`、`/research-lit "方向" — sources: all, exa`、`/research-lit "方向" — arxiv download: true, max download: 10`
+行内覆盖：`/aris-research-lit "方向" — sources: zotero, web`、`/aris-research-lit "方向" — sources: all, deepxiv`、`/aris-research-lit "方向" — sources: all, exa`、`/aris-research-lit "方向" — arxiv download: true, max download: 10`
 
 <details>
-<summary><b>展开 <code>/research-lit</code> 的源选择和 arXiv 下载常量</b></summary>
+<summary><b>展开 <code>/aris-research-lit</code> 的源选择和 arXiv 下载常量</b></summary>
 
 | 常量 | 默认值 | 说明 |
 |------|--------|------|
@@ -121,10 +121,10 @@ Skills 就是普通的 Markdown 文件，fork 后随意改：
 
 调论文格式：DBLP 真实 BibTeX、目标会议（ICLR/NeurIPS/ICML/CVPR/ACL/AAAI/IEEE…）、匿名作者块、页数上限、作图后端。
 
-行内覆盖：`/paper-write — target venue: NeurIPS, illustration: true`
+行内覆盖：`/aris-paper-write — target venue: NeurIPS, illustration: true`
 
 <details>
-<summary><b>展开 <code>/paper-write</code> 的论文格式与作图常量</b></summary>
+<summary><b>展开 <code>/aris-paper-write</code> 的论文格式与作图常量</b></summary>
 
 | 常量 | 默认值 | 说明 |
 |------|--------|------|

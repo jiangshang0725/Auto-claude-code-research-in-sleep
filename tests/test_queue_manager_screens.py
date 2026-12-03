@@ -10,7 +10,7 @@ from pathlib import Path
 
 MODULE_PATH = (
     Path(__file__).resolve().parents[1]
-    / "skills" / "experiment-queue" / "scripts" / "queue_manager.py"
+    / "skills" / "aris-experiment-queue" / "scripts" / "queue_manager.py"
 )
 SPEC = importlib.util.spec_from_file_location("queue_manager", MODULE_PATH)
 queue_manager = importlib.util.module_from_spec(SPEC)

@@ -52,7 +52,7 @@ Antigravity supports multiple models as the **executor** (the model that runs AR
 ### 3.1 Install skills
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 
 # Option A: Global install (available across all projects)
@@ -174,14 +174,14 @@ If ARIS skills are installed (§3.1), Antigravity will automatically discover an
 Ask the agent to read a specific SKILL.md:
 
 ```
-Read the file skills/auto-review-loop/SKILL.md and follow its instructions.
+Read the file skills/aris-auto-review-loop/SKILL.md and follow its instructions.
 Topic: "factorized gap in discrete diffusion LMs".
 ```
 
 Or if installed globally:
 
 ```
-Read ~/.gemini/antigravity/skills/auto-review-loop/SKILL.md and execute it.
+Read ~/.gemini/antigravity/skills/aris-auto-review-loop/SKILL.md and execute it.
 Topic: "factorized gap in discrete diffusion LMs".
 ```
 
@@ -195,7 +195,7 @@ Copy the relevant workflow instructions directly into the chat. Best for quick, 
 
 **Claude Code:**
 ```
-/idea-discovery "your research direction"
+/aris-idea-discovery "your research direction"
 ```
 
 **Antigravity equivalent:**
@@ -203,11 +203,11 @@ Copy the relevant workflow instructions directly into the chat. Best for quick, 
 Run the full idea discovery pipeline for "your research direction".
 
 Follow these sub-skills in sequence:
-1. Read and execute skills/research-lit/SKILL.md — literature survey
-2. Read and execute skills/idea-creator/SKILL.md — brainstorm ideas
-3. Read and execute skills/novelty-check/SKILL.md — verify novelty
-4. Read and execute skills/research-review/SKILL.md — critical review
-5. Read and execute skills/research-refine-pipeline/SKILL.md — refine method + plan experiments
+1. Read and execute skills/aris-research-lit/SKILL.md — literature survey
+2. Read and execute skills/aris-idea-creator/SKILL.md — brainstorm ideas
+3. Read and execute skills/aris-novelty-check/SKILL.md — verify novelty
+4. Read and execute skills/aris-research-review/SKILL.md — critical review
+5. Read and execute skills/aris-research-refine-pipeline/SKILL.md — refine method + plan experiments
 ```
 
 > **Tip:** If the context gets long, run each phase as a separate agent task in Antigravity's Manager View. Pass results via files (e.g., `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`).
@@ -216,63 +216,63 @@ Follow these sub-skills in sequence:
 
 **Claude Code:**
 ```
-/experiment-bridge
+/aris-experiment-bridge
 ```
 
 **Antigravity equivalent:**
 ```
-Read and execute skills/experiment-bridge/SKILL.md.
+Read and execute skills/aris-experiment-bridge/SKILL.md.
 Read refine-logs/EXPERIMENT_PLAN.md and implement the experiments.
-Deploy to GPU via skills/run-experiment/SKILL.md.
+Deploy to GPU via skills/aris-run-experiment/SKILL.md.
 ```
 
 ### Workflow 2: Auto Review Loop
 
 **Claude Code:**
 ```
-/auto-review-loop "your paper topic"
+/aris-auto-review-loop "your paper topic"
 ```
 
 **Antigravity equivalent:**
 ```
-Read and execute skills/auto-review-loop/SKILL.md.
+Read and execute skills/aris-auto-review-loop/SKILL.md.
 Run the auto review loop for "your paper topic".
 Read project narrative docs, memory files, experiment results.
 Use MCP tool mcp__codex__codex for external review.
 ```
 
-> **Important:** If using the `llm-chat` MCP instead of Codex, replace `mcp__codex__codex` with `mcp__llm-chat__chat`. Or use the adapted skill: `skills/auto-review-loop-llm/SKILL.md`.
+> **Important:** If using the `llm-chat` MCP instead of Codex, replace `mcp__codex__codex` with `mcp__llm-chat__chat`. Or use the adapted skill: `skills/aris-auto-review-loop-llm/SKILL.md`.
 
 ### Workflow 3: Paper Writing
 
 **Claude Code:**
 ```
-/paper-writing "NARRATIVE_REPORT.md"
+/aris-paper-writing "NARRATIVE_REPORT.md"
 ```
 
 **Antigravity equivalent:**
 ```
-Read and execute skills/paper-writing/SKILL.md.
+Read and execute skills/aris-paper-writing/SKILL.md.
 Input: NARRATIVE_REPORT.md in project root.
 
 Sub-skills to execute in sequence:
-1. Read and execute skills/paper-plan/SKILL.md — outline + claims-evidence matrix
-2. Read and execute skills/paper-figure/SKILL.md — generate plots and tables
-3. Read and execute skills/paper-write/SKILL.md — write LaTeX sections
-4. Read and execute skills/paper-compile/SKILL.md — build PDF
-5. Read and execute skills/auto-paper-improvement-loop/SKILL.md — review and polish
+1. Read and execute skills/aris-paper-plan/SKILL.md — outline + claims-evidence matrix
+2. Read and execute skills/aris-paper-figure/SKILL.md — generate plots and tables
+3. Read and execute skills/aris-paper-write/SKILL.md — write LaTeX sections
+4. Read and execute skills/aris-paper-compile/SKILL.md — build PDF
+5. Read and execute skills/aris-auto-paper-improvement-loop/SKILL.md — review and polish
 ```
 
 ### Full Pipeline
 
-For the full pipeline (`/research-pipeline`), leverage Antigravity's **multi-agent** capability to run stages in parallel where possible:
+For the full pipeline (`/aris-research-pipeline`), leverage Antigravity's **multi-agent** capability to run stages in parallel where possible:
 
 | Stage | What to do | Output files |
 |-------|-----------|-------------|
-| 1 | Idea Discovery: `skills/idea-discovery/SKILL.md` + your direction | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
-| 2 | Experiment Bridge: `skills/experiment-bridge/SKILL.md` | Experiment scripts, results |
-| 3 | Auto Review Loop: `skills/auto-review-loop/SKILL.md` | `review-stage/AUTO_REVIEW.md` |
-| 4 | Paper Writing: `skills/paper-writing/SKILL.md` + `NARRATIVE_REPORT.md` | `paper/` directory |
+| 1 | Idea Discovery: `skills/aris-idea-discovery/SKILL.md` + your direction | `idea-stage/IDEA_REPORT.md`, `refine-logs/FINAL_PROPOSAL.md`, `refine-logs/EXPERIMENT_PLAN.md` |
+| 2 | Experiment Bridge: `skills/aris-experiment-bridge/SKILL.md` | Experiment scripts, results |
+| 3 | Auto Review Loop: `skills/aris-auto-review-loop/SKILL.md` | `review-stage/AUTO_REVIEW.md` |
+| 4 | Paper Writing: `skills/aris-paper-writing/SKILL.md` + `NARRATIVE_REPORT.md` | `paper/` directory |
 
 Each stage reads the previous stage's output files, so context carries forward across agent sessions.
 
@@ -307,7 +307,7 @@ ARIS workflows persist state to files for crash recovery. These work identically
 If an Antigravity agent session ends mid-workflow, start a new session and reference the state file:
 
 ```
-Read skills/auto-review-loop/SKILL.md, then read review-stage/REVIEW_STATE.json and review-stage/AUTO_REVIEW.md.
+Read skills/aris-auto-review-loop/SKILL.md, then read review-stage/REVIEW_STATE.json and review-stage/AUTO_REVIEW.md.
 Resume the auto review loop from the saved state.
 ```
 
@@ -329,7 +329,7 @@ Add your server info to `GEMINI.md` in your project root (equivalent to `CLAUDE.
 Then invoke:
 
 ```
-Read skills/run-experiment/SKILL.md and GEMINI.md.
+Read skills/aris-run-experiment/SKILL.md and GEMINI.md.
 Deploy the training script to the remote GPU server.
 ```
 
@@ -345,9 +345,9 @@ Use Antigravity's **Manager View** to run multiple ARIS stages simultaneously:
 
 ### Browser Integration
 Antigravity includes a built-in browser. Useful for:
-- Previewing generated charts/figures from `/paper-figure`
-- Testing web-based arXiv searches during `/research-lit`
-- Viewing compiled PDF from `/paper-compile`
+- Previewing generated charts/figures from `/aris-paper-figure`
+- Testing web-based arXiv searches during `/aris-research-lit`
+- Viewing compiled PDF from `/aris-paper-compile`
 
 ### Artifact System
 Antigravity's artifact system (implementation plans, walkthroughs) maps naturally to ARIS outputs:
@@ -357,7 +357,7 @@ Antigravity's artifact system (implementation plans, walkthroughs) maps naturall
 
 ### Knowledge Persistence
 Antigravity's knowledge system retains context across conversations:
-- Past review findings from `/auto-review-loop` are available in future sessions
+- Past review findings from `/aris-auto-review-loop` are available in future sessions
 - Experiment configurations and results persist in knowledge items
 - Literature survey results can be referenced without re-running
 
@@ -376,25 +376,25 @@ Antigravity's knowledge system retains context across conversations:
 
 ```
 # Literature survey
-Read skills/research-lit/SKILL.md and search for papers on "discrete diffusion models".
+Read skills/aris-research-lit/SKILL.md and search for papers on "discrete diffusion models".
 
 # Idea discovery (full pipeline)
-Read skills/idea-discovery/SKILL.md and run idea discovery for
+Read skills/aris-idea-discovery/SKILL.md and run idea discovery for
 "factorized gap in discrete diffusion LMs".
 
 # Single deep review
-Read skills/research-review/SKILL.md and review this research:
+Read skills/aris-research-review/SKILL.md and review this research:
 [describe your work or point to files].
 
 # Auto review loop
-Read skills/auto-review-loop/SKILL.md and run the auto review loop.
+Read skills/aris-auto-review-loop/SKILL.md and run the auto review loop.
 Topic: "your paper topic".
 
 # Paper writing
-Read skills/paper-writing/SKILL.md and write the paper from NARRATIVE_REPORT.md.
+Read skills/aris-paper-writing/SKILL.md and write the paper from NARRATIVE_REPORT.md.
 
 # Run experiment
-Read skills/run-experiment/SKILL.md and GEMINI.md.
+Read skills/aris-run-experiment/SKILL.md and GEMINI.md.
 Deploy: python train.py --lr 1e-4 --epochs 100
 ```
 
@@ -406,4 +406,4 @@ Deploy: python train.py --lr 1e-4 --epochs 100
 - [ ] Select model: Claude Opus 4.6 (Thinking) or Gemini 3.1 Pro (high)
 - [ ] Use natural language or explicit skill references instead of `/slash-commands`
 - [ ] Verify MCP tools are available (codex or llm-chat)
-- [ ] Run a quick test: `Read skills/research-review/SKILL.md and review my project`
+- [ ] Run a quick test: `Read skills/aris-research-review/SKILL.md and review my project`

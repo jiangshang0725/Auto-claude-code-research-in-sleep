@@ -484,7 +484,7 @@ def main() -> int:
     if kind == "overleaf":
         print(
             "Overleaf URLs / project IDs are rejected by design (private content).\n"
-            "Workflow: clone the project locally first via `/overleaf-sync setup <id>`,\n"
+            "Workflow: clone the project locally first via `/aris-overleaf-sync setup <id>`,\n"
             "then re-run with --source <local-clone-path>.",
             file=sys.stderr,
         )

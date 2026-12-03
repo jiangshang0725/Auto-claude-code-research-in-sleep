@@ -1,8 +1,8 @@
 """Tests for the research-wiki experiment layer — add_experiment (result-to-claim Step 5).
 
 Closes the last freehand wiki layer. The experiment node must EXIST before
-/result-to-claim adds supports/invalidates edges from it (no dangling evidence
-graph). /result-to-claim is the verdict owner → it passes --update-on-exist so a
+/aris-result-to-claim adds supports/invalidates edges from it (no dangling evidence
+graph). /aris-result-to-claim is the verdict owner → it passes --update-on-exist so a
 re-judge overwrites the stale verdict. Covers verdict/confidence validation, the
 idea--tested_by-->exp edge, skip vs update, slug requirement, and frontmatter safety.
 """
@@ -59,7 +59,7 @@ class TestExperimentLayer(unittest.TestCase):
         self.assertIn("verdict: partial", self._page("exp-003").read_text())
 
     def test_update_on_exist_overwrites_verdict(self):
-        # the verdict owner (/result-to-claim) re-judges → must overwrite the stale verdict
+        # the verdict owner (/aris-result-to-claim) re-judges → must overwrite the stale verdict
         rw.add_experiment(self.root, "exp-003", verdict="partial")
         rw.add_experiment(self.root, "exp-003", verdict="yes", update_on_exist=True)
         self.assertIn("verdict: yes", self._page("exp-003").read_text())

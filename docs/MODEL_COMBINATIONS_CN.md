@@ -37,7 +37,7 @@
 - **方案 C.1** —— [OpenRouter](OPENROUTER_GUIDE_CN.md) 作为 opt-in 的 `llm-chat` 审稿后端：一个 Key 用多家模型;请固定具体审稿模型,并确保与执行者来自不同模型家族。
 - **方案 G** 或 **方案 I** —— 保留 Codex 作为执行者，只换审稿人（Claude 或 Gemini）。
 - **方案 H** —— 用 Antigravity 作为执行器（Claude Opus 4.6 或 Gemini 3.1 Pro），GPT-6-Astra 或任意 `llm-chat` 审稿。
-- **方案 J** —— 在 Claude Code 或 Codex 安装完整技能包，按桥接指南把 MCP 注册为 `antigravity`，复用本机 AGY 登录。Claude Code 输入 `/research-review — reviewer: antigravity`，Codex 输入 `$research-review — reviewer: antigravity`。 用 `agy models` 查看可用的 Gemini 型号，通过 `reviewer model: <id>` 指定。
+- **方案 J** —— 在 Claude Code 或 Codex 安装完整技能包，按桥接指南把 MCP 注册为 `antigravity`，复用本机 AGY 登录。Claude Code 输入 `/aris-research-review — reviewer: antigravity`，Codex 输入 `$aris-research-review — reviewer: antigravity`。 用 `agy models` 查看可用的 Gemini 型号，通过 `reviewer model: <id>` 指定。
 
 \* 方案 G 通常依赖本地 Codex CLI 和 Claude Code CLI 的登录态；不强制要求 API key。
 
@@ -114,7 +114,7 @@ codex setup   # 提示选模型时选 gpt-6-astra
 <summary><b>展开全局拷贝 fallback 安装命令与非 Claude 执行者的验证 prompt</b></summary>
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 cp -r skills/* ~/.claude/skills/
 claude
@@ -124,9 +124,9 @@ claude
 >
 > ```
 > 读一下这个项目，验证所有 skills 是否正常：
-> /idea-creator, /research-review, /auto-review-loop, /novelty-check,
-> /idea-discovery, /research-pipeline, /research-lit, /run-experiment,
-> /analyze-results, /monitor-experiment, /pixel-art
+> /aris-idea-creator, /aris-research-review, /aris-auto-review-loop, /aris-novelty-check,
+> /aris-idea-discovery, /aris-research-pipeline, /aris-research-lit, /aris-run-experiment,
+> /aris-analyze-results, /aris-monitor-experiment, /aris-pixel-art
 > ```
 
 </details>

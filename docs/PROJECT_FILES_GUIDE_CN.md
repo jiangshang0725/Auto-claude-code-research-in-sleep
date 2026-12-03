@@ -19,7 +19,7 @@ project/
 ├── MANIFEST.md                            # 产出追踪清单（自动维护）
 │
 ├── idea-stage/                            # W1: Idea Discovery 产出
-│   ├── IDEA_REPORT.md                     # brainstorm 原始产出（来自 /idea-creator）
+│   ├── IDEA_REPORT.md                     # brainstorm 原始产出（来自 /aris-idea-creator）
 │   ├── IDEA_CANDIDATES.md                 # 经评审筛选的可行 idea 候选池
 │   ├── REF_PAPER_SUMMARY.md              # 参考论文摘要（设置 REF_PAPER 时生成）
 │   └── docs/
@@ -36,7 +36,7 @@ project/
 │   └── round_N_*.md                       # 每轮审稿/提案文件
 │
 ├── review-stage/                          # W2: Auto Review 产出
-│   ├── AUTO_REVIEW.md                     # 审稿循环日志（来自 /auto-review-loop）
+│   ├── AUTO_REVIEW.md                     # 审稿循环日志（来自 /aris-auto-review-loop）
 │   └── REVIEW_STATE.json                  # 审稿循环恢复状态
 │
 ├── paper/                                 # W3: 论文写作产出
@@ -52,11 +52,11 @@ project/
 
 | 文件 | 创建者 | 定位 |
 |------|--------|------|
-| `idea-stage/IDEA_REPORT.md` | `/idea-creator` | brainstorm 原始产出：全部 8-12 个 idea + pilot 结果 + 被 kill 的 idea |
-| `refine-logs/EXPERIMENT_PLAN.md` | `/experiment-plan` | 实验设计：claim 映射、实验块、执行顺序、算力预算 |
-| `refine-logs/EXPERIMENT_TRACKER.md` | `/experiment-plan` | 执行清单：run ID、状态（TODO→DONE）、一句话 notes |
-| `review-stage/AUTO_REVIEW.md` | `/auto-review-loop` | 审稿循环累积日志：评分、reviewer 原始响应、采取的行动 |
-| `review-stage/REVIEW_STATE.json` | `/auto-review-loop` | 上下文压缩恢复状态 |
+| `idea-stage/IDEA_REPORT.md` | `/aris-idea-creator` | brainstorm 原始产出：全部 8-12 个 idea + pilot 结果 + 被 kill 的 idea |
+| `refine-logs/EXPERIMENT_PLAN.md` | `/aris-experiment-plan` | 实验设计：claim 映射、实验块、执行顺序、算力预算 |
+| `refine-logs/EXPERIMENT_TRACKER.md` | `/aris-experiment-plan` | 执行清单：run ID、状态（TODO→DONE）、一句话 notes |
+| `review-stage/AUTO_REVIEW.md` | `/aris-auto-review-loop` | 审稿循环累积日志：评分、reviewer 原始响应、采取的行动 |
+| `review-stage/REVIEW_STATE.json` | `/aris-auto-review-loop` | 上下文压缩恢复状态 |
 
 ### 新增文件（本指南）
 
@@ -101,7 +101,7 @@ findings.md                       （一句话记录 — 异常、根因、决�
 
 | 文件 | 什么时候写 | 更新频率 |
 |------|----------|----------|
-| `IDEA_CANDIDATES.md` | `/idea-discovery` 完成后创建；idea kill/selection 时更新 | 每次 idea 切换 |
+| `IDEA_CANDIDATES.md` | `/aris-idea-discovery` 完成后创建；idea kill/selection 时更新 | 每次 idea 切换 |
 | `findings.md` | 实验/debug/分析中发现非预期现象 | 随时追加 |
 | `EXPERIMENT_LOG.md` | 任何实验结束后（成功或失败都记） | 每个实验完成后 |
 | `idea-stage/docs/research_contract.md` | 选定 idea 时；baseline 复现后；重大结果产出后 | 每个阶段里程碑 |
@@ -154,8 +154,8 @@ idea-stage/
 
 | 时间戳 | 技能 | 文件 | 阶段 | 描述 |
 |--------|------|------|------|------|
-| 2025-06-15 14:30 | /idea-creator | idea-stage/IDEA_REPORT.md | idea | 从"LLM reasoning"生成 12 个 idea |
+| 2025-06-15 14:30 | /aris-idea-creator | idea-stage/IDEA_REPORT.md | idea | 从"LLM reasoning"生成 12 个 idea |
 
-技能在每次写入后追加此文件。它作为所有研究产物的中央索引，并支持预检查（例如 `/experiment-bridge` 可在启动前验证 `refine-logs/EXPERIMENT_PLAN.md` 是否存在）。
+技能在每次写入后追加此文件。它作为所有研究产物的中央索引，并支持预检查（例如 `/aris-experiment-bridge` 可在启动前验证 `refine-logs/EXPERIMENT_PLAN.md` 是否存在）。
 
 详见 [shared-references/output-manifest.md](../skills/shared-references/output-manifest.md)。

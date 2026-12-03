@@ -7,7 +7,7 @@ via 3-layer fallback (arXiv API → CrossRef DOI lookup → Semantic Scholar fuz
 title match). Designed to catch LLM hallucination at search time, before
 fabricated references propagate through downstream skills.
 
-Used by `/research-lit` (Step 1.5, mandatory), `/idea-creator`, `/novelty-check`.
+Used by `/aris-research-lit` (Step 1.5, mandatory), `/aris-idea-creator`, `/aris-novelty-check`.
 
 Helper resolution chain: `.aris/tools/verify_papers.py` →
 `tools/verify_papers.py` → `$ARIS_REPO/tools/verify_papers.py` →

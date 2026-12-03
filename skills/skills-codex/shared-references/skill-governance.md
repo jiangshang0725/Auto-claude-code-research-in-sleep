@@ -98,7 +98,7 @@ alone does not establish completion, scope or the substantive verdict.
 - **meta-apply** — when a meta-optimize patch passes the fresh landing review,
   stamp the changed SKILL.md with `author_model` = the executor that drafted the patch and
   `reviewer_model` = the actual selected reviewer that completed the landing
-  review (through `/meta-apply`, rather than trusting the producer's pre-screen). The stamp
+  review (through `/aris-meta-apply`, rather than trusting the producer's pre-screen). The stamp
   *refusing* is the last line of defense: if the patch was never cross-model
   reviewed, there is no valid `verdict_id`/family pair to stamp, so it cannot be
   recorded as authorized.
@@ -122,7 +122,7 @@ increment is to make cross-family a **structural assertion on the stamp's conten
 `assert_cross_family` genuinely raises, so you cannot produce a *valid* same-family stamp
 (not a config flag you can flip). The scope is precise — this governs *what a stamp can
 say*, not *whether a write calls `stamp()` at all*. Whether a corpus mutation is stamped
-is governed by `/meta-apply`'s landing procedure; an edit that skips the stamp leaves no
+is governed by `/aris-meta-apply`'s landing procedure; an edit that skips the stamp leaves no
 provenance — that case is **detectable, not impossible** (a missing / stale-hash stamp is
 what a pre-push integrity check would catch — that verifier is a follow-up, see
 meta-optimize's note).

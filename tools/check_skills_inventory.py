@@ -241,7 +241,7 @@ def check_inventory() -> list[str]:
     # both thresholds) and actually wired into a heartbeat consumer — else it is dead code.
     # Same dead-code guard as the Agent-grant⇒cite rule above.
     extc = read(SKILLS_ROOT / "shared-references" / "external-cadence.md")
-    rp = read(SKILLS_ROOT / "research-pipeline" / "SKILL.md")
+    rp = read(SKILLS_ROOT / "aris-research-pipeline" / "SKILL.md")
     tool_stall = (REPO_ROOT / "tools" / "iteration_log.py").is_file()
     doc_ladder = bool(re.search(r"forced structural pivot", extc, re.IGNORECASE)) and \
         bool(re.search(r"stale_count`?\s*>=\s*2", extc)) and bool(re.search(r"stale_count`?\s*>=\s*4", extc))
@@ -255,11 +255,11 @@ def check_inventory() -> list[str]:
     require(wired, "research-pipeline/SKILL.md must actually wire iteration_log.py (resolver + `$ITER_LOG note` + pivot handling) — not just mention it (B)", failures)
 
     # research_wiki.py add_claim (claim layer) ⇔ its documented birth trigger in
-    # /proof-checker. add_claim is a writer; without a skill that calls it, the claim
+    # /aris-proof-checker. add_claim is a writer; without a skill that calls it, the claim
     # layer is dead code (the exact orphan-writer trap). Same dead-code guard as above:
     # the writer and its single birth point must BOTH be present.
     rwiki = read(REPO_ROOT / "tools" / "research_wiki.py")
-    pchk = read(SKILLS_ROOT / "proof-checker" / "SKILL.md")
+    pchk = read(SKILLS_ROOT / "aris-proof-checker" / "SKILL.md")
     tool_claim = bool(re.search(r"def add_claim\b", rwiki)) and bool(re.search(r'add_parser\("add_claim"', rwiki))
     # Prove the trigger is real (anchored to the actual command line, not a prose
     # mention or comment): proof-checker must literally invoke the resolved helper.
@@ -268,18 +268,18 @@ def check_inventory() -> list[str]:
     require(born, "proof-checker/SKILL.md must invoke `add_claim` as the claim birth point — not just mention it (else add_claim is an orphan writer)", failures)
 
     # research_wiki.py upsert_idea (idea layer) ⇔ its documented write-back in
-    # /idea-creator Phase 7. Same orphan-writer guard: the deterministic idea writer
+    # /aris-idea-creator Phase 7. Same orphan-writer guard: the deterministic idea writer
     # and the skill that calls it must BOTH be present, anchored to the real command.
-    icreator = read(SKILLS_ROOT / "idea-creator" / "SKILL.md")
+    icreator = read(SKILLS_ROOT / "aris-idea-creator" / "SKILL.md")
     tool_idea = bool(re.search(r"def upsert_idea\b", rwiki)) and bool(re.search(r'add_parser\("upsert_idea"', rwiki))
     idea_written = re.search(r'python3\s+"\$WIKI_SCRIPT"\s+upsert_idea\b', icreator) is not None
     require(tool_idea, "tools/research_wiki.py must implement the upsert_idea idea-layer writer + its CLI", failures)
     require(idea_written, "idea-creator/SKILL.md must invoke `upsert_idea` to record ideas (Phase 7) — not just mention it (else ideas are written freehand and skipped on re-gen)", failures)
 
     # research_wiki.py add_experiment (experiment layer) ⇔ its write-back in
-    # /result-to-claim Step 5. Same orphan-writer guard; closes the last freehand
+    # /aris-result-to-claim Step 5. Same orphan-writer guard; closes the last freehand
     # wiki layer so the supports/invalidates edges never dangle off a missing exp node.
-    r2c = read(SKILLS_ROOT / "result-to-claim" / "SKILL.md")
+    r2c = read(SKILLS_ROOT / "aris-result-to-claim" / "SKILL.md")
     tool_exp = bool(re.search(r"def add_experiment\b", rwiki)) and bool(re.search(r'add_parser\("add_experiment"', rwiki))
     exp_written = re.search(r'python3\s+"\$WIKI_SCRIPT"\s+add_experiment\b', r2c) is not None
     require(tool_exp, "tools/research_wiki.py must implement the add_experiment experiment-layer writer + its CLI", failures)

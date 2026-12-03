@@ -5,7 +5,7 @@ from pathlib import Path
 
 MODULE_PATH = (
     Path(__file__).resolve().parents[1]
-    / "skills" / "experiment-queue" / "scripts" / "build_manifest.py"
+    / "skills" / "aris-experiment-queue" / "scripts" / "build_manifest.py"
 )
 SPEC = importlib.util.spec_from_file_location("build_manifest", MODULE_PATH)
 build_manifest = importlib.util.module_from_spec(SPEC)

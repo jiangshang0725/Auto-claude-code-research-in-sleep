@@ -41,7 +41,7 @@
 |---------|------------|------|
 | 交互式使用（手动触发 skill，人在回路） | **符合** | 低 |
 | 半自动（每轮需人工确认，`AUTO_PROCEED: false`） | 基本符合 | 低 |
-| 过夜全自动循环（`/auto-review-loop` 无人值守） | **违反** | 高，可能封禁 Key |
+| 过夜全自动循环（`/aris-auto-review-loop` 无人值守） | **违反** | 高，可能封禁 Key |
 | llm-chat MCP 作为审查器被 Claude Code 调用 | 存在争议 | 中，取决于阿里方面解释 |
 
 **建议**：如需完全自动化的过夜科研循环，考虑改用按量计费的百炼 API Key，或其他没有此限制的提供商（DeepSeek、MiniMax 直连等）。
@@ -86,7 +86,7 @@ Coding Plan 提供两套 API 端点，分别对应 ARIS 的两个角色：
 ### Step 1：克隆仓库
 
 ```bash
-git clone https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+git clone https://github.com/jiangshang0725/Auto-claude-code-research-in-sleep.git
 cd Auto-claude-code-research-in-sleep
 ```
 
@@ -146,7 +146,7 @@ cp -r skills/* ~/.claude/skills/
 项目中有 **46 个 skill** 在 frontmatter 里授权了 `mcp__codex__codex`（依赖 OpenAI Responses API，Coding Plan 不支持），其中 **28 个**正文里有实际的调用块。在启动 Claude Code 后执行以下指令，让它自动完成改写：
 
 ```
-Read skills/auto-review-loop-llm/SKILL.md as a reference.
+Read skills/aris-auto-review-loop-llm/SKILL.md as a reference.
 It replaces mcp__codex__codex with mcp__llm-chat__chat.
 Now rewrite ALL other skills that use mcp__codex__codex / mcp__codex__codex-reply
 to use mcp__llm-chat__chat instead, following the same pattern.
@@ -184,16 +184,16 @@ claude
 ### 直接可用（无需改写）
 
 ```
-/auto-review-loop-llm "你的论文主题"    # 已原生支持 llm-chat MCP
+/aris-auto-review-loop-llm "你的论文主题"    # 已原生支持 llm-chat MCP
 ```
 
 ### 改写后可用（Step 6 完成后）
 
 ```
-/idea-discovery "你的研究方向"          # 工作流 1：文献 → idea → 查新 → 实验
-/auto-review-loop "你的论文主题"        # 工作流 2：自动 review 循环
-/paper-writing "NARRATIVE_REPORT.md"   # 工作流 3：叙事 → LaTeX → PDF
-/research-pipeline "你的研究方向"       # 完整流水线：1 → 2 → 3
+/aris-idea-discovery "你的研究方向"          # 工作流 1：文献 → idea → 查新 → 实验
+/aris-auto-review-loop "你的论文主题"        # 工作流 2：自动 review 循环
+/aris-paper-writing "NARRATIVE_REPORT.md"   # 工作流 3：叙事 → LaTeX → PDF
+/aris-research-pipeline "你的研究方向"       # 完整流水线：1 → 2 → 3
 ```
 
 ---
@@ -239,7 +239,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' | \
 
 ```bash
 claude
-> 读一下这个项目，验证 /auto-review-loop-llm skill 是否正常可用，列出可识别的所有 skill
+> 读一下这个项目，验证 /aris-auto-review-loop-llm skill 是否正常可用，列出可识别的所有 skill
 ```
 
 ---
